@@ -1,0 +1,28 @@
+{
+  "retrieval_date": "2026-11-14",
+  "host": "arm64-apple-darwin",
+  "official_index_url": "https://raw.githubusercontent.com/openwch/board_manager_files/main/package_ch32v_index.json",
+  "official_index_sha256": "9346ee67e611e22b7f62f82484b4e5684bd94869060aff554d617ecbbac6db06",
+  "tool_name": "riscv-wch-gcc",
+  "version": "15.2.0",
+  "archive_url": "https://github.com/medtty/board_manager_files/releases/download/riscv-wch-gcc-15.2.0/riscv-wch-gcc-15.2.0-macos-arm64.tar.gz",
+  "archive_size_bytes": 301246715,
+  "archive_sha256": "67483328687f4cafa38edf7b54622101b3a4b31ed23fc1b48f9359c081d99444",
+  "compiler_path_from_workspace": "tools/riscv-c46/riscv-wch-gcc/bin/riscv32-wch-elf-gcc",
+  "compiler_sha256": "8e1a6fbba78fda2932332fdf178ea74a3a9068bfda0b945f10d4450b29acc091",
+  "compiler_version_line": "riscv32-wch-elf-gcc (g5115c7e44-dirty) 15.2.0",
+  "sdk_repository": "https://github.com/openwch/ch32v307",
+  "sdk_commit": "8b3699d9e4eafc3102e382b74266a1165a2bb584",
+  "verified_arch_abi": [
+    {
+      "march": "rv32imac",
+      "mabi": "ilp32"
+    },
+    {
+      "march": "rv32imafc",
+      "mabi": "ilp32f"
+    }
+  ],
+  "interrupt_attribute": "WCH-Interrupt-fast",
+  "verification": "Compile/link and disassembly only. No hardware execution or flashing."
+}

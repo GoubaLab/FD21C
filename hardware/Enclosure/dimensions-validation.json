@@ -1,0 +1,21 @@
+{
+  "status": "PASS_DIMENSIONS_FROM_FINAL_JSON",
+  "parameter_sha256": "43362e97e1cf079484f8afef5aa07487c47cd85a40a4403ad78073bfb7adb942",
+  "body_mm": [
+    86.0,
+    56.0,
+    15.6
+  ],
+  "pcb_mm": [
+    80.0,
+    50.0,
+    1.6
+  ],
+  "button_maximum_mm": 17.0,
+  "screw_tip_z_mm": 0.5999999999999996,
+  "svg_sha256": "c1dfc6ffbd06d56eab93892d0f3970279d4fdbe8115dea75f79ed0cf16be4338",
+  "units": "mm",
+  "test_printed": false,
+  "png_sha256": "a8f0bbbe8071aab8b678a5f0241a94a03fd1015fa6ab7d661837b8c6bd6cb63f",
+  "png_renderer": "rsvg-convert"
+}

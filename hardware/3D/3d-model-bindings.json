@@ -1,0 +1,267 @@
+{
+  "package": "FD21C RevC4.6 hardware package",
+  "generated": "2026-12-11T05:57:33-08:00",
+  "board": {
+    "kicad_pcb": "KiCad/FD21C-RevC4.kicad_pcb",
+    "sha256": "67b7a477dea88115087dde0e5a1e0b3d23e6d8579b8551e075d82268bbda7e75",
+    "footprints": 68,
+    "model_bindings": 56,
+    "unbound_references": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "TP1",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6",
+      "TP7",
+      "TP8"
+    ],
+    "unbound_note": "8 个裸测试焊盘（TP1-TP8）和 4 个 Ø2.7 NPTH 安装孔（H1-H4）本就没有 3D 实体，属于预期。"
+  },
+  "path_convention": "所有绑定均为 ${KIPRJMOD}/... 相对路径，KIPRJMOD 指向 KiCad/ 工程目录；不要改成绝对路径，否则换机后 3D 模型丢失。",
+  "units": "mm",
+  "entries": [
+    {
+      "model_path": "${KIPRJMOD}/models/F_BHFUSE_BSMD1812_illustrative.wrl",
+      "project_relative_path": "models/F_BHFUSE_BSMD1812_illustrative.wrl",
+      "format": "wrl",
+      "references": [
+        "F1"
+      ],
+      "reference_count": 1,
+      "sha256": "ce65f692e30b452701a406b37a033bc12f32295d7f708da65441fd0f45516f75",
+      "matches_final_audit": true,
+      "provenance": "project"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/TDFN-3x3-8_generic.step",
+      "project_relative_path": "models/TDFN-3x3-8_generic.step",
+      "format": "step",
+      "references": [
+        "U4"
+      ],
+      "reference_count": 1,
+      "sha256": "65626b93d9b55c6bfae7e3fdafcfd9dc36fe0121778aa04d8da3a20c7d1f041e",
+      "matches_final_audit": true,
+      "provenance": "project"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/TS3USB221A_UQFN_generic.wrl",
+      "project_relative_path": "models/TS3USB221A_UQFN_generic.wrl",
+      "format": "wrl",
+      "references": [
+        "U7"
+      ],
+      "reference_count": 1,
+      "sha256": "235bb1e61c602798ac994dbb4cb26fff135c51dc06c26e58e20bdd40040e9ff9",
+      "matches_final_audit": true,
+      "provenance": "project"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/XKB_TS-1187A-B-A-B_illustrative.wrl",
+      "project_relative_path": "models/XKB_TS-1187A-B-A-B_illustrative.wrl",
+      "format": "wrl",
+      "references": [
+        "SW1",
+        "SW2"
+      ],
+      "reference_count": 2,
+      "sha256": "d6675daefa4d34971988c53ca50e887b19b99bf5e607314789efff7fcb21fb33",
+      "matches_final_audit": true,
+      "provenance": "project"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "project_relative_path": "models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "format": "step",
+      "references": [
+        "C1",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C2",
+        "C20",
+        "C21",
+        "C26",
+        "C27",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "reference_count": 20,
+      "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "project_relative_path": "models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "format": "step",
+      "references": [
+        "C22",
+        "C25"
+      ],
+      "reference_count": 2,
+      "sha256": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step",
+      "project_relative_path": "models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step",
+      "format": "step",
+      "references": [
+        "J1",
+        "J2"
+      ],
+      "reference_count": 2,
+      "sha256": "6338ce740fa231c2d3dcc6384e0576994a47240a312a21413cb85d76990a69a0",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step",
+      "project_relative_path": "models/kicad/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step",
+      "format": "step",
+      "references": [
+        "Y1"
+      ],
+      "reference_count": 1,
+      "sha256": "d2a89df82ee5f0f56ef23ee59c8161b8d4e92af2b21959d72778316dde3f9f22",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_5032-2Pin_5.0x3.2mm.step",
+      "project_relative_path": "models/kicad/Crystal.3dshapes/Crystal_SMD_5032-2Pin_5.0x3.2mm.step",
+      "format": "step",
+      "references": [
+        "Y2"
+      ],
+      "reference_count": 1,
+      "sha256": "8db55547119e47f2a8f852b629b1df468b0a50286dbb4b62a50e10c6115975cc",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Diode_SMD.3dshapes/D_SOD-123.step",
+      "project_relative_path": "models/kicad/Diode_SMD.3dshapes/D_SOD-123.step",
+      "format": "step",
+      "references": [
+        "D3"
+      ],
+      "reference_count": 1,
+      "sha256": "b3dc4065573abc72e3d5b4cca0e908f72a24205a41b6284b1f75ccacbe99adf8",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+      "project_relative_path": "models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+      "format": "step",
+      "references": [
+        "D1",
+        "D2"
+      ],
+      "reference_count": 2,
+      "sha256": "0aa8b791804f5d72a2fc7d1bf231dd9959207d83df8ad801176fbc459f575b98",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step",
+      "project_relative_path": "models/kicad/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step",
+      "format": "step",
+      "references": [
+        "U1"
+      ],
+      "reference_count": 1,
+      "sha256": "b0c827bc5c05552175d28affe44a5bd2ab45c9c36efff6ff07a74cc449b13db4",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Package_SO.3dshapes/SOIC-28W_7.5x17.9mm_P1.27mm.step",
+      "project_relative_path": "models/kicad/Package_SO.3dshapes/SOIC-28W_7.5x17.9mm_P1.27mm.step",
+      "format": "step",
+      "references": [
+        "U2"
+      ],
+      "reference_count": 1,
+      "sha256": "b889a13dbe9ec59e79fa9f1b5118b00bfa54f9582392335ff3365b64afc264b1",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+      "project_relative_path": "models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+      "format": "step",
+      "references": [
+        "U5",
+        "U6"
+      ],
+      "reference_count": 2,
+      "sha256": "c9fe686b4d1b56927a41fa84a9bc1efb61d8a45a123a3db43bcaa05c2891d635",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "project_relative_path": "models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "format": "step",
+      "references": [
+        "Q2",
+        "Q3"
+      ],
+      "reference_count": 2,
+      "sha256": "dd5d1711204e1d8d26cd11490923bd84340820baa69538c385a4300ec2539bc0",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    },
+    {
+      "model_path": "${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "project_relative_path": "models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "format": "step",
+      "references": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R18",
+        "R19",
+        "R2",
+        "R20",
+        "R29",
+        "R30",
+        "R31",
+        "R32",
+        "R9"
+      ],
+      "reference_count": 16,
+      "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+      "matches_final_audit": true,
+      "provenance": "KiCad official 3D library"
+    }
+  ],
+  "limitations": [
+    "U4 SGM2212 使用 KiCad 通用 TDFN-3x3-8 generic STEP，仅作预览；EP 约 1.5x2.25mm，实际焊盘按原厂 1.5x2.30mm 接 VOUT。",
+    "U7 TS3USB221A 使用本工程制作的 generic WRL，仅表示 1.5x2mm UQFN 本体，无 EP，不是 TI 认证机械模型。",
+    "PTC F1 与按键 SW1/SW2 使用 illustrative WRL 示意模型；其余标准 STEP 主要来自 KiCad 官方库。",
+    "3D 可见不等于实物贴装或外壳已试装通过；机械尺寸以原厂 MPN 资料和实测为准。"
+  ]
+}

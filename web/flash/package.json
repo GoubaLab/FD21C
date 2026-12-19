@@ -1,0 +1,9 @@
+{
+  "name": "fd21c-web-flasher",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test ../../dev/web-tests/*.test.mjs"
+  }
+}

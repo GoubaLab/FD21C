@@ -1,0 +1,8 @@
+Cannot use VRML models when exporting to non-mesh formats.
+Cannot use VRML models when exporting to non-mesh formats.
+Cannot use VRML models when exporting to non-mesh formats.
+Cannot use VRML models when exporting to non-mesh formats.
+2026-11-14 05:39:27.413 kicad-cli[10555:10751311] Error retrieving source file attributes: Error Domain=NSCocoaErrorDomain Code=260 "The file “FD21C-RevC4.6-board.step” couldn’t be opened because there is no such file." UserInfo={NSFilePath=build/enclosure-c46/FD21C-RevC4.6-board.step, NSURL=build/enclosure-c46/FD21C-RevC4.6-board.step -- file://workspace/build/enclosure-c46/, NSUnderlyingError=0xa74c08390 {Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"}}
+STEP file 'build/enclosure-c46/FD21C-RevC4.6-board.step' created.
+
+Export time 1.592 s

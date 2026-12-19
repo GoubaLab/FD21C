@@ -1,0 +1,4822 @@
+{
+  "source": "build/revC4.5-crystal/kicad-final/FD21C-RevC4.kicad_pcb",
+  "target": "workspace/build/revC4.6-review/pcb/FD21C-RevC4.kicad_pcb",
+  "net_renames": {
+    "+3V3": "VCC_3V45"
+  },
+  "footprints_removed": [
+    "R16",
+    "R17"
+  ],
+  "footprints_added": [
+    "U7",
+    "C27",
+    "R31",
+    "R32"
+  ],
+  "footprints_replaced": [
+    "U4"
+  ],
+  "placements_changed": {
+    "C27": {
+      "uuid": "1d1e8ade-192b-5dd6-a5f4-46cb65c283b2",
+      "value": "100nF 50V X7R \u00b110%",
+      "footprint": "C_0603_1608Metric",
+      "at": [
+        116.5,
+        72.1
+      ],
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            115.725,
+            72.1
+          ],
+          "size": [
+            0.9,
+            0.95
+          ],
+          "net": "VCC_3V45"
+        },
+        {
+          "number": "2",
+          "at": [
+            117.275,
+            72.1
+          ],
+          "size": [
+            0.9,
+            0.95
+          ],
+          "net": "GND"
+        }
+      ]
+    },
+    "U7": {
+      "uuid": "1f9c504c-66d0-586a-91ee-234b95dda5a0",
+      "value": "TS3USB221ARSER",
+      "footprint": "TS3USB221A_UQFN-10_1.5x2mm_P0.5mm",
+      "at": [
+        114.6,
+        75.5
+      ],
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            113.925,
+            74.75
+          ],
+          "size": [
+            0.55,
+            0.25
+          ],
+          "net": "TARGET_USB_DP_MCU"
+        },
+        {
+          "number": "2",
+          "at": [
+            113.925,
+            75.25
+          ],
+          "size": [
+            0.55,
+            0.2
+          ],
+          "net": "TARGET_USB_DM_MCU"
+        },
+        {
+          "number": "3",
+          "at": [
+            113.925,
+            75.75
+          ],
+          "size": [
+            0.55,
+            0.2
+          ],
+          "net": "unconnected-(U7-2D+-Pad3)"
+        },
+        {
+          "number": "4",
+          "at": [
+            113.925,
+            76.25
+          ],
+          "size": [
+            0.55,
+            0.25
+          ],
+          "net": "unconnected-(U7-2D--Pad4)"
+        },
+        {
+          "number": "5",
+          "at": [
+            114.6,
+            76.4
+          ],
+          "size": [
+            0.3,
+            0.6
+          ],
+          "net": "GND"
+        },
+        {
+          "number": "6",
+          "at": [
+            115.275,
+            76.25
+          ],
+          "size": [
+            0.55,
+            0.25
+          ],
+          "net": "TARGET_PRESENT_N"
+        },
+        {
+          "number": "7",
+          "at": [
+            115.275,
+            75.75
+          ],
+          "size": [
+            0.55,
+            0.2
+          ],
+          "net": "TARGET_USB_DM"
+        },
+        {
+          "number": "8",
+          "at": [
+            115.275,
+            75.25
+          ],
+          "size": [
+            0.55,
+            0.2
+          ],
+          "net": "TARGET_USB_DP"
+        },
+        {
+          "number": "9",
+          "at": [
+            115.275,
+            74.75
+          ],
+          "size": [
+            0.55,
+            0.25
+          ],
+          "net": "GND"
+        },
+        {
+          "number": "10",
+          "at": [
+            114.6,
+            74.6
+          ],
+          "size": [
+            0.3,
+            0.6
+          ],
+          "net": "VCC_3V45"
+        }
+      ]
+    },
+    "U4": {
+      "uuid": "214f9ac9-3227-53da-b162-80afc3fe3477",
+      "value": "SGM2212-ADJXTDB8G/TR",
+      "footprint": "SGM2212_TDFN-3x3-8L_EP9_VOUT",
+      "at": [
+        88.0,
+        58.0
+      ],
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            86.6375,
+            57.025
+          ],
+          "size": [
+            0.675,
+            0.24
+          ],
+          "net": "GND"
+        },
+        {
+          "number": "2",
+          "at": [
+            86.6375,
+            57.675001
+          ],
+          "size": [
+            0.675,
+            0.24
+          ],
+          "net": "USB_5V"
+        },
+        {
+          "number": "3",
+          "at": [
+            86.6375,
+            58.325
+          ],
+          "size": [
+            0.675,
+            0.24
+          ],
+          "net": "USB_5V"
+        },
+        {
+          "number": "4",
+          "at": [
+            86.6375,
+            58.975
+          ],
+          "size": [
+            0.675,
+            0.24
+          ],
+          "net": "USB_5V"
+        },
+        {
+          "number": "5",
+          "at": [
+            89.3625,
+            58.975
+          ],
+          "size": [
+            0.675,
+            0.24
+          ],
+          "net": "VCC_3V45"
+        },
+        {
+          "number": "6",
+          "at": [
+            89.3625,
+            58.324999
+          ],
+          "size": [
+            0.675,
+            0.24
+          ],
+          "net": "VCC_3V45"
+        },
+        {
+          "number": "7",
+          "at": [
+            89.3625,
+            57.675
+          ],
+          "size": [
+            0.675,
+            0.24
+          ],
+          "net": "VCC_3V45"
+        },
+        {
+          "number": "8",
+          "at": [
+            89.3625,
+            57.025
+          ],
+          "size": [
+            0.675,
+            0.24
+          ],
+          "net": "U4_FB"
+        },
+        {
+          "number": "9",
+          "at": [
+            88.0,
+            58.0
+          ],
+          "size": [
+            1.5,
+            2.3
+          ],
+          "net": "VCC_3V45"
+        }
+      ]
+    },
+    "R31": {
+      "uuid": "27d4b56c-e127-5bb3-82ec-53c7862382ae",
+      "value": "16k\u03a9 \u00b10.1% 25ppm/K 0.1W",
+      "footprint": "R_0603_1608Metric",
+      "at": [
+        92.0,
+        55.3
+      ],
+      "angle": 90.0,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            92.0,
+            56.125
+          ],
+          "size": [
+            0.8,
+            0.95
+          ],
+          "net": "VCC_3V45"
+        },
+        {
+          "number": "2",
+          "at": [
+            92.0,
+            54.475
+          ],
+          "size": [
+            0.8,
+            0.95
+          ],
+          "net": "U4_FB"
+        }
+      ]
+    },
+    "C25": {
+      "uuid": "6b52bbec-72e3-5278-be13-c5855ba000de",
+      "value": "2.2uF 16V X7R \u00b110%",
+      "footprint": "C_0805_2012Metric",
+      "at": [
+        92.0,
+        58.325
+      ],
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            91.05,
+            58.325
+          ],
+          "size": [
+            1.0,
+            1.45
+          ],
+          "net": "VCC_3V45"
+        },
+        {
+          "number": "2",
+          "at": [
+            92.95,
+            58.325
+          ],
+          "size": [
+            1.0,
+            1.45
+          ],
+          "net": "GND"
+        }
+      ]
+    },
+    "R20": {
+      "uuid": "9e71b8c7-0a5d-5fa8-a4a9-07d8855ff9c1",
+      "value": "10k\u03a9 \u00b11% 0.1W",
+      "footprint": "R_0603_1608Metric",
+      "at": [
+        117.5,
+        80.4
+      ],
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            116.675,
+            80.4
+          ],
+          "size": [
+            0.8,
+            0.95
+          ],
+          "net": "VCC_3V45"
+        },
+        {
+          "number": "2",
+          "at": [
+            118.325,
+            80.4
+          ],
+          "size": [
+            0.8,
+            0.95
+          ],
+          "net": "TARGET_PRESENT_N"
+        }
+      ]
+    },
+    "R32": {
+      "uuid": "d010a4c8-c62c-5303-9ecd-fb4a0ebe9089",
+      "value": "9.09k\u03a9 \u00b10.1% 25ppm/K 0.1W",
+      "footprint": "R_0603_1608Metric",
+      "at": [
+        94.6,
+        55.075
+      ],
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            93.775,
+            55.075
+          ],
+          "size": [
+            0.8,
+            0.95
+          ],
+          "net": "U4_FB"
+        },
+        {
+          "number": "2",
+          "at": [
+            95.425,
+            55.075
+          ],
+          "size": [
+            0.8,
+            0.95
+          ],
+          "net": "GND"
+        }
+      ]
+    },
+    "C22": {
+      "uuid": "f62b969e-3ff6-5e47-85b6-75e742c11736",
+      "value": "2.2uF 16V X7R \u00b110%",
+      "footprint": "C_0805_2012Metric",
+      "at": [
+        84.3,
+        58.3
+      ],
+      "angle": 180.0,
+      "pads": [
+        {
+          "number": "1",
+          "at": [
+            85.25,
+            58.3
+          ],
+          "size": [
+            1.0,
+            1.45
+          ],
+          "net": "USB_5V"
+        },
+        {
+          "number": "2",
+          "at": [
+            83.35,
+            58.3
+          ],
+          "size": [
+            1.0,
+            1.45
+          ],
+          "net": "GND"
+        }
+      ]
+    }
+  },
+  "copper_removed": [
+    {
+      "uuid": "370256a7-47e0-5233-bfc6-4bbbaa312dd6",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        81.65,
+        60.9
+      ],
+      "end": [
+        80.3,
+        61.15
+      ],
+      "width": 0.2,
+      "via": false
+    },
+    {
+      "uuid": "608bb9dc-6046-5f14-bb0e-6589be02e6a4",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        94.35,
+        61.15
+      ],
+      "end": [
+        95.7,
+        61.15
+      ],
+      "width": 0.2,
+      "via": false
+    },
+    {
+      "uuid": "cee2656c-47d3-5cf3-a334-b25a8ef2fbc5",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.075,
+        71.9
+      ],
+      "end": [
+        115.1,
+        71.9
+      ],
+      "width": 0.2,
+      "via": false
+    },
+    {
+      "uuid": "149c1f2f-8951-4ebc-87a4-92006a0bc408",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        88.0,
+        62.6
+      ],
+      "end": [
+        88.0,
+        62.6
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "1b7bdce4-54d7-4c44-b8d2-145b3daba405",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        90.5,
+        57.0
+      ],
+      "end": [
+        90.5,
+        57.0
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "22e53c1e-9175-4e39-abac-861811cdfc06",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        116.0,
+        73.2
+      ],
+      "end": [
+        116.0,
+        73.2
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "295b380a-b058-46b4-a5dd-f04ac0db7168",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        116.0,
+        77.6
+      ],
+      "end": [
+        116.0,
+        77.6
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "53c17a91-0d9e-4325-9265-be15991b573e",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        116.3,
+        74.3
+      ],
+      "end": [
+        116.3,
+        74.3
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "544dcfa4-5d89-4929-8750-c294ade96350",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        85.5,
+        52.5
+      ],
+      "end": [
+        85.5,
+        52.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "55502b47-e6bf-4fcb-b8c2-5fffcd865f69",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        88.0,
+        52.5
+      ],
+      "end": [
+        88.0,
+        52.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "57853819-be0f-4529-b40e-9d56481925ab",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        86.5,
+        59.5
+      ],
+      "end": [
+        86.5,
+        59.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "599b5ea1-3d90-45ed-86fb-e128b90c9062",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        90.5,
+        52.5
+      ],
+      "end": [
+        90.5,
+        52.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "5e186071-207c-4206-934d-ab902b416566",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.0,
+        77.6
+      ],
+      "end": [
+        114.0,
+        77.6
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "6d2fd9cc-4e4d-5968-918f-76465cc0ba80",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        115.1,
+        71.9
+      ],
+      "end": [
+        115.1,
+        71.9
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "7e95858c-574d-49fb-b962-1baafcd55dfa",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.0,
+        73.2
+      ],
+      "end": [
+        114.0,
+        73.2
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "84a3f2c0-d8c2-4894-a192-8208e6d74147",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.3,
+        76.2
+      ],
+      "end": [
+        114.3,
+        76.2
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "a2c477c8-e52b-4af9-87fa-e6a9e66bacd7",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        88.0,
+        57.0
+      ],
+      "end": [
+        88.0,
+        57.0
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "b6545169-4a16-41cb-9d99-476256bf1687",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        89.5,
+        59.5
+      ],
+      "end": [
+        89.5,
+        59.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "bacbff9f-2dd2-4b13-b355-c4b90494efb5",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        85.5,
+        57.0
+      ],
+      "end": [
+        85.5,
+        57.0
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "bf034e88-29ff-4d7d-a6dc-2ac9d95efb45",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        95.7,
+        61.15
+      ],
+      "end": [
+        95.7,
+        61.15
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "d3ee8a1f-79f2-4314-9644-f7a9fe3ced6c",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        116.3,
+        76.2
+      ],
+      "end": [
+        116.3,
+        76.2
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "f9ac6625-3870-4a46-a0e1-1b7a4663ef64",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.3,
+        74.3
+      ],
+      "end": [
+        114.3,
+        74.3
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "235181b5-8c3f-47f8-9ca6-c5895110254e",
+      "net": "TARGET_USB_DP",
+      "layer": "F.Cu",
+      "start": [
+        113.51,
+        74.75
+      ],
+      "end": [
+        113.81,
+        75.05
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "90dd3514-c034-4150-9553-a035703d3cb4",
+      "net": "TARGET_USB_DP",
+      "layer": "F.Cu",
+      "start": [
+        116.7,
+        75.05
+      ],
+      "end": [
+        117.7,
+        74.05
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "b920d178-e0c2-4bdc-afa5-a556a3e661e3",
+      "net": "TARGET_USB_DP",
+      "layer": "F.Cu",
+      "start": [
+        117.7,
+        74.05
+      ],
+      "end": [
+        118.3625,
+        74.05
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "d08dc4e5-0b13-47b7-af53-f00b23843ae0",
+      "net": "TARGET_USB_DP",
+      "layer": "F.Cu",
+      "start": [
+        113.81,
+        75.05
+      ],
+      "end": [
+        116.7,
+        75.05
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "18ce554b-4e4f-4764-87e8-fa3da6a8917b",
+      "net": "TARGET_USB_DM",
+      "layer": "F.Cu",
+      "start": [
+        117.2,
+        75.45
+      ],
+      "end": [
+        117.7,
+        75.95
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "26951698-47c1-4ea3-96c8-b8a7d1e9f596",
+      "net": "TARGET_USB_DM",
+      "layer": "F.Cu",
+      "start": [
+        117.7,
+        75.95
+      ],
+      "end": [
+        118.3625,
+        75.95
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "5b634363-5b26-4f71-a74b-25be7df767bc",
+      "net": "TARGET_USB_DM",
+      "layer": "F.Cu",
+      "start": [
+        113.51,
+        75.75
+      ],
+      "end": [
+        113.81,
+        75.45
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "e3dfaf4b-090e-469a-bb46-fa255a7b8de5",
+      "net": "TARGET_USB_DM",
+      "layer": "F.Cu",
+      "start": [
+        113.81,
+        75.45
+      ],
+      "end": [
+        117.2,
+        75.45
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "3ff04ab4-e175-5809-a32d-a1ceb967d69d",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        78.35,
+        55.7
+      ],
+      "end": [
+        83.55,
+        60.9
+      ],
+      "width": 0.5,
+      "via": false
+    },
+    {
+      "uuid": "439f26df-ee23-5532-bcb2-edf477a169ca",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        83.8,
+        61.15
+      ],
+      "end": [
+        85.7,
+        61.15
+      ],
+      "width": 0.6,
+      "via": false
+    },
+    {
+      "uuid": "609def70-4eeb-570a-a13d-768a183f79d3",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        83.55,
+        60.9
+      ],
+      "end": [
+        83.8,
+        61.15
+      ],
+      "width": 0.6,
+      "via": false
+    },
+    {
+      "uuid": "14ef9e6b-1c4d-53ba-bbbc-a14327f2a516",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "start": [
+        112.525,
+        71.9
+      ],
+      "end": [
+        111.875,
+        72.55
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "1d5eb163-6b0b-53f7-98aa-3c2c5d051360",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "start": [
+        113.975,
+        79.9
+      ],
+      "end": [
+        113.9,
+        79.825
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "563dd46d-fd6e-5dd4-b6f1-6c971f596f09",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "start": [
+        113.9,
+        79.825
+      ],
+      "end": [
+        113.0,
+        79.825
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "86a2513f-cbdd-4aec-aeff-53e26a4027b5",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "start": [
+        90.3,
+        61.15
+      ],
+      "end": [
+        92.45,
+        61.15
+      ],
+      "width": 0.6,
+      "via": false
+    },
+    {
+      "uuid": "967265b1-f062-56b4-ade6-e119fce134d8",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "start": [
+        111.875,
+        72.55
+      ],
+      "end": [
+        111.875,
+        72.9
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "3cf182c8-99a2-5247-88d6-ba7c84e58cd1",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "start": [
+        113.975,
+        79.9
+      ],
+      "end": [
+        113.975,
+        79.9
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "922addab-3532-5d43-be4f-247af9c2e244",
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "start": [
+        111.875,
+        72.9
+      ],
+      "end": [
+        111.875,
+        72.9
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "2f789e5a-166d-5f61-9464-297bb7b44df4",
+      "net": "+3V3",
+      "layer": "B.Cu",
+      "start": [
+        114.675,
+        77.35
+      ],
+      "end": [
+        114.675,
+        79.2
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "3796ba41-a12e-554e-9cf0-7e0adfd06d73",
+      "net": "+3V3",
+      "layer": "B.Cu",
+      "start": [
+        114.225,
+        76.9
+      ],
+      "end": [
+        114.675,
+        77.35
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "4f7b75d5-8805-56bf-ba11-405b6e60f08b",
+      "net": "+3V3",
+      "layer": "B.Cu",
+      "start": [
+        114.675,
+        79.2
+      ],
+      "end": [
+        113.975,
+        79.9
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "6ff9f588-256e-5555-8254-d2653bc73d12",
+      "net": "+3V3",
+      "layer": "B.Cu",
+      "start": [
+        111.025,
+        72.9
+      ],
+      "end": [
+        109.475,
+        74.45
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "7ec05b02-988c-59c1-bb21-86fb9d067991",
+      "net": "+3V3",
+      "layer": "B.Cu",
+      "start": [
+        109.475,
+        75.55
+      ],
+      "end": [
+        110.825,
+        76.9
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "8846b206-c1f5-534b-a2c8-b0de1ebe8db8",
+      "net": "+3V3",
+      "layer": "B.Cu",
+      "start": [
+        111.875,
+        72.9
+      ],
+      "end": [
+        111.025,
+        72.9
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "8c864498-1352-5566-887c-2edd1abcc9c9",
+      "net": "+3V3",
+      "layer": "B.Cu",
+      "start": [
+        110.825,
+        76.9
+      ],
+      "end": [
+        114.225,
+        76.9
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "cbf3a34e-b8b1-59ad-a098-56239fa503cf",
+      "net": "+3V3",
+      "layer": "B.Cu",
+      "start": [
+        109.475,
+        74.45
+      ],
+      "end": [
+        109.475,
+        75.55
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "2faa3d81-4760-5178-b508-6161c5063ea9",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        115.9375,
+        82.5
+      ],
+      "end": [
+        115.9375,
+        81.1125
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "752875af-4876-5677-9ce9-0008de3d2bf4",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        115.9375,
+        81.1125
+      ],
+      "end": [
+        113.0,
+        78.175
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "a478382d-2afc-5512-bf07-0d6b2f069119",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        113.975,
+        78.4
+      ],
+      "end": [
+        113.75,
+        78.175
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "e1b7f5bb-5449-59c7-98e6-e3c640bae761",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        113.75,
+        78.175
+      ],
+      "end": [
+        113.0,
+        78.175
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "ab2ce6d3-bf20-5378-92e5-ddf53b6aab20",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        113.975,
+        78.4
+      ],
+      "end": [
+        113.975,
+        78.4
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "62898728-97ff-5d6e-ada1-c16ce0d76516",
+      "net": "TARGET_PRESENT_N",
+      "layer": "B.Cu",
+      "start": [
+        113.975,
+        78.6
+      ],
+      "end": [
+        113.975,
+        78.4
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "76d5ac7b-3c8f-5c0f-a85b-1327745d4436",
+      "net": "TARGET_PRESENT_N",
+      "layer": "B.Cu",
+      "start": [
+        112.325,
+        80.25
+      ],
+      "end": [
+        113.975,
+        78.6
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "47d1677f-e1de-4c53-a748-24ee1bfdf07e",
+      "net": "TARGET_USB_DM_MCU",
+      "layer": "F.Cu",
+      "start": [
+        111.9,
+        75.75
+      ],
+      "end": [
+        112.49,
+        75.75
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "be4d45df-5b9c-4b5d-911a-ddde791ded6c",
+      "net": "TARGET_USB_DM_MCU",
+      "layer": "F.Cu",
+      "start": [
+        111.4,
+        75.25
+      ],
+      "end": [
+        111.9,
+        75.75
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "ff29604e-441e-49d9-9f79-65cb7e61888d",
+      "net": "TARGET_USB_DM_MCU",
+      "layer": "F.Cu",
+      "start": [
+        110.675,
+        75.25
+      ],
+      "end": [
+        111.4,
+        75.25
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "ff0ffef0-2743-446c-9585-ceee9fb7d418",
+      "net": "TARGET_USB_DP_MCU",
+      "layer": "F.Cu",
+      "start": [
+        110.675,
+        74.75
+      ],
+      "end": [
+        112.49,
+        74.75
+      ],
+      "width": 0.15,
+      "via": false
+    }
+  ],
+  "copper_added": [
+    {
+      "uuid": "3e00436a-b1d1-58eb-8f64-87ed9d9808b0",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        115.275,
+        74.75
+      ],
+      "end": [
+        115.275,
+        74.0
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "44f40a8f-e50c-5f0b-abf8-7c686a036176",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        117.275,
+        72.1
+      ],
+      "end": [
+        118.0,
+        72.1
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "620da00a-e785-5e86-adc6-96fcef1c02ff",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.6,
+        76.4
+      ],
+      "end": [
+        114.6,
+        77.25
+      ],
+      "width": 0.2,
+      "via": false
+    },
+    {
+      "uuid": "6b21bf89-7c9c-5f11-8253-c0562fc77690",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        86.6375,
+        57.025
+      ],
+      "end": [
+        86.0,
+        56.3875
+      ],
+      "width": 0.24,
+      "via": false
+    },
+    {
+      "uuid": "91b5fd29-e963-587d-9bb2-c80619aa9b13",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        83.35,
+        58.3
+      ],
+      "end": [
+        82.4,
+        58.3
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "ab0450f0-435e-5653-b91e-5c506bfa7aa9",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        95.425,
+        55.075
+      ],
+      "end": [
+        96.4,
+        55.075
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "adbfe8fe-c2cd-5ff6-8dcf-6545ecd9acd2",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        92.95,
+        58.325
+      ],
+      "end": [
+        94.05,
+        58.325
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "afeece7a-4575-50c9-b433-c3bccc1b8244",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        115.275,
+        74.0
+      ],
+      "end": [
+        115.8,
+        73.475
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "b02f26a5-5a80-57da-8f07-873bdbd7b5a4",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.075,
+        71.9
+      ],
+      "end": [
+        114.075,
+        70.9
+      ],
+      "width": 0.2,
+      "via": false
+    },
+    {
+      "uuid": "0e63344b-cb88-518e-9ad5-1aba932ba8fb",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        118.0,
+        72.1
+      ],
+      "end": [
+        118.0,
+        72.1
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "6973e128-f652-5d45-920f-3b2a7bcab660",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        115.8,
+        73.475
+      ],
+      "end": [
+        115.8,
+        73.475
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "706ec275-2226-5838-97fa-204ca3475dbe",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        96.4,
+        55.075
+      ],
+      "end": [
+        96.4,
+        55.075
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "90d958fb-62bf-590a-b43e-b05f2961695e",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        86.0,
+        56.3875
+      ],
+      "end": [
+        86.0,
+        56.3875
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "9c13a7e3-604d-5b54-8fac-4a204529b0df",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        100.0,
+        55.075
+      ],
+      "end": [
+        100.0,
+        55.075
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "9e63de36-f8ba-57b5-9539-53b16b99a837",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.6,
+        77.25
+      ],
+      "end": [
+        114.6,
+        77.25
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "a3caed5a-09cc-5db9-9d16-c6bf5434398a",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        100.3,
+        57.225
+      ],
+      "end": [
+        100.3,
+        57.225
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "b6240cae-d304-5cf5-842e-42ef1085587f",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        114.075,
+        70.9
+      ],
+      "end": [
+        114.075,
+        70.9
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "bfcfe88e-f5b4-598f-a2eb-b606ea954223",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        82.4,
+        58.3
+      ],
+      "end": [
+        82.4,
+        58.3
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "e6300a8f-4197-582c-aeb7-430e75b566a9",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start": [
+        94.05,
+        58.325
+      ],
+      "end": [
+        94.05,
+        58.325
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "8a662c1b-9a5b-5a8a-b238-ce2195aa39e5",
+      "net": "GND",
+      "layer": "B.Cu",
+      "start": [
+        94.05,
+        58.325
+      ],
+      "end": [
+        99.2,
+        58.325
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "8d2e8090-090d-5830-9205-b80c250ce45f",
+      "net": "GND",
+      "layer": "B.Cu",
+      "start": [
+        96.4,
+        55.075
+      ],
+      "end": [
+        100.0,
+        55.075
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "a6e45d65-d8ed-524d-ad93-026e9e3358b4",
+      "net": "GND",
+      "layer": "B.Cu",
+      "start": [
+        99.2,
+        58.325
+      ],
+      "end": [
+        100.3,
+        57.225
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "338e37bd-10c2-54cd-9bff-fd57f860d52c",
+      "net": "TARGET_USB_DP",
+      "layer": "F.Cu",
+      "start": [
+        118.3625,
+        74.05
+      ],
+      "end": [
+        117.0,
+        74.05
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "54610481-586c-5e76-97ef-c5c79805eec2",
+      "net": "TARGET_USB_DP",
+      "layer": "F.Cu",
+      "start": [
+        115.8,
+        75.25
+      ],
+      "end": [
+        115.275,
+        75.25
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "8384f37e-31c8-5019-a205-7b131e93b313",
+      "net": "TARGET_USB_DP",
+      "layer": "F.Cu",
+      "start": [
+        117.0,
+        74.05
+      ],
+      "end": [
+        115.8,
+        75.25
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "1740d9e1-ae35-5be1-a5ac-9ce48fc2df5c",
+      "net": "TARGET_USB_DM",
+      "layer": "F.Cu",
+      "start": [
+        117.1,
+        76.15
+      ],
+      "end": [
+        116.7,
+        75.75
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "2ef5602e-c82c-50ca-b551-6c8ace596993",
+      "net": "TARGET_USB_DM",
+      "layer": "F.Cu",
+      "start": [
+        117.3,
+        75.95
+      ],
+      "end": [
+        117.1,
+        76.15
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "9f08dc55-e25c-53b5-afef-d441369a6d5e",
+      "net": "TARGET_USB_DM",
+      "layer": "F.Cu",
+      "start": [
+        116.7,
+        75.75
+      ],
+      "end": [
+        115.275,
+        75.75
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "b3828ab6-a3ac-5bd1-935d-e3a016853d2d",
+      "net": "TARGET_USB_DM",
+      "layer": "F.Cu",
+      "start": [
+        118.3625,
+        75.95
+      ],
+      "end": [
+        117.3,
+        75.95
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "11212a71-91eb-5cc8-af00-85ae1ec11802",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        89.3625,
+        58.324999
+      ],
+      "end": [
+        89.3625,
+        57.675
+      ],
+      "width": 0.24,
+      "via": false
+    },
+    {
+      "uuid": "39fdff12-0e85-529f-9eb1-04a795d1ec24",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        88.0,
+        58.0
+      ],
+      "end": [
+        88.0,
+        58.325
+      ],
+      "width": 0.6,
+      "via": false
+    },
+    {
+      "uuid": "44182638-ed1e-5c0c-ad60-060c6e9c96ce",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        91.05,
+        58.325
+      ],
+      "end": [
+        91.05,
+        59.75
+      ],
+      "width": 0.5,
+      "via": false
+    },
+    {
+      "uuid": "4d9832bf-9471-5b60-8e60-85d93779b78f",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        91.05,
+        57.7
+      ],
+      "end": [
+        92.0,
+        56.125
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "4dda6d73-e3d4-577c-9f72-8af64b8af5a5",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        116.625,
+        80.85
+      ],
+      "end": [
+        116.675,
+        80.4
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "57bba738-b8d9-5bfb-94c2-4e3da7728ffb",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        89.3625,
+        58.975
+      ],
+      "end": [
+        89.3625,
+        58.324999
+      ],
+      "width": 0.24,
+      "via": false
+    },
+    {
+      "uuid": "5c5d10f2-c0f5-5428-8b89-8dcd5e4d1c20",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        115.725,
+        72.1
+      ],
+      "end": [
+        115.725,
+        71.2
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "5d697848-fb39-5969-b71a-b2f9072c3878",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        112.525,
+        71.9
+      ],
+      "end": [
+        111.875,
+        72.55
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "68d1e6ae-329b-508f-be7d-c068db53a536",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        113.225,
+        80.85
+      ],
+      "end": [
+        116.625,
+        80.85
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "7317a430-104d-5295-9697-830cd09a22a1",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        114.6,
+        73.225
+      ],
+      "end": [
+        115.725,
+        72.1
+      ],
+      "width": 0.2,
+      "via": false
+    },
+    {
+      "uuid": "83d1ddec-cb7b-51b8-ab01-429b7c1e739c",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        88.0,
+        58.325
+      ],
+      "end": [
+        89.3625,
+        58.324999
+      ],
+      "width": 0.6,
+      "via": false
+    },
+    {
+      "uuid": "932c3731-a13f-5df1-a018-ec5552ffaa4b",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        111.875,
+        72.55
+      ],
+      "end": [
+        111.875,
+        72.9
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "94310531-b278-5312-b28e-3f5372ddae5f",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        113.0,
+        79.825
+      ],
+      "end": [
+        113.225,
+        80.05
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "b80539e1-9825-50cc-9521-904f07a6e783",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        91.05,
+        59.75
+      ],
+      "end": [
+        92.45,
+        61.15
+      ],
+      "width": 0.5,
+      "via": false
+    },
+    {
+      "uuid": "c93c9285-9a12-5477-b872-f3e0b98875ab",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        113.225,
+        80.05
+      ],
+      "end": [
+        113.225,
+        80.85
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "d791339f-4663-589a-a3f8-867c76dc906c",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        91.05,
+        58.325
+      ],
+      "end": [
+        91.05,
+        57.7
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "de96e2b7-1fe1-5854-bb4e-f642029a6abe",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        114.6,
+        74.6
+      ],
+      "end": [
+        114.6,
+        73.225
+      ],
+      "width": 0.2,
+      "via": false
+    },
+    {
+      "uuid": "f23e5cb9-5a45-5622-9495-2cd9311c2283",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        89.3625,
+        58.324999
+      ],
+      "end": [
+        91.05,
+        58.325
+      ],
+      "width": 0.6,
+      "via": false
+    },
+    {
+      "uuid": "1753b16a-30e9-5403-8b17-467ca9b65b43",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        93.5,
+        52.5
+      ],
+      "end": [
+        93.5,
+        52.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "18f79247-fd4d-5af5-9741-6995353458dd",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        115.725,
+        71.2
+      ],
+      "end": [
+        115.725,
+        71.2
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "2270f2aa-1037-51ae-868d-092e3fc1b782",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        96.5,
+        57.0
+      ],
+      "end": [
+        96.5,
+        57.0
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "2d3f9601-b6b8-56c2-aeab-03bf51e0cf26",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        105.0,
+        66.0
+      ],
+      "end": [
+        105.0,
+        66.0
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "3cb7908c-b018-5956-91a8-8a12b34bb617",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        96.5,
+        60.0
+      ],
+      "end": [
+        96.5,
+        60.0
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "84c2d19b-67a3-5290-9343-1bc47fbd2ebb",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        89.5,
+        60.5
+      ],
+      "end": [
+        89.5,
+        60.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "88fe6650-c3c7-55aa-8fe6-e7faf084cd34",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        90.5,
+        52.5
+      ],
+      "end": [
+        90.5,
+        52.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "a0fcf422-5663-5314-8deb-b5e93542cc36",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        88.0,
+        52.5
+      ],
+      "end": [
+        88.0,
+        52.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "cad2ecd4-b415-59c4-9115-cbf0e199ecc7",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        111.875,
+        72.9
+      ],
+      "end": [
+        111.875,
+        72.9
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "d20153a1-814c-5821-9e87-5dadb47aa830",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        98.0,
+        56.3
+      ],
+      "end": [
+        98.0,
+        56.3
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "eae5b8a7-38d5-5a6d-ae72-337aa207be24",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "start": [
+        96.5,
+        52.5
+      ],
+      "end": [
+        96.5,
+        52.5
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "16848912-2cf6-526b-a57d-6b68db5a9e08",
+      "net": "VCC_3V45",
+      "layer": "B.Cu",
+      "start": [
+        111.875,
+        72.9
+      ],
+      "end": [
+        112.775,
+        72.0
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "46237ebd-f3d0-5052-b143-f3c068edfd7a",
+      "net": "VCC_3V45",
+      "layer": "B.Cu",
+      "start": [
+        111.775,
+        65.4
+      ],
+      "end": [
+        105.6,
+        65.4
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "5bffd152-b9c0-538d-91c9-dd0747b9b884",
+      "net": "VCC_3V45",
+      "layer": "B.Cu",
+      "start": [
+        111.875,
+        72.9
+      ],
+      "end": [
+        114.025,
+        72.9
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "748676d0-c7b2-5bf9-adc4-5e79e637e577",
+      "net": "VCC_3V45",
+      "layer": "B.Cu",
+      "start": [
+        112.775,
+        66.4
+      ],
+      "end": [
+        111.775,
+        65.4
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "92470be9-26da-5dbd-bf45-0f19c703ae72",
+      "net": "VCC_3V45",
+      "layer": "B.Cu",
+      "start": [
+        114.025,
+        72.9
+      ],
+      "end": [
+        115.725,
+        71.2
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "c102ee92-2b9f-5b7e-be1b-9803957c989e",
+      "net": "VCC_3V45",
+      "layer": "B.Cu",
+      "start": [
+        105.6,
+        65.4
+      ],
+      "end": [
+        105.0,
+        66.0
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "e44f9dbf-6091-53bb-b201-0524ba436f5b",
+      "net": "VCC_3V45",
+      "layer": "B.Cu",
+      "start": [
+        112.775,
+        72.0
+      ],
+      "end": [
+        112.775,
+        66.4
+      ],
+      "width": 0.25,
+      "via": false
+    },
+    {
+      "uuid": "12486619-f5b7-5893-a8c2-809316d29e1a",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        115.275,
+        76.25
+      ],
+      "end": [
+        116.3,
+        76.25
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "4181465d-9d1b-56e0-a93b-6e7fb11c3431",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        116.3,
+        76.25
+      ],
+      "end": [
+        117.3,
+        77.25
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "5759a78d-95b8-5cd6-a018-95b7e4083e42",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        115.9375,
+        82.5
+      ],
+      "end": [
+        116.2,
+        82.5
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "689531bc-44ed-5d25-b635-572149d8e3ca",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        118.325,
+        79.625
+      ],
+      "end": [
+        118.325,
+        80.4
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "75eede51-d21a-5dc9-92f7-cf75c70fd85e",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        117.3,
+        78.6
+      ],
+      "end": [
+        118.325,
+        79.625
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "80bcdb53-a5ee-5a41-907b-67832b8b857d",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        116.7,
+        81.6
+      ],
+      "end": [
+        118.325,
+        80.4
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "ac6bd2f9-bf7d-5e8c-bc66-a2087be7cd86",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        117.3,
+        77.25
+      ],
+      "end": [
+        117.3,
+        78.6
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "c128e5ec-da39-50c0-88e7-c2cfb52fa74a",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        116.2,
+        82.5
+      ],
+      "end": [
+        117.1,
+        81.6
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "eebd9de9-dee9-5c2f-9415-2bff739a0f26",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        117.1,
+        81.6
+      ],
+      "end": [
+        116.7,
+        81.6
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "a653298e-23b1-5b89-9cc5-3c5f8b42ecc3",
+      "net": "TARGET_PRESENT_N",
+      "layer": "F.Cu",
+      "start": [
+        116.7,
+        81.6
+      ],
+      "end": [
+        116.7,
+        81.6
+      ],
+      "width": 0.6,
+      "via": true
+    },
+    {
+      "uuid": "148f74c4-b43b-5ac4-9006-8df103f612f5",
+      "net": "TARGET_PRESENT_N",
+      "layer": "B.Cu",
+      "start": [
+        113.0,
+        80.925
+      ],
+      "end": [
+        116.025,
+        80.925
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "60a90dd8-b848-5d78-b7ce-cd4af2df721c",
+      "net": "TARGET_PRESENT_N",
+      "layer": "B.Cu",
+      "start": [
+        112.325,
+        80.25
+      ],
+      "end": [
+        113.0,
+        80.925
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "64bbb90c-e4e6-532c-bce3-830748b95ae0",
+      "net": "TARGET_PRESENT_N",
+      "layer": "B.Cu",
+      "start": [
+        116.025,
+        80.925
+      ],
+      "end": [
+        116.7,
+        81.6
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "b4962039-e0b7-54b3-afc9-82fe3120a13d",
+      "net": "TARGET_USB_DM_MCU",
+      "layer": "F.Cu",
+      "start": [
+        110.675,
+        75.25
+      ],
+      "end": [
+        113.925,
+        75.25
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "1ec44115-d309-507d-9dc8-3342b43f9fc1",
+      "net": "TARGET_USB_DP_MCU",
+      "layer": "F.Cu",
+      "start": [
+        110.675,
+        74.75
+      ],
+      "end": [
+        113.925,
+        74.75
+      ],
+      "width": 0.22,
+      "via": false
+    },
+    {
+      "uuid": "439bc701-99db-5559-9b5f-c7f7d809de42",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        86.6375,
+        57.675001
+      ],
+      "end": [
+        86.6375,
+        58.325
+      ],
+      "width": 0.24,
+      "via": false
+    },
+    {
+      "uuid": "72b5972b-a01d-5146-95d5-0b9e79422342",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        83.6,
+        55.7
+      ],
+      "end": [
+        85.25,
+        57.35
+      ],
+      "width": 0.5,
+      "via": false
+    },
+    {
+      "uuid": "86416ddb-f6bb-5341-9d72-fb8f806ea5bf",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        85.9,
+        58.3
+      ],
+      "end": [
+        86.6375,
+        58.325
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "89b19ede-06d1-53bf-9075-6d072221e0a2",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        85.25,
+        57.35
+      ],
+      "end": [
+        85.25,
+        58.3
+      ],
+      "width": 0.5,
+      "via": false
+    },
+    {
+      "uuid": "a2b4eeb2-7be4-5731-8c81-b72f68978119",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        78.35,
+        55.7
+      ],
+      "end": [
+        83.6,
+        55.7
+      ],
+      "width": 0.5,
+      "via": false
+    },
+    {
+      "uuid": "b2204c39-d682-594b-a508-dd891f3cf9d6",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        86.6375,
+        58.325
+      ],
+      "end": [
+        86.6375,
+        58.975
+      ],
+      "width": 0.24,
+      "via": false
+    },
+    {
+      "uuid": "b7e0ba64-6b91-51b6-a572-1e692a20f417",
+      "net": "USB_5V",
+      "layer": "F.Cu",
+      "start": [
+        85.25,
+        58.3
+      ],
+      "end": [
+        85.9,
+        58.3
+      ],
+      "width": 0.4,
+      "via": false
+    },
+    {
+      "uuid": "18c55cc4-7a31-58aa-bb52-946060b07802",
+      "net": "U4_FB",
+      "layer": "F.Cu",
+      "start": [
+        92.0,
+        54.475
+      ],
+      "end": [
+        93.775,
+        55.075
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "abb1e758-b9f7-57aa-87dd-228a266bbff5",
+      "net": "U4_FB",
+      "layer": "F.Cu",
+      "start": [
+        89.3625,
+        57.025
+      ],
+      "end": [
+        89.9,
+        57.025
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "affcc26d-a3cb-5718-96f7-f97440893b71",
+      "net": "U4_FB",
+      "layer": "F.Cu",
+      "start": [
+        89.9,
+        57.025
+      ],
+      "end": [
+        92.0,
+        54.925
+      ],
+      "width": 0.15,
+      "via": false
+    },
+    {
+      "uuid": "b4dabcb2-c20a-5b5f-a0b7-d58518aa38be",
+      "net": "U4_FB",
+      "layer": "F.Cu",
+      "start": [
+        92.0,
+        54.925
+      ],
+      "end": [
+        92.0,
+        54.475
+      ],
+      "width": 0.15,
+      "via": false
+    }
+  ],
+  "zones_removed": [
+    {
+      "uuid": "ae09cc85-14ca-43d1-899d-c019fb4fda47",
+      "net": "GND",
+      "layer": "F.Cu",
+      "rule": false,
+      "teardrop": false,
+      "priority": 1,
+      "bbox": [
+        [
+          79.6,
+          51.2
+        ],
+        [
+          23.4,
+          13.3
+        ]
+      ]
+    }
+  ],
+  "zones_added": [
+    {
+      "uuid": "3d70291b-983e-5262-b778-c1adfd3fc8c2",
+      "net": "VCC_3V45",
+      "layer": "F.Cu",
+      "rule": false,
+      "priority": 1,
+      "outline": [
+        {
+          "outer": [
+            [
+              87.1,
+              51.5
+            ],
+            [
+              99.0,
+              51.5
+            ],
+            [
+              99.0,
+              62.3
+            ],
+            [
+              87.1,
+              62.3
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "fill": [
+        {
+          "outer": [
+            [
+              98.959191,
+              51.518907
+            ],
+            [
+              98.995155,
+              51.568407
+            ],
+            [
+              99.0,
+              51.599
+            ],
+            [
+              99.0,
+              62.201
+            ],
+            [
+              98.981093,
+              62.259191
+            ],
+            [
+              98.931593,
+              62.295155
+            ],
+            [
+              98.901,
+              62.3
+            ],
+            [
+              87.199,
+              62.3
+            ],
+            [
+              87.140809,
+              62.281093
+            ],
+            [
+              87.104845,
+              62.231593
+            ],
+            [
+              87.1,
+              62.201
+            ],
+            [
+              87.1,
+              59.282125
+            ],
+            [
+              87.116685,
+              59.227123
+            ],
+            [
+              87.162474,
+              59.158595
+            ],
+            [
+              87.1755,
+              59.09311
+            ],
+            [
+              87.1755,
+              58.85689
+            ],
+            [
+              87.174979,
+              58.854273
+            ],
+            [
+              87.169256,
+              58.8255
+            ],
+            [
+              87.162474,
+              58.791405
+            ],
+            [
+              87.116684,
+              58.722875
+            ],
+            [
+              87.1,
+              58.667874
+            ],
+            [
+              87.1,
+              58.632125
+            ],
+            [
+              87.116685,
+              58.577123
+            ],
+            [
+              87.162474,
+              58.508595
+            ],
+            [
+              87.1755,
+              58.44311
+            ],
+            [
+              87.1755,
+              58.20689
+            ],
+            [
+              87.162474,
+              58.141405
+            ],
+            [
+              87.162472,
+              58.141402
+            ],
+            [
+              87.116684,
+              58.072875
+            ],
+            [
+              87.1,
+              58.017874
+            ],
+            [
+              87.1,
+              57.982126
+            ],
+            [
+              87.116685,
+              57.927124
+            ],
+            [
+              87.133951,
+              57.901283
+            ],
+            [
+              87.162474,
+              57.858596
+            ],
+            [
+              87.17498,
+              57.795725
+            ],
+            [
+              92.2495,
+              57.795725
+            ],
+            [
+              92.2495,
+              58.854274
+            ],
+            [
+              92.252353,
+              58.884694
+            ],
+            [
+              92.252355,
+              58.884703
+            ],
+            [
+              92.297207,
+              59.012883
+            ],
+            [
+              92.377845,
+              59.122144
+            ],
+            [
+              92.377847,
+              59.122146
+            ],
+            [
+              92.37785,
+              59.12215
+            ],
+            [
+              92.377853,
+              59.122152
+            ],
+            [
+              92.377855,
+              59.122154
+            ],
+            [
+              92.487116,
+              59.202792
+            ],
+            [
+              92.487117,
+              59.202792
+            ],
+            [
+              92.487118,
+              59.202793
+            ],
+            [
+              92.615301,
+              59.247646
+            ],
+            [
+              92.645725,
+              59.250499
+            ],
+            [
+              92.645727,
+              59.2505
+            ],
+            [
+              92.645734,
+              59.2505
+            ],
+            [
+              93.254273,
+              59.2505
+            ],
+            [
+              93.254273,
+              59.250499
+            ],
+            [
+              93.284699,
+              59.247646
+            ],
+            [
+              93.412882,
+              59.202793
+            ],
+            [
+              93.52215,
+              59.12215
+            ],
+            [
+              93.602793,
+              59.012882
+            ],
+            [
+              93.647646,
+              58.884699
+            ],
+            [
+              93.650499,
+              58.854273
+            ],
+            [
+              93.6505,
+              58.854273
+            ],
+            [
+              93.6505,
+              58.843749
+            ],
+            [
+              93.669407,
+              58.785558
+            ],
+            [
+              93.718907,
+              58.749594
+            ],
+            [
+              93.780093,
+              58.749594
+            ],
+            [
+              93.798996,
+              58.758011
+            ],
+            [
+              93.856814,
+              58.791392
+            ],
+            [
+              93.984108,
+              58.8255
+            ],
+            [
+              93.98411,
+              58.8255
+            ],
+            [
+              94.11589,
+              58.8255
+            ],
+            [
+              94.115892,
+              58.8255
+            ],
+            [
+              94.243186,
+              58.791392
+            ],
+            [
+              94.243188,
+              58.79139
+            ],
+            [
+              94.24319,
+              58.79139
+            ],
+            [
+              94.357309,
+              58.725503
+            ],
+            [
+              94.357309,
+              58.725502
+            ],
+            [
+              94.357314,
+              58.7255
+            ],
+            [
+              94.4505,
+              58.632314
+            ],
+            [
+              94.450609,
+              58.632125
+            ],
+            [
+              94.51639,
+              58.51819
+            ],
+            [
+              94.51639,
+              58.518188
+            ],
+            [
+              94.516392,
+              58.518186
+            ],
+            [
+              94.5505,
+              58.390892
+            ],
+            [
+              94.5505,
+              58.259108
+            ],
+            [
+              94.516392,
+              58.131814
+            ],
+            [
+              94.51639,
+              58.131811
+            ],
+            [
+              94.51639,
+              58.131809
+            ],
+            [
+              94.450503,
+              58.01769
+            ],
+            [
+              94.450501,
+              58.017688
+            ],
+            [
+              94.4505,
+              58.017686
+            ],
+            [
+              94.357314,
+              57.9245
+            ],
+            [
+              94.357311,
+              57.924498
+            ],
+            [
+              94.357309,
+              57.924496
+            ],
+            [
+              94.243189,
+              57.858609
+            ],
+            [
+              94.243191,
+              57.858609
+            ],
+            [
+              94.193799,
+              57.845375
+            ],
+            [
+              94.115892,
+              57.8245
+            ],
+            [
+              93.984108,
+              57.8245
+            ],
+            [
+              93.920461,
+              57.841554
+            ],
+            [
+              93.856812,
+              57.858608
+            ],
+            [
+              93.799,
+              57.891987
+            ],
+            [
+              93.739152,
+              57.904708
+            ],
+            [
+              93.683256,
+              57.879821
+            ],
+            [
+              93.652663,
+              57.826833
+            ],
+            [
+              93.6505,
+              57.80625
+            ],
+            [
+              93.6505,
+              57.795727
+            ],
+            [
+              93.650499,
+              57.795725
+            ],
+            [
+              93.647646,
+              57.765305
+            ],
+            [
+              93.647646,
+              57.765301
+            ],
+            [
+              93.602793,
+              57.637118
+            ],
+            [
+              93.52215,
+              57.52785
+            ],
+            [
+              93.522146,
+              57.527847
+            ],
+            [
+              93.522144,
+              57.527845
+            ],
+            [
+              93.412883,
+              57.447207
+            ],
+            [
+              93.284703,
+              57.402355
+            ],
+            [
+              93.284694,
+              57.402353
+            ],
+            [
+              93.254274,
+              57.3995
+            ],
+            [
+              93.254266,
+              57.3995
+            ],
+            [
+              92.645734,
+              57.3995
+            ],
+            [
+              92.645725,
+              57.3995
+            ],
+            [
+              92.615305,
+              57.402353
+            ],
+            [
+              92.615296,
+              57.402355
+            ],
+            [
+              92.487116,
+              57.447207
+            ],
+            [
+              92.377855,
+              57.527845
+            ],
+            [
+              92.377845,
+              57.527855
+            ],
+            [
+              92.297207,
+              57.637116
+            ],
+            [
+              92.252355,
+              57.765296
+            ],
+            [
+              92.252353,
+              57.765305
+            ],
+            [
+              92.2495,
+              57.795725
+            ],
+            [
+              87.17498,
+              57.795725
+            ],
+            [
+              87.1755,
+              57.793111
+            ],
+            [
+              87.1755,
+              57.556891
+            ],
+            [
+              87.162474,
+              57.491406
+            ],
+            [
+              87.116684,
+              57.422876
+            ],
+            [
+              87.1,
+              57.367875
+            ],
+            [
+              87.1,
+              57.332125
+            ],
+            [
+              87.116685,
+              57.277123
+            ],
+            [
+              87.129091,
+              57.258556
+            ],
+            [
+              87.162474,
+              57.208595
+            ],
+            [
+              87.1755,
+              57.14311
+            ],
+            [
+              87.1755,
+              56.906891
+            ],
+            [
+              88.8245,
+              56.906891
+            ],
+            [
+              88.8245,
+              57.143108
+            ],
+            [
+              88.824501,
+              57.14312
+            ],
+            [
+              88.832048,
+              57.181058
+            ],
+            [
+              88.837526,
+              57.208595
+            ],
+            [
+              88.887145,
+              57.282855
+            ],
+            [
+              88.961405,
+              57.332474
+            ],
+            [
+              89.011189,
+              57.342376
+            ],
+            [
+              89.026879,
+              57.345498
+            ],
+            [
+              89.026884,
+              57.345498
+            ],
+            [
+              89.02689,
+              57.3455
+            ],
+            [
+              89.026891,
+              57.3455
+            ],
+            [
+              89.698109,
+              57.3455
+            ],
+            [
+              89.69811,
+              57.3455
+            ],
+            [
+              89.763595,
+              57.332474
+            ],
+            [
+              89.786478,
+              57.317183
+            ],
+            [
+              89.841478,
+              57.3005
+            ],
+            [
+              89.954799,
+              57.3005
+            ],
+            [
+              89.9548,
+              57.3005
+            ],
+            [
+              90.056058,
+              57.258557
+            ],
+            [
+              90.133557,
+              57.181058
+            ],
+            [
+              90.133556,
+              57.181058
+            ],
+            [
+              92.210121,
+              55.104493
+            ],
+            [
+              92.264637,
+              55.076718
+            ],
+            [
+              92.280124,
+              55.075499
+            ],
+            [
+              92.306521,
+              55.075499
+            ],
+            [
+              92.306522,
+              55.075498
+            ],
+            [
+              92.353411,
+              55.068072
+            ],
+            [
+              92.400299,
+              55.060647
+            ],
+            [
+              92.4003,
+              55.060646
+            ],
+            [
+              92.400304,
+              55.060646
+            ],
+            [
+              92.513342,
+              55.00305
+            ],
+            [
+              92.517486,
+              54.998905
+            ],
+            [
+              92.572,
+              54.971126
+            ],
+            [
+              92.619194,
+              54.975119
+            ],
+            [
+              92.872212,
+              55.060646
+            ],
+            [
+              93.107202,
+              55.140079
+            ],
+            [
+              93.156274,
+              55.176625
+            ],
+            [
+              93.1745,
+              55.233865
+            ],
+            [
+              93.1745,
+              55.38152
+            ],
+            [
+              93.174501,
+              55.381523
+            ],
+            [
+              93.189352,
+              55.475299
+            ],
+            [
+              93.189354,
+              55.475304
+            ],
+            [
+              93.24695,
+              55.588342
+            ],
+            [
+              93.336658,
+              55.67805
+            ],
+            [
+              93.449696,
+              55.735646
+            ],
+            [
+              93.543481,
+              55.7505
+            ],
+            [
+              94.006518,
+              55.750499
+            ],
+            [
+              94.00652,
+              55.750499
+            ],
+            [
+              94.006521,
+              55.750498
+            ],
+            [
+              94.053411,
+              55.743072
+            ],
+            [
+              94.100299,
+              55.735647
+            ],
+            [
+              94.100299,
+              55.735646
+            ],
+            [
+              94.100304,
+              55.735646
+            ],
+            [
+              94.213342,
+              55.67805
+            ],
+            [
+              94.30305,
+              55.588342
+            ],
+            [
+              94.360646,
+              55.475304
+            ],
+            [
+              94.3755,
+              55.381519
+            ],
+            [
+              94.375499,
+              54.768482
+            ],
+            [
+              94.375498,
+              54.768477
+            ],
+            [
+              94.8245,
+              54.768477
+            ],
+            [
+              94.8245,
+              55.38152
+            ],
+            [
+              94.824501,
+              55.381523
+            ],
+            [
+              94.839352,
+              55.475299
+            ],
+            [
+              94.839354,
+              55.475304
+            ],
+            [
+              94.89695,
+              55.588342
+            ],
+            [
+              94.986658,
+              55.67805
+            ],
+            [
+              95.099696,
+              55.735646
+            ],
+            [
+              95.193481,
+              55.7505
+            ],
+            [
+              95.656518,
+              55.750499
+            ],
+            [
+              95.65652,
+              55.750499
+            ],
+            [
+              95.656521,
+              55.750498
+            ],
+            [
+              95.703411,
+              55.743072
+            ],
+            [
+              95.750299,
+              55.735647
+            ],
+            [
+              95.750299,
+              55.735646
+            ],
+            [
+              95.750304,
+              55.735646
+            ],
+            [
+              95.863342,
+              55.67805
+            ],
+            [
+              95.95305,
+              55.588342
+            ],
+            [
+              95.981856,
+              55.531806
+            ],
+            [
+              96.025119,
+              55.488544
+            ],
+            [
+              96.085551,
+              55.478973
+            ],
+            [
+              96.119562,
+              55.491016
+            ],
+            [
+              96.206814,
+              55.541392
+            ],
+            [
+              96.334108,
+              55.5755
+            ],
+            [
+              96.33411,
+              55.5755
+            ],
+            [
+              96.46589,
+              55.5755
+            ],
+            [
+              96.465892,
+              55.5755
+            ],
+            [
+              96.593186,
+              55.541392
+            ],
+            [
+              96.593188,
+              55.54139
+            ],
+            [
+              96.59319,
+              55.54139
+            ],
+            [
+              96.707309,
+              55.475503
+            ],
+            [
+              96.707309,
+              55.475502
+            ],
+            [
+              96.707314,
+              55.4755
+            ],
+            [
+              96.8005,
+              55.382314
+            ],
+            [
+              96.800957,
+              55.381522
+            ],
+            [
+              96.86639,
+              55.26819
+            ],
+            [
+              96.86639,
+              55.268188
+            ],
+            [
+              96.866392,
+              55.268186
+            ],
+            [
+              96.9005,
+              55.140892
+            ],
+            [
+              96.9005,
+              55.009108
+            ],
+            [
+              96.866392,
+              54.881814
+            ],
+            [
+              96.86639,
+              54.881811
+            ],
+            [
+              96.86639,
+              54.881809
+            ],
+            [
+              96.800503,
+              54.76769
+            ],
+            [
+              96.800501,
+              54.767688
+            ],
+            [
+              96.8005,
+              54.767686
+            ],
+            [
+              96.707314,
+              54.6745
+            ],
+            [
+              96.707311,
+              54.674498
+            ],
+            [
+              96.707309,
+              54.674496
+            ],
+            [
+              96.593189,
+              54.608609
+            ],
+            [
+              96.593191,
+              54.608609
+            ],
+            [
+              96.543799,
+              54.595375
+            ],
+            [
+              96.465892,
+              54.5745
+            ],
+            [
+              96.334108,
+              54.5745
+            ],
+            [
+              96.2562,
+              54.595375
+            ],
+            [
+              96.206809,
+              54.608609
+            ],
+            [
+              96.119564,
+              54.658981
+            ],
+            [
+              96.059716,
+              54.671703
+            ],
+            [
+              96.00382,
+              54.646816
+            ],
+            [
+              95.981855,
+              54.61819
+            ],
+            [
+              95.953051,
+              54.56166
+            ],
+            [
+              95.95305,
+              54.561658
+            ],
+            [
+              95.863342,
+              54.47195
+            ],
+            [
+              95.750304,
+              54.414354
+            ],
+            [
+              95.750305,
+              54.414354
+            ],
+            [
+              95.656522,
+              54.3995
+            ],
+            [
+              95.193479,
+              54.3995
+            ],
+            [
+              95.193476,
+              54.399501
+            ],
+            [
+              95.0997,
+              54.414352
+            ],
+            [
+              95.099695,
+              54.414354
+            ],
+            [
+              94.986659,
+              54.471949
+            ],
+            [
+              94.896949,
+              54.561659
+            ],
+            [
+              94.839354,
+              54.674695
+            ],
+            [
+              94.8245,
+              54.768477
+            ],
+            [
+              94.375498,
+              54.768477
+            ],
+            [
+              94.375498,
+              54.768475
+            ],
+            [
+              94.360647,
+              54.6747
+            ],
+            [
+              94.360646,
+              54.674698
+            ],
+            [
+              94.360646,
+              54.674696
+            ],
+            [
+              94.30305,
+              54.561658
+            ],
+            [
+              94.213342,
+              54.47195
+            ],
+            [
+              94.100304,
+              54.414354
+            ],
+            [
+              94.100305,
+              54.414354
+            ],
+            [
+              94.006522,
+              54.3995
+            ],
+            [
+              93.543479,
+              54.3995
+            ],
+            [
+              93.543476,
+              54.399501
+            ],
+            [
+              93.4497,
+              54.414352
+            ],
+            [
+              93.449695,
+              54.414354
+            ],
+            [
+              93.336658,
+              54.47195
+            ],
+            [
+              93.336656,
+              54.471951
+            ],
+            [
+              93.25751,
+              54.551096
+            ],
+            [
+              93.202993,
+              54.578873
+            ],
+            [
+              93.155805,
+              54.574879
+            ],
+            [
+              92.742797,
+              54.435271
+            ],
+            [
+              92.693725,
+              54.398725
+            ],
+            [
+              92.675499,
+              54.341484
+            ],
+            [
+              92.675499,
+              54.243478
+            ],
+            [
+              92.675498,
+              54.243476
+            ],
+            [
+              92.660647,
+              54.1497
+            ],
+            [
+              92.660646,
+              54.149698
+            ],
+            [
+              92.660646,
+              54.149696
+            ],
+            [
+              92.60305,
+              54.036658
+            ],
+            [
+              92.513342,
+              53.94695
+            ],
+            [
+              92.400304,
+              53.889354
+            ],
+            [
+              92.400305,
+              53.889354
+            ],
+            [
+              92.306522,
+              53.8745
+            ],
+            [
+              91.693479,
+              53.8745
+            ],
+            [
+              91.693476,
+              53.874501
+            ],
+            [
+              91.5997,
+              53.889352
+            ],
+            [
+              91.599695,
+              53.889354
+            ],
+            [
+              91.486659,
+              53.946949
+            ],
+            [
+              91.396949,
+              54.036659
+            ],
+            [
+              91.339354,
+              54.149695
+            ],
+            [
+              91.3245,
+              54.243477
+            ],
+            [
+              91.3245,
+              54.70652
+            ],
+            [
+              91.324501,
+              54.706523
+            ],
+            [
+              91.339352,
+              54.800299
+            ],
+            [
+              91.339354,
+              54.800304
+            ],
+            [
+              91.39695,
+              54.913342
+            ],
+            [
+              91.439493,
+              54.955885
+            ],
+            [
+              91.467269,
+              55.0104
+            ],
+            [
+              91.457698,
+              55.070832
+            ],
+            [
+              91.439492,
+              55.095891
+            ],
+            [
+              89.846272,
+              56.689111
+            ],
+            [
+              89.791755,
+              56.716888
+            ],
+            [
+              89.756954,
+              56.716205
+            ],
+            [
+              89.69811,
+              56.7045
+            ],
+            [
+              89.02689,
+              56.7045
+            ],
+            [
+              89.026889,
+              56.7045
+            ],
+            [
+              89.026879,
+              56.704501
+            ],
+            [
+              88.961408,
+              56.717525
+            ],
+            [
+              88.961406,
+              56.717525
+            ],
+            [
+              88.961405,
+              56.717526
+            ],
+            [
+              88.961403,
+              56.717526
+            ],
+            [
+              88.961401,
+              56.717528
+            ],
+            [
+              88.887147,
+              56.767143
+            ],
+            [
+              88.887143,
+              56.767147
+            ],
+            [
+              88.837528,
+              56.841401
+            ],
+            [
+              88.837525,
+              56.841408
+            ],
+            [
+              88.824501,
+              56.906879
+            ],
+            [
+              88.8245,
+              56.906891
+            ],
+            [
+              87.1755,
+              56.906891
+            ],
+            [
+              87.1755,
+              56.90689
+            ],
+            [
+              87.162474,
+              56.841405
+            ],
+            [
+              87.112855,
+              56.767145
+            ],
+            [
+              87.111957,
+              56.766545
+            ],
+            [
+              87.1074,
+              56.755429
+            ],
+            [
+              87.106086,
+              56.73794
+            ],
+            [
+              87.1,
+              56.717874
+            ],
+            [
+              87.1,
+              51.599
+            ],
+            [
+              87.118907,
+              51.540809
+            ],
+            [
+              87.168407,
+              51.504845
+            ],
+            [
+              87.199,
+              51.5
+            ],
+            [
+              98.901,
+              51.5
+            ]
+          ],
+          "holes": []
+        }
+      ]
+    },
+    {
+      "uuid": "bb603723-7688-5fc7-b74a-10d06dbf987a",
+      "net": "VCC_3V45",
+      "layer": "B.Cu",
+      "rule": false,
+      "priority": 1,
+      "outline": [
+        {
+          "outer": [
+            [
+              87.1,
+              51.5
+            ],
+            [
+              99.0,
+              51.5
+            ],
+            [
+              99.0,
+              62.3
+            ],
+            [
+              87.1,
+              62.3
+            ]
+          ],
+          "holes": []
+        }
+      ],
+      "fill": [
+        {
+          "outer": [
+            [
+              98.959191,
+              51.518907
+            ],
+            [
+              98.995155,
+              51.568407
+            ],
+            [
+              99.0,
+              51.599
+            ],
+            [
+              99.0,
+              54.5755
+            ],
+            [
+              98.981093,
+              54.633691
+            ],
+            [
+              98.931593,
+              54.669655
+            ],
+            [
+              98.901,
+              54.6745
+            ],
+            [
+              96.73384,
+              54.6745
+            ],
+            [
+              96.684341,
+              54.661236
+            ],
+            [
+              96.593186,
+              54.608608
+            ],
+            [
+              96.465892,
+              54.5745
+            ],
+            [
+              96.334108,
+              54.5745
+            ],
+            [
+              96.2562,
+              54.595375
+            ],
+            [
+              96.206809,
+              54.608609
+            ],
+            [
+              96.09269,
+              54.674496
+            ],
+            [
+              95.999496,
+              54.76769
+            ],
+            [
+              95.933609,
+              54.881809
+            ],
+            [
+              95.933608,
+              54.881814
+            ],
+            [
+              95.8995,
+              55.009108
+            ],
+            [
+              95.8995,
+              55.140892
+            ],
+            [
+              95.929579,
+              55.253151
+            ],
+            [
+              95.933609,
+              55.26819
+            ],
+            [
+              95.999496,
+              55.382309
+            ],
+            [
+              95.999498,
+              55.382311
+            ],
+            [
+              95.9995,
+              55.382314
+            ],
+            [
+              96.092686,
+              55.4755
+            ],
+            [
+              96.092688,
+              55.475501
+            ],
+            [
+              96.09269,
+              55.475503
+            ],
+            [
+              96.20681,
+              55.54139
+            ],
+            [
+              96.206808,
+              55.54139
+            ],
+            [
+              96.206812,
+              55.541391
+            ],
+            [
+              96.206814,
+              55.541392
+            ],
+            [
+              96.334108,
+              55.5755
+            ],
+            [
+              96.33411,
+              55.5755
+            ],
+            [
+              96.46589,
+              55.5755
+            ],
+            [
+              96.465892,
+              55.5755
+            ],
+            [
+              96.593186,
+              55.541392
+            ],
+            [
+              96.684341,
+              55.488763
+            ],
+            [
+              96.73384,
+              55.4755
+            ],
+            [
+              98.901,
+              55.4755
+            ],
+            [
+              98.959191,
+              55.494407
+            ],
+            [
+              98.995155,
+              55.543907
+            ],
+            [
+              99.0,
+              55.5745
+            ],
+            [
+              99.0,
+              57.8255
+            ],
+            [
+              98.981093,
+              57.883691
+            ],
+            [
+              98.931593,
+              57.919655
+            ],
+            [
+              98.901,
+              57.9245
+            ],
+            [
+              94.38384,
+              57.9245
+            ],
+            [
+              94.334341,
+              57.911236
+            ],
+            [
+              94.243186,
+              57.858608
+            ],
+            [
+              94.115892,
+              57.8245
+            ],
+            [
+              93.984108,
+              57.8245
+            ],
+            [
+              93.9062,
+              57.845375
+            ],
+            [
+              93.856809,
+              57.858609
+            ],
+            [
+              93.74269,
+              57.924496
+            ],
+            [
+              93.649496,
+              58.01769
+            ],
+            [
+              93.583609,
+              58.131809
+            ],
+            [
+              93.583608,
+              58.131814
+            ],
+            [
+              93.5495,
+              58.259108
+            ],
+            [
+              93.5495,
+              58.390892
+            ],
+            [
+              93.579579,
+              58.503151
+            ],
+            [
+              93.583609,
+              58.51819
+            ],
+            [
+              93.649496,
+              58.632309
+            ],
+            [
+              93.649498,
+              58.632311
+            ],
+            [
+              93.6495,
+              58.632314
+            ],
+            [
+              93.742686,
+              58.7255
+            ],
+            [
+              93.742688,
+              58.725501
+            ],
+            [
+              93.74269,
+              58.725503
+            ],
+            [
+              93.85681,
+              58.79139
+            ],
+            [
+              93.856808,
+              58.79139
+            ],
+            [
+              93.856812,
+              58.791391
+            ],
+            [
+              93.856814,
+              58.791392
+            ],
+            [
+              93.984108,
+              58.8255
+            ],
+            [
+              93.98411,
+              58.8255
+            ],
+            [
+              94.11589,
+              58.8255
+            ],
+            [
+              94.115892,
+              58.8255
+            ],
+            [
+              94.243186,
+              58.791392
+            ],
+            [
+              94.334341,
+              58.738763
+            ],
+            [
+              94.38384,
+              58.7255
+            ],
+            [
+              98.901,
+              58.7255
+            ],
+            [
+              98.959191,
+              58.744407
+            ],
+            [
+              98.995155,
+              58.793907
+            ],
+            [
+              99.0,
+              58.8245
+            ],
+            [
+              99.0,
+              62.201
+            ],
+            [
+              98.981093,
+              62.259191
+            ],
+            [
+              98.931593,
+              62.295155
+            ],
+            [
+              98.901,
+              62.3
+            ],
+            [
+              87.199,
+              62.3
+            ],
+            [
+              87.140809,
+              62.281093
+            ],
+            [
+              87.104845,
+              62.231593
+            ],
+            [
+              87.1,
+              62.201
+            ],
+            [
+              87.1,
+              51.599
+            ],
+            [
+              87.118907,
+              51.540809
+            ],
+            [
+              87.168407,
+              51.504845
+            ],
+            [
+              87.199,
+              51.5
+            ],
+            [
+              98.901,
+              51.5
+            ]
+          ],
+          "holes": []
+        }
+      ]
+    }
+  ],
+  "drawings": [
+    {
+      "uuid": "f79b4b9b-f140-5a76-bb7c-adb1d66086e0",
+      "text": "USB_5V",
+      "at": [
+        66.5,
+        59.6
+      ]
+    },
+    {
+      "uuid": "2d876276-ddca-53ad-8bbb-10c5e49f9fcc",
+      "text": "3V45",
+      "at": [
+        89.0,
+        67.2
+      ]
+    },
+    {
+      "uuid": "ff032bd8-3f0d-5d4e-b527-b4f8b4478852",
+      "text": "GND",
+      "at": [
+        92.0,
+        67.2
+      ]
+    },
+    {
+      "uuid": "6c1ec6bc-79fd-56f9-8c34-7b17e02ecf61",
+      "text": "DIO",
+      "at": [
+        107.5,
+        67.6
+      ]
+    },
+    {
+      "uuid": "fc7ec99f-1df4-502d-b0b0-1fcda533bf65",
+      "text": "GND",
+      "at": [
+        110.0,
+        67.6
+      ]
+    },
+    {
+      "uuid": "bf122baf-f475-5266-877e-dfb0f169d0cb",
+      "text": "CLK",
+      "at": [
+        112.5,
+        67.6
+      ]
+    },
+    {
+      "uuid": "93faaf41-be96-5257-aa76-1176dea1f898",
+      "text": "RST",
+      "at": [
+        115.0,
+        67.6
+      ]
+    },
+    {
+      "uuid": "d633204b-b157-51c0-a9ef-2b5d4281122c",
+      "text": "3V45",
+      "at": [
+        105.2,
+        68.7
+      ]
+    },
+    {
+      "uuid": "d86e94ce-4316-5814-9cc1-40e5f8ad2921",
+      "text": "PWR",
+      "at": [
+        61.5,
+        87.8
+      ]
+    },
+    {
+      "uuid": "b39c6262-c345-5138-9a95-d29e31c9dd79",
+      "text": "REV C4.6",
+      "at": [
+        115.5,
+        55.5
+      ]
+    },
+    {
+      "uuid": "23ba5a7c-af1b-5678-a615-19d6c4ee8308",
+      "text": "DEBUG",
+      "at": [
+        120.0,
+        66.0
+      ]
+    },
+    {
+      "uuid": "200a60ef-54ec-5327-a979-1b623b16b31e",
+      "text": "ACT",
+      "at": [
+        123.5,
+        87.8
+      ]
+    },
+    {
+      "uuid": "a428a035-0758-58ac-9a26-bfcea4ce7050",
+      "text": "USB FS DEVICE / SHARED GND",
+      "at": [
+        73.0,
+        97.5
+      ]
+    },
+    {
+      "uuid": "157c1f9b-2658-5fa4-959e-c95f6fa58391",
+      "text": "BOOT",
+      "at": [
+        103.0,
+        64.099999
+      ]
+    },
+    {
+      "uuid": "89f44361-3f6e-522a-aa18-ae5c44449f67",
+      "text": "RESET",
+      "at": [
+        114.0,
+        64.099999
+      ]
+    },
+    {
+      "uuid": "7b3519c3-a91a-5161-8051-c20156c07d35",
+      "text": "CONTROL",
+      "at": [
+        56.0,
+        84.0
+      ]
+    },
+    {
+      "uuid": "c0df84f7-ad93-5169-8c23-f238b67b2edd",
+      "text": "USB 5V ONLY",
+      "at": [
+        65.0,
+        52.0
+      ]
+    },
+    {
+      "uuid": "d2e05713-f061-57fd-b8da-b03487f07402",
+      "text": "TARGET",
+      "at": [
+        124.0,
+        84.0
+      ]
+    },
+    {
+      "uuid": "7e6b23b3-e5ba-517d-a555-f6d8c6964b29",
+      "text": "FD21C",
+      "at": [
+        115.5,
+        53.0
+      ]
+    },
+    {
+      "uuid": "f8806da9-84e5-5b18-bbac-b0bbfce12bdd",
+      "text": "DEBUG 3V45: MEASURE ONLY",
+      "at": [
+        101.0,
+        97.5
+      ]
+    },
+    {
+      "uuid": "28440ca2-e80d-54eb-bf58-e9068c1e6aa9",
+      "text": "TARGET USB ISP\nHold BOOT\nTap RESET\nRelease BOOT",
+      "at": [
+        117.0,
+        92.0
+      ]
+    },
+    {
+      "uuid": "6f0e308d-f533-521f-a418-c9161e2edfa4",
+      "text": "CONTROL powers board\nTARGET VBUS sense only",
+      "at": [
+        75.0,
+        90.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "status": "PASS_ACTUAL_STEP_RENDER_AND_JSON_DIMENSIONS",
+  "revision": "FD21C RevC4.6 / E2",
+  "source_parameters_sha256": "43362e97e1cf079484f8afef5aa07487c47cd85a40a4403ad78073bfb7adb942",
+  "source_step_sha256": {
+    "base": "18bda9e6f6c28f0023407fb9d1d3294255a74562d32331d79f2c456ca4e4d172",
+    "lid": "f4af9e715eddd75606f75737a3d94146c582bb455d7c12da384847170513788b",
+    "button_local": "8ecdb29268098d369e0738f6c021d5f33d2ca1d06e167d241d8a52bd3611cfbe",
+    "board": "fa19708bbf3fdfcfb710097b7d95f4c3078f61147562b510194bc6436a336b0b",
+    "missing": "809a20e8afb65cfb6bdbe9509bc2e6871b45403f115745e2ca4b1de294c5a80c",
+    "hardware": "e779e7c46aa6f6ca38ba5b36e45d0a5a38fe18f739a87fb6bf2e248acddd280f"
+  },
+  "outer_mm": [
+    86.0,
+    56.0,
+    15.6
+  ],
+  "pcb_bottom_top_mm": [
+    5.0,
+    6.6
+  ],
+  "button_maximum_z_mm": 17.0,
+  "button_display_position": "maximum floating height; not a fixed resting position",
+  "exploded_display_offsets_mm": {
+    "PCB": 10.14,
+    "lid": 28.08,
+    "buttons": 33.08
+  },
+  "checks": [
+    {
+      "check": "base STEP bounds agree with JSON",
+      "max_error_mm": 6.927791673660977e-14,
+      "pass": true
+    },
+    {
+      "check": "lid STEP bounds agree with JSON",
+      "max_error_mm": 0.0,
+      "pass": true
+    },
+    {
+      "check": "button_local STEP bounds agree with JSON",
+      "max_error_mm": 8.881784197001252e-16,
+      "pass": true
+    }
+  ],
+  "outputs": {
+    "FD21C-RevC4.6-E2-preview.png": "50b9804c41cd06df891896881bf8e3dd63f244e7c01a5017c9f24cc2346e6edd",
+    "FD21C-RevC4.6-E2-exploded.png": "4dd89d9c99600efba0e294e4788c096ffab898e240bcfefb0b8e5101e5fbdc14"
+  },
+  "notes": [
+    "Actual STEP geometry; no AI-created geometry.",
+    "Silver fasteners are the builder's fit envelopes, without detailed thread/socket geometry.",
+    "Nominal CAD only; not test printed."
+  ]
+}

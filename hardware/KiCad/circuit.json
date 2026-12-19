@@ -1,0 +1,1802 @@
+{
+  "name": "FD21C-RevC4",
+  "revision": "C4.6",
+  "root_uuid": "e8cca4eb-4b96-5384-b2cf-8bc5953fb632",
+  "components": [
+    {
+      "ref": "U1",
+      "value": "CH32V305RBT6",
+      "footprint": "FD21C-RevC4:LQFP-64_10x10mm_P0.5mm",
+      "pins": {
+        "1": "VCC_3V45",
+        "13": "VCC_3V45",
+        "19": "VCC_3V45",
+        "32": "VCC_3V45",
+        "48": "VCC_3V45",
+        "64": "VCC_3V45",
+        "60": "BOOT0",
+        "28": "BOOT1",
+        "25": "CTRL_CONFIGURED_N",
+        "7": "CTRL_RST_N",
+        "37": "CTRL_SLEEP_N",
+        "29": "CTRL_UART_RX",
+        "30": "CTRL_UART_TX",
+        "12": "GND",
+        "18": "GND",
+        "31": "GND",
+        "47": "GND",
+        "63": "GND",
+        "15": "LED_ACT",
+        "14": "LED_PWR",
+        "5": "MCU_HSE_IN",
+        "6": "MCU_HSE_OUT",
+        "49": "SWCLK",
+        "46": "SWDIO",
+        "8": "TARGET_PRESENT_N",
+        "44": "TARGET_USB_DM_MCU",
+        "45": "TARGET_USB_DP_MCU",
+        "34": "UART_BRIDGE_READY_N",
+        "35": "UART_MCU_READY_N",
+        "16": null,
+        "17": null,
+        "20": null,
+        "21": null,
+        "22": null,
+        "23": null,
+        "41": null,
+        "42": null,
+        "43": null,
+        "50": null,
+        "26": null,
+        "27": null,
+        "55": null,
+        "56": null,
+        "57": null,
+        "58": null,
+        "59": null,
+        "61": null,
+        "62": null,
+        "33": null,
+        "36": null,
+        "9": null,
+        "10": null,
+        "11": null,
+        "24": null,
+        "38": null,
+        "39": null,
+        "40": null,
+        "51": null,
+        "52": null,
+        "53": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "54": null
+      },
+      "page": "03_mcu",
+      "x": 145,
+      "y": 92,
+      "pin_names": {
+        "1": "VBAT",
+        "2": "PC13",
+        "3": "PC14/OSC32_IN",
+        "4": "PC15/OSC32_OUT",
+        "5": "OSC_IN/PD0",
+        "6": "OSC_OUT/PD1",
+        "7": "NRST",
+        "8": "PC0",
+        "9": "PC1",
+        "10": "PC2",
+        "11": "PC3",
+        "12": "VSSA",
+        "13": "VDDA",
+        "14": "PA0",
+        "15": "PA1",
+        "16": "PA2",
+        "17": "PA3",
+        "18": "VSS_4",
+        "19": "VDD_4",
+        "20": "PA4",
+        "21": "PA5",
+        "22": "PA6",
+        "23": "PA7",
+        "24": "PC4",
+        "25": "PC5",
+        "26": "PB0",
+        "27": "PB1",
+        "28": "PB2/BOOT1",
+        "29": "PB10/USART3_TX",
+        "30": "PB11/USART3_RX",
+        "31": "VSS_1",
+        "32": "VIO_1",
+        "33": "PB12",
+        "34": "PB13/USART3_CTS",
+        "35": "PB14/USART3_RTS",
+        "36": "PB15",
+        "37": "PC6",
+        "38": "PC7",
+        "39": "PC8",
+        "40": "PC9",
+        "41": "PA8",
+        "42": "PA9/USART1_TX/OTG_FS_VBUS",
+        "43": "PA10/USART1_RX/OTG_FS_ID",
+        "44": "PA11/OTG_FS_DM",
+        "45": "PA12/OTG_FS_DP",
+        "46": "PA13/SWDIO",
+        "47": "VSS_2",
+        "48": "VDD_2",
+        "49": "PA14/SWCLK",
+        "50": "PA15",
+        "51": "PC10",
+        "52": "PC11",
+        "53": "PC12",
+        "54": "PD2",
+        "55": "PB3",
+        "56": "PB4",
+        "57": "PB5",
+        "58": "PB6/USBHS_DM",
+        "59": "PB7/USBHS_DP",
+        "60": "BOOT0",
+        "61": "PB8",
+        "62": "PB9",
+        "63": "VSS_3",
+        "64": "VIO_3"
+      },
+      "pin_types": {
+        "1": "power_in",
+        "2": "bidirectional",
+        "3": "bidirectional",
+        "4": "bidirectional",
+        "5": "input",
+        "6": "output",
+        "7": "input",
+        "8": "bidirectional",
+        "9": "bidirectional",
+        "10": "bidirectional",
+        "11": "bidirectional",
+        "12": "power_in",
+        "13": "power_in",
+        "14": "bidirectional",
+        "15": "bidirectional",
+        "16": "bidirectional",
+        "17": "bidirectional",
+        "18": "power_in",
+        "19": "power_in",
+        "20": "bidirectional",
+        "21": "bidirectional",
+        "22": "bidirectional",
+        "23": "bidirectional",
+        "24": "bidirectional",
+        "25": "bidirectional",
+        "26": "bidirectional",
+        "27": "bidirectional",
+        "28": "bidirectional",
+        "29": "bidirectional",
+        "30": "bidirectional",
+        "31": "power_in",
+        "32": "power_in",
+        "33": "bidirectional",
+        "34": "bidirectional",
+        "35": "bidirectional",
+        "36": "bidirectional",
+        "37": "bidirectional",
+        "38": "bidirectional",
+        "39": "bidirectional",
+        "40": "bidirectional",
+        "41": "bidirectional",
+        "42": "bidirectional",
+        "43": "bidirectional",
+        "44": "bidirectional",
+        "45": "bidirectional",
+        "46": "bidirectional",
+        "47": "power_in",
+        "48": "power_in",
+        "49": "bidirectional",
+        "50": "bidirectional",
+        "51": "bidirectional",
+        "52": "bidirectional",
+        "53": "bidirectional",
+        "54": "bidirectional",
+        "55": "bidirectional",
+        "56": "bidirectional",
+        "57": "bidirectional",
+        "58": "bidirectional",
+        "59": "bidirectional",
+        "60": "input",
+        "61": "bidirectional",
+        "62": "bidirectional",
+        "63": "power_in",
+        "64": "power_in"
+      },
+      "width": 27.94,
+      "datasheet": "https://file.wch.cn/download/file?id=416",
+      "description": "WCH CH32V305RBT6; PC0 active-low TARGET sense; PA9/PA10 unused; native TARGET USB ISP and WCH two-wire debug",
+      "source_footprint": "FD21C-RevC:LQFP-64_10x10mm_P0.5mm",
+      "uuid": "2c0fa2fb-f7ea-5378-9b23-07b99c2b6788",
+      "lib_id": "FD21C-RevC4:U1"
+    },
+    {
+      "ref": "C1",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 35,
+      "y": 175,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U1 pin 19 local bypass, X7R",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "34b54e7d-3184-5f7b-af51-d743dfba17b1",
+      "lib_id": "FD21C-RevC4:C1"
+    },
+    {
+      "ref": "C2",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 105,
+      "y": 175,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U1 pin 48 local bypass, X7R",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "a8546b21-c533-5fbe-939e-2202b0e6210b",
+      "lib_id": "FD21C-RevC4:C2"
+    },
+    {
+      "ref": "C18",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 175,
+      "y": 175,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U1 pin 32 local bypass, X7R",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "6bc68fbd-6b84-57bc-90be-a974cc57aac1",
+      "lib_id": "FD21C-RevC4:C18"
+    },
+    {
+      "ref": "C19",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 245,
+      "y": 175,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U1 pin 64 local bypass, X7R",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "7e32c289-b8e8-5bbf-9384-47dc1ffb0374",
+      "lib_id": "FD21C-RevC4:C19"
+    },
+    {
+      "ref": "C5",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 315,
+      "y": 175,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U1 pin 1 local bypass, X7R",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "8462cee8-494c-578b-b6fa-d7db7b9dd672",
+      "lib_id": "FD21C-RevC4:C5"
+    },
+    {
+      "ref": "C3",
+      "value": "1uF 16V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 35,
+      "y": 215,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U1 VDDA13 low-frequency bypass",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "bb8c379a-4b64-5f86-bceb-49785e7d838f",
+      "lib_id": "FD21C-RevC4:C3"
+    },
+    {
+      "ref": "C4",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 105,
+      "y": 215,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U1 VDDA13 high-frequency bypass",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "517efba0-e29a-5c77-a5d3-3706fdcd4c12",
+      "lib_id": "FD21C-RevC4:C4"
+    },
+    {
+      "ref": "C20",
+      "value": "1uF 16V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 175,
+      "y": 215,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "X7R +/-10%; 1uF local MCU bulk bypass; included in LDO output capacitance budget.",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "fccf785d-9b75-5462-860b-fe31e22fd03a",
+      "lib_id": "FD21C-RevC4:C20"
+    },
+    {
+      "ref": "R1",
+      "value": "10kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "BOOT0",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 265,
+      "y": 58,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "46038eb7-3c79-504b-a0fe-668695039424",
+      "lib_id": "FD21C-RevC4:R1"
+    },
+    {
+      "ref": "R13",
+      "value": "10kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "BOOT1",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 335,
+      "y": 58,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "020d2b11-b225-53de-908b-9b2a6cad55fd",
+      "lib_id": "FD21C-RevC4:R13"
+    },
+    {
+      "ref": "R2",
+      "value": "10kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "CTRL_RST_N"
+      },
+      "page": "03_mcu",
+      "x": 265,
+      "y": 102,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "b9364e5f-2ecb-5ced-8e65-186f2e8e3dab",
+      "lib_id": "FD21C-RevC4:R2"
+    },
+    {
+      "ref": "C16",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "CTRL_RST_N",
+        "2": "GND"
+      },
+      "page": "03_mcu",
+      "x": 335,
+      "y": 102,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "4b0ee4c1-4246-5ac0-9f3e-a8656c3c4e01",
+      "lib_id": "FD21C-RevC4:C16"
+    },
+    {
+      "ref": "Y2",
+      "value": "8MHz CL20pF ESR<=80ohm",
+      "footprint": "FD21C-RevC4:Crystal_SMD_5032-2Pin_5.0x3.2mm",
+      "pins": {
+        "1": "MCU_HSE_IN",
+        "2": "MCU_HSE_OUT"
+      },
+      "page": "03_mcu",
+      "x": 300,
+      "y": 145,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "YXC X50328MSB2GI; 8MHz 5032-2P, CL20pF, ESR<=80ohm; C14/C15=33pF with assumed3.5pF stray; verify startup/drive.",
+      "source_footprint": "FD21C-RevC:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+      "uuid": "5525b4ce-e357-5d19-b600-bdea243da78c",
+      "lib_id": "FD21C-RevC4:Y2"
+    },
+    {
+      "ref": "C14",
+      "value": "33pF 50V C0G 5%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "2": "GND",
+        "1": "MCU_HSE_IN"
+      },
+      "page": "03_mcu",
+      "x": 265,
+      "y": 215,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "c838d78c-9802-5a4a-a8f3-38ef69f1955c",
+      "lib_id": "FD21C-RevC4:C14"
+    },
+    {
+      "ref": "C15",
+      "value": "33pF 50V C0G 5%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "2": "GND",
+        "1": "MCU_HSE_OUT"
+      },
+      "page": "03_mcu",
+      "x": 335,
+      "y": 215,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "babbff2d-c213-5579-adf4-7e1c2cf23b67",
+      "lib_id": "FD21C-RevC4:C15"
+    },
+    {
+      "ref": "J1",
+      "value": "USB4105-GF-A",
+      "footprint": "FD21C-RevC4:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "pins": {
+        "A5": "CC1_CTRL",
+        "B5": "CC2_CTRL",
+        "A7": "CTRL_USB_DM",
+        "B7": "CTRL_USB_DM",
+        "A6": "CTRL_USB_DP",
+        "B6": "CTRL_USB_DP",
+        "A1": "GND",
+        "A12": "GND",
+        "B1": "GND",
+        "B12": "GND",
+        "SH": "GND",
+        "A4": "VBUS_CTRL",
+        "A9": "VBUS_CTRL",
+        "B4": "VBUS_CTRL",
+        "B9": "VBUS_CTRL",
+        "A8": null,
+        "B8": null
+      },
+      "page": "02_control",
+      "x": 65,
+      "y": 73,
+      "pin_names": {
+        "A1": "GND",
+        "A12": "GND",
+        "B1": "GND",
+        "B12": "GND",
+        "SH": "SHIELD",
+        "A4": "VBUS",
+        "A9": "VBUS",
+        "B4": "VBUS",
+        "B9": "VBUS",
+        "A5": "CC1",
+        "B5": "CC2",
+        "A6": "D+",
+        "B6": "D+",
+        "A7": "D-",
+        "B7": "D-",
+        "A8": "SBU",
+        "B8": "SBU"
+      },
+      "pin_types": {},
+      "width": 10.16,
+      "datasheet": "https://gct.co/files/drawings/usb4105.pdf",
+      "description": "CTRL USB2 UFP; duplicate data contacts tied; shields direct GND",
+      "source_footprint": "FD21C-RevC:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "uuid": "94382eb1-6641-5c22-a4de-4b63c2527b63",
+      "lib_id": "FD21C-RevC4:J1"
+    },
+    {
+      "ref": "U5",
+      "value": "ESD5305F-6/TR",
+      "footprint": "FD21C-RevC4:SOT-23-6",
+      "pins": {
+        "3": "CTRL_USB_DM",
+        "1": "CTRL_USB_DP",
+        "2": "GND",
+        "4": null,
+        "6": null,
+        "5": null
+      },
+      "page": "02_control",
+      "x": 180,
+      "y": 75,
+      "pin_names": {
+        "1": "IO1",
+        "2": "GND",
+        "3": "IO2",
+        "4": "IO3",
+        "5": "VCC_FLOAT",
+        "6": "IO4"
+      },
+      "pin_types": {
+        "2": "power_in"
+      },
+      "width": 12.7,
+      "description": "ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.",
+      "datasheet": "https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf",
+      "source_footprint": "FD21C-RevC:SOT-23-6",
+      "uuid": "535b920c-8514-52c4-ba5f-b1fab4671356",
+      "lib_id": "FD21C-RevC4:U5"
+    },
+    {
+      "ref": "J2",
+      "value": "USB4105-GF-A",
+      "footprint": "FD21C-RevC4:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "pins": {
+        "A5": "CC1_TARGET",
+        "B5": "CC2_TARGET",
+        "A1": "GND",
+        "A12": "GND",
+        "B1": "GND",
+        "B12": "GND",
+        "SH": "GND",
+        "A7": "TARGET_USB_DM",
+        "B7": "TARGET_USB_DM",
+        "A6": "TARGET_USB_DP",
+        "B6": "TARGET_USB_DP",
+        "A4": "VBUS_TARGET",
+        "A9": "VBUS_TARGET",
+        "B4": "VBUS_TARGET",
+        "B9": "VBUS_TARGET",
+        "A8": null,
+        "B8": null
+      },
+      "page": "04_target_debug",
+      "x": 65,
+      "y": 73,
+      "pin_names": {
+        "A1": "GND",
+        "A12": "GND",
+        "B1": "GND",
+        "B12": "GND",
+        "SH": "SHIELD",
+        "A4": "VBUS",
+        "A9": "VBUS",
+        "B4": "VBUS",
+        "B9": "VBUS",
+        "A5": "CC1",
+        "B5": "CC2",
+        "A6": "D+",
+        "B6": "D+",
+        "A7": "D-",
+        "B7": "D-",
+        "A8": "SBU",
+        "B8": "SBU"
+      },
+      "pin_types": {},
+      "width": 10.16,
+      "datasheet": "https://gct.co/files/drawings/usb4105.pdf",
+      "description": "TARGET USB2 UFP; duplicate data contacts tied; shields direct GND",
+      "source_footprint": "FD21C-RevC:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "uuid": "05967e07-9233-562f-ad33-8a8ece4c9159",
+      "lib_id": "FD21C-RevC4:J2"
+    },
+    {
+      "ref": "U6",
+      "value": "ESD5305F-6/TR",
+      "footprint": "FD21C-RevC4:SOT-23-6",
+      "pins": {
+        "2": "GND",
+        "3": "TARGET_USB_DM",
+        "1": "TARGET_USB_DP",
+        "4": null,
+        "6": null,
+        "5": null
+      },
+      "page": "04_target_debug",
+      "x": 180,
+      "y": 75,
+      "pin_names": {
+        "1": "IO1",
+        "2": "GND",
+        "3": "IO2",
+        "4": "IO3",
+        "5": "VCC_FLOAT",
+        "6": "IO4"
+      },
+      "pin_types": {
+        "2": "power_in"
+      },
+      "width": 12.7,
+      "description": "ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.",
+      "datasheet": "https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf",
+      "source_footprint": "FD21C-RevC:SOT-23-6",
+      "uuid": "272521ab-3932-58bc-a5c9-d29170ac08e1",
+      "lib_id": "FD21C-RevC4:U6"
+    },
+    {
+      "ref": "U2",
+      "value": "CH341A",
+      "footprint": "FD21C-RevC4:SOIC-28W_7.5x17.9mm_P1.27mm",
+      "pins": {
+        "28": "VCC_3V45",
+        "9": "VCC_3V45",
+        "1": "CTRL_CONFIGURED_N",
+        "22": "CTRL_SLEEP_N",
+        "6": "CTRL_UART_RX",
+        "5": "CTRL_UART_TX",
+        "11": "CTRL_USB_DM",
+        "10": "CTRL_USB_DP",
+        "20": "DTR_N",
+        "12": "GND",
+        "15": "GND",
+        "25": "UART_BRIDGE_READY_N",
+        "27": "UART_MCU_READY_N",
+        "2": "UART_RSTI",
+        "13": "UART_XI",
+        "14": "UART_XO",
+        "18": null,
+        "16": null,
+        "8": null,
+        "3": null,
+        "7": null,
+        "19": null,
+        "17": null,
+        "4": null,
+        "21": null,
+        "24": null,
+        "23": null,
+        "26": null
+      },
+      "page": "02_control",
+      "x": 315,
+      "y": 75,
+      "pin_names": {
+        "1": "ACT#",
+        "2": "RSTI",
+        "3": "IN7",
+        "4": "ROV#",
+        "5": "TXD",
+        "6": "RXD",
+        "7": "INT#",
+        "8": "IN3",
+        "9": "V3",
+        "10": "UD+",
+        "11": "UD-",
+        "12": "GND",
+        "13": "XI",
+        "14": "XO",
+        "15": "CTS#",
+        "16": "DSR#",
+        "17": "RI#",
+        "18": "DCD#",
+        "19": "OUT#",
+        "20": "DTR#",
+        "21": "RTS#",
+        "22": "SLP#",
+        "23": "SDA",
+        "24": "SCL",
+        "25": "RDY#",
+        "26": "TNOW",
+        "27": "TEN#",
+        "28": "VCC"
+      },
+      "pin_types": {
+        "1": "output",
+        "2": "input",
+        "3": "input",
+        "4": "output",
+        "5": "output",
+        "6": "input",
+        "7": "input",
+        "8": "input",
+        "9": "power_in",
+        "10": "bidirectional",
+        "11": "bidirectional",
+        "12": "power_in",
+        "13": "input",
+        "14": "output",
+        "15": "input",
+        "16": "input",
+        "17": "input",
+        "18": "input",
+        "19": "output",
+        "20": "output",
+        "21": "output",
+        "22": "output",
+        "23": "bidirectional",
+        "24": "open_collector",
+        "25": "output",
+        "26": "output",
+        "27": "input",
+        "28": "power_in"
+      },
+      "width": 15.24,
+      "description": "3.3V supply class, nominal3.45V: VCC/V3 tied; TEN#=MCU RTS, RDY#=MCU CTS; SDA/SCL NC selects UART.",
+      "datasheet": "https://www.wch.cn/downloads/CH341DS1_PDF.html",
+      "source_footprint": "FD21C-RevC:SOIC-28W_7.5x17.9mm_P1.27mm",
+      "uuid": "5837c267-df3f-5e7f-bf0e-88118052c89b",
+      "lib_id": "FD21C-RevC4:U2"
+    },
+    {
+      "ref": "Y1",
+      "value": "12MHz CL12pF ±10ppm",
+      "footprint": "FD21C-RevC4:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+      "pins": {
+        "2": "GND",
+        "4": "GND",
+        "1": "UART_XI",
+        "3": "UART_XO"
+      },
+      "page": "02_control",
+      "x": 80,
+      "y": 138,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "CH341A requires external crystal; CL12pF and 18pF loads with estimated3pF stray",
+      "source_footprint": "FD21C-RevC:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+      "uuid": "f59547e1-6fe3-587a-9505-24645c0e67be",
+      "lib_id": "FD21C-RevC4:Y1"
+    },
+    {
+      "ref": "C12",
+      "value": "18pF 50V C0G ±5%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "2": "GND",
+        "1": "UART_XI"
+      },
+      "page": "02_control",
+      "x": 35,
+      "y": 185,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "cb13dbce-c869-50ac-b1a3-9ef502416bf7",
+      "lib_id": "FD21C-RevC4:C12"
+    },
+    {
+      "ref": "C13",
+      "value": "18pF 50V C0G ±5%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "2": "GND",
+        "1": "UART_XO"
+      },
+      "page": "02_control",
+      "x": 105,
+      "y": 185,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "8f33055e-cceb-56df-9979-f7c5d48de95e",
+      "lib_id": "FD21C-RevC4:C13"
+    },
+    {
+      "ref": "C6",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "02_control",
+      "x": 175,
+      "y": 138,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U2 V3 pin9 local bypass",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "55ece7a9-34ea-572b-adf8-7c2bbce30973",
+      "lib_id": "FD21C-RevC4:C6"
+    },
+    {
+      "ref": "C7",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "02_control",
+      "x": 245,
+      "y": 138,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "U2 VCC pin28 local bypass",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "525ae455-92ef-57de-a7fa-a1542c297a5d",
+      "lib_id": "FD21C-RevC4:C7"
+    },
+    {
+      "ref": "C8",
+      "value": "1uF 16V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "02_control",
+      "x": 315,
+      "y": 138,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "X7R +/-10%; 1uF local CH341A bulk bypass; included in LDO output capacitance budget.",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "ebc32599-e0a7-56ee-99b3-b56e3b74357f",
+      "lib_id": "FD21C-RevC4:C8"
+    },
+    {
+      "ref": "C21",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "UART_RSTI"
+      },
+      "page": "02_control",
+      "x": 175,
+      "y": 185,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "CH341A RSTI active-high power-on pulse; internal pulldown",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "cdc6aa78-2f80-59b9-8143-bcc0170c7c51",
+      "lib_id": "FD21C-RevC4:C21"
+    },
+    {
+      "ref": "C17",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "DTR_N",
+        "2": "RESET_EDGE"
+      },
+      "page": "02_control",
+      "x": 35,
+      "y": 235,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "Replaces mis-designated R3 coupling capacitor; physical rising edge",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "f7bfe1dc-7832-5ca2-868e-390739f001de",
+      "lib_id": "FD21C-RevC4:C17"
+    },
+    {
+      "ref": "R14",
+      "value": "10kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "2": "RESET_BASE",
+        "1": "RESET_EDGE"
+      },
+      "page": "02_control",
+      "x": 105,
+      "y": 235,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "af7bf498-2fcc-5ceb-aaa2-26efe632ba9b",
+      "lib_id": "FD21C-RevC4:R14"
+    },
+    {
+      "ref": "R15",
+      "value": "100kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "2": "GND",
+        "1": "RESET_BASE"
+      },
+      "page": "02_control",
+      "x": 175,
+      "y": 235,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "d02c7f3f-b505-519a-a62c-fb61978ddf39",
+      "lib_id": "FD21C-RevC4:R15"
+    },
+    {
+      "ref": "Q2",
+      "value": "LMBT3904LT1G",
+      "footprint": "FD21C-RevC4:SOT-23",
+      "pins": {
+        "3": "CTRL_RST_N",
+        "2": "GND",
+        "1": "RESET_BASE"
+      },
+      "page": "02_control",
+      "x": 270,
+      "y": 232,
+      "pin_names": {
+        "1": "B",
+        "2": "E",
+        "3": "C"
+      },
+      "pin_types": {
+        "1": "input",
+        "2": "passive",
+        "3": "open_collector"
+      },
+      "kind": "npn",
+      "width": 10.16,
+      "left": [
+        1,
+        2
+      ],
+      "right": [
+        3
+      ],
+      "description": "LRC NPN; 1 base, 2 emitter, 3 collector",
+      "datasheet": "https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf",
+      "source_footprint": "FD21C-RevC:SOT-23",
+      "uuid": "f6395dea-90a9-5379-9e1f-4d1f1d730636",
+      "lib_id": "FD21C-RevC4:Q2"
+    },
+    {
+      "ref": "D3",
+      "value": "L1N4148WT1G",
+      "footprint": "FD21C-RevC4:D_SOD-123",
+      "pins": {
+        "2": "GND",
+        "1": "RESET_BASE"
+      },
+      "page": "02_control",
+      "x": 350,
+      "y": 232,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "diode",
+      "description": "LRC diode K at reset base, A at GND; clips negative B-E pulse",
+      "datasheet": "https://www.lrc.cn/Upload/PDF/Product/SWI/L1N4148WT1G.pdf",
+      "source_footprint": "FD21C-RevC:D_SOD-123",
+      "uuid": "1bff1979-a591-53bf-baf5-4a0b38984aa7",
+      "lib_id": "FD21C-RevC4:D3"
+    },
+    {
+      "ref": "R11",
+      "value": "5.1kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "CC1_TARGET",
+        "2": "GND"
+      },
+      "page": "04_target_debug",
+      "x": 35,
+      "y": 135,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "49e9883f-49ff-5769-9258-c7b424d01870",
+      "lib_id": "FD21C-RevC4:R11"
+    },
+    {
+      "ref": "R12",
+      "value": "5.1kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "CC2_TARGET",
+        "2": "GND"
+      },
+      "page": "04_target_debug",
+      "x": 105,
+      "y": 135,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "5f6cd1c8-5b8e-5ce7-a97a-a25769f9c09b",
+      "lib_id": "FD21C-RevC4:R12"
+    },
+    {
+      "ref": "R18",
+      "value": "47kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "2": "TARGET_SENSE_B",
+        "1": "VBUS_TARGET"
+      },
+      "page": "04_target_debug",
+      "x": 35,
+      "y": 190,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "b438c157-f8b0-54f7-a8b7-3d02571e7ce2",
+      "lib_id": "FD21C-RevC4:R18"
+    },
+    {
+      "ref": "R19",
+      "value": "100kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "2": "GND",
+        "1": "TARGET_SENSE_B"
+      },
+      "page": "04_target_debug",
+      "x": 105,
+      "y": 190,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "841f97ee-be37-567b-a3fc-100220ca2277",
+      "lib_id": "FD21C-RevC4:R19"
+    },
+    {
+      "ref": "Q3",
+      "value": "LMBT3904LT1G",
+      "footprint": "FD21C-RevC4:SOT-23",
+      "pins": {
+        "2": "GND",
+        "3": "TARGET_PRESENT_N",
+        "1": "TARGET_SENSE_B"
+      },
+      "page": "04_target_debug",
+      "x": 205,
+      "y": 190,
+      "pin_names": {
+        "1": "B",
+        "2": "E",
+        "3": "C"
+      },
+      "pin_types": {
+        "1": "input",
+        "2": "passive",
+        "3": "open_collector"
+      },
+      "kind": "npn",
+      "width": 10.16,
+      "left": [
+        1,
+        2
+      ],
+      "right": [
+        3
+      ],
+      "description": "LRC NPN; 1 base, 2 emitter, 3 collector",
+      "datasheet": "https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf",
+      "source_footprint": "FD21C-RevC:SOT-23",
+      "uuid": "726127d6-ea6d-53c8-b34a-6c97f3b00c5b",
+      "lib_id": "FD21C-RevC4:Q3"
+    },
+    {
+      "ref": "R20",
+      "value": "10kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "TARGET_PRESENT_N"
+      },
+      "page": "04_target_debug",
+      "x": 290,
+      "y": 190,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "9e71b8c7-0a5d-5fa8-a4a9-07d8855ff9c1",
+      "lib_id": "FD21C-RevC4:R20"
+    },
+    {
+      "ref": "R9",
+      "value": "1kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "LED_PWR",
+        "2": "LED_PWR_A"
+      },
+      "page": "04_target_debug",
+      "x": 285,
+      "y": 125,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "db7024b4-ef55-57ae-80db-0397f3b04df2",
+      "lib_id": "FD21C-RevC4:R9"
+    },
+    {
+      "ref": "R10",
+      "value": "1kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "LED_ACT",
+        "2": "LED_ACT_A"
+      },
+      "page": "04_target_debug",
+      "x": 350,
+      "y": 125,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "04116d61-266d-5663-9314-2f96d46265d6",
+      "lib_id": "FD21C-RevC4:R10"
+    },
+    {
+      "ref": "D1",
+      "value": "GREEN / 翠绿",
+      "footprint": "FD21C-RevC4:LED_0805_2012Metric",
+      "pins": {
+        "1": "GND",
+        "2": "LED_PWR_A"
+      },
+      "page": "04_target_debug",
+      "x": 285,
+      "y": 155,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "GPIO-controlled status; turn off for USB suspend",
+      "source_footprint": "FD21C-RevC:LED_0805_2012Metric",
+      "uuid": "1b75a9a6-7ada-552c-b58c-d88c2b9d543e",
+      "lib_id": "FD21C-RevC4:D1"
+    },
+    {
+      "ref": "D2",
+      "value": "YELLOW / 黄色",
+      "footprint": "FD21C-RevC4:LED_0805_2012Metric",
+      "pins": {
+        "1": "GND",
+        "2": "LED_ACT_A"
+      },
+      "page": "04_target_debug",
+      "x": 350,
+      "y": 155,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "GPIO-controlled status; turn off for USB suspend",
+      "source_footprint": "FD21C-RevC:LED_0805_2012Metric",
+      "uuid": "56c0be39-9abf-5bf2-b546-c7d93dd3461c",
+      "lib_id": "FD21C-RevC4:D2"
+    },
+    {
+      "ref": "F1",
+      "value": "PTC 0.5A hold / 1A trip 30V",
+      "footprint": "FD21C-RevC4:F_BHFUSE_BSMD1812",
+      "pins": {
+        "2": "USB_5V",
+        "1": "VBUS_CTRL"
+      },
+      "page": "01_power",
+      "x": 40,
+      "y": 55,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "0.5A/30V PTC retained; fixed USB5V input; not a precise current limiter or overvoltage protector",
+      "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/5d64a96d2854b34a986411c86a560ca3.pdf",
+      "source_footprint": "FD21C-RevC:F_BHFUSE_BSMD1812",
+      "uuid": "fa8e5632-718a-5263-965c-4c8bea8d4eda",
+      "lib_id": "FD21C-RevC4:F1"
+    },
+    {
+      "ref": "U4",
+      "value": "SGM2212-ADJXTDB8G/TR",
+      "footprint": "FD21C-RevC4:SGM2212_TDFN-3x3-8L_EP9_VOUT",
+      "pins": {
+        "1": "GND",
+        "2": "USB_5V",
+        "3": "USB_5V",
+        "4": "USB_5V",
+        "5": "VCC_3V45",
+        "6": "VCC_3V45",
+        "7": "VCC_3V45",
+        "8": "U4_FB",
+        "9": "VCC_3V45"
+      },
+      "page": "01_power",
+      "x": 160,
+      "y": 80,
+      "pin_names": {
+        "1": "GND",
+        "2": "IN",
+        "3": "IN",
+        "4": "IN",
+        "5": "OUT",
+        "6": "OUT",
+        "7": "OUT",
+        "8": "ADJ",
+        "9": "EP_OUT"
+      },
+      "pin_types": {
+        "1": "power_in",
+        "2": "power_in",
+        "3": "power_in",
+        "4": "power_in",
+        "5": "power_out",
+        "8": "input"
+      },
+      "width": 15.24,
+      "left": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "right": [
+        "5",
+        "6",
+        "7",
+        "9",
+        "8"
+      ],
+      "description": "EP9=VOUT, NOT GND; pin1 GND,2/3/4 IN,5/6/7 OUT,8 ADJ. R31=16k/R32=9.09k sets nominal3.45022V; default board budget100mA; verify transient/thermal response.",
+      "datasheet": "https://www.sg-micro.com/product/SGM2212",
+      "source_footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+      "uuid": "214f9ac9-3227-53da-b162-80afc3fe3477",
+      "lib_id": "FD21C-RevC4:U4"
+    },
+    {
+      "ref": "C22",
+      "value": "2.2uF 16V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0805_2012Metric",
+      "pins": {
+        "2": "GND",
+        "1": "USB_5V"
+      },
+      "page": "01_power",
+      "x": 55,
+      "y": 120,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "2.2uF 16V X7R +/-10%; local LDO input bypass; verify effective capacitance over bias and temperature.",
+      "source_footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "uuid": "f62b969e-3ff6-5e47-85b6-75e742c11736",
+      "lib_id": "FD21C-RevC4:C22"
+    },
+    {
+      "ref": "C25",
+      "value": "2.2uF 16V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0805_2012Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "01_power",
+      "x": 270,
+      "y": 120,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "2.2uF 16V X7R +/-10%; local LDO output bypass; effective Cout must remain within 1-10uF.",
+      "source_footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "uuid": "6b52bbec-72e3-5278-be13-c5855ba000de",
+      "lib_id": "FD21C-RevC4:C25"
+    },
+    {
+      "ref": "C26",
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "01_power",
+      "x": 340,
+      "y": 120,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "",
+      "source_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "uuid": "6392701e-f996-5e5f-9fcf-60f591d91dfe",
+      "lib_id": "FD21C-RevC4:C26"
+    },
+    {
+      "ref": "TP1",
+      "value": "VCC_3V45",
+      "footprint": "FD21C-RevC4:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "VCC_3V45"
+      },
+      "page": "01_power",
+      "x": 230,
+      "y": 180,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "testpoint",
+      "description": "Bare copper test pad, no fitted component",
+      "source_footprint": "FD21C-RevC:TestPoint_Pad_D1.5mm",
+      "uuid": "b7f02009-f90e-541f-8f1c-77f7ce1f6121",
+      "lib_id": "FD21C-RevC4:TP1"
+    },
+    {
+      "ref": "TP2",
+      "value": "GND",
+      "footprint": "FD21C-RevC4:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "GND"
+      },
+      "page": "01_power",
+      "x": 300,
+      "y": 180,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "testpoint",
+      "description": "Bare copper test pad, no fitted component",
+      "source_footprint": "FD21C-RevC:TestPoint_Pad_D1.5mm",
+      "uuid": "4d9ab971-1496-58ef-9870-18a0ee28e05e",
+      "lib_id": "FD21C-RevC4:TP2"
+    },
+    {
+      "ref": "TP3",
+      "value": "USB_5V",
+      "footprint": "FD21C-RevC4:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "USB_5V"
+      },
+      "page": "01_power",
+      "x": 365,
+      "y": 180,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "testpoint",
+      "description": "Bare copper test pad, no fitted component",
+      "source_footprint": "FD21C-RevC:TestPoint_Pad_D1.5mm",
+      "uuid": "c66fa574-1c5f-5ec4-be99-209522c3e0f1",
+      "lib_id": "FD21C-RevC4:TP3"
+    },
+    {
+      "ref": "R29",
+      "value": "5.1kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "CC1_CTRL",
+        "2": "GND"
+      },
+      "page": "01_power",
+      "x": 55,
+      "y": 180,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "Independent USB-C Rd; fixed5V sink, no PD negotiation",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "5068f6ba-10e1-5324-8e00-f47a10465a6b",
+      "lib_id": "FD21C-RevC4:R29"
+    },
+    {
+      "ref": "R30",
+      "value": "5.1kΩ ±1% 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "CC2_CTRL",
+        "2": "GND"
+      },
+      "page": "01_power",
+      "x": 140,
+      "y": 180,
+      "pin_names": {},
+      "pin_types": {},
+      "description": "Independent USB-C Rd; fixed5V sink, no PD negotiation",
+      "source_footprint": "Resistor_SMD:R_0603_1608Metric",
+      "uuid": "adc5a6bc-f575-5ab2-9445-b416b726bdc2",
+      "lib_id": "FD21C-RevC4:R30"
+    },
+    {
+      "ref": "TP4",
+      "value": "VTREF_3V45",
+      "footprint": "FD21C-RevC4:TestPoint_Pad_D1.5mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "VCC_3V45"
+      },
+      "page": "04_target_debug",
+      "x": 245,
+      "y": 45,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "testpoint",
+      "description": "Bare 1.5mm VCC_3V45 measurement/VTREF pad; no component or paste; leave WCH-LinkE power outputs open.",
+      "uuid": "4ceddc3c-7855-5c86-9414-8b6556c0621c",
+      "lib_id": "FD21C-RevC4:TP4"
+    },
+    {
+      "ref": "TP5",
+      "value": "SWDIO",
+      "footprint": "FD21C-RevC4:TestPoint_Pad_D1.5mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "SWDIO"
+      },
+      "page": "04_target_debug",
+      "x": 280,
+      "y": 45,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "testpoint",
+      "description": "Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug",
+      "uuid": "7310056c-ef2c-590c-9139-c8025e18f6a9",
+      "lib_id": "FD21C-RevC4:TP5"
+    },
+    {
+      "ref": "TP6",
+      "value": "GND",
+      "footprint": "FD21C-RevC4:TestPoint_Pad_D1.5mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "GND"
+      },
+      "page": "04_target_debug",
+      "x": 315,
+      "y": 45,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "testpoint",
+      "description": "Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug",
+      "uuid": "43b89ffb-4931-5d04-bb61-85e39d8b69d2",
+      "lib_id": "FD21C-RevC4:TP6"
+    },
+    {
+      "ref": "TP7",
+      "value": "SWCLK",
+      "footprint": "FD21C-RevC4:TestPoint_Pad_D1.5mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "SWCLK"
+      },
+      "page": "04_target_debug",
+      "x": 350,
+      "y": 45,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "testpoint",
+      "description": "Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug",
+      "uuid": "972d993b-587f-58e5-a23a-57443c69c541",
+      "lib_id": "FD21C-RevC4:TP7"
+    },
+    {
+      "ref": "TP8",
+      "value": "NRST",
+      "footprint": "FD21C-RevC4:TestPoint_Pad_D1.5mm",
+      "source_footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "CTRL_RST_N"
+      },
+      "page": "04_target_debug",
+      "x": 385,
+      "y": 45,
+      "pin_names": {},
+      "pin_types": {},
+      "kind": "testpoint",
+      "description": "Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug",
+      "uuid": "826a8fd9-87f2-5b77-a8ea-cbe97ead0ea9",
+      "lib_id": "FD21C-RevC4:TP8"
+    },
+    {
+      "ref": "SW1",
+      "value": "TS-1187A-B-A-B",
+      "footprint": "FD21C-RevC4:SW_Push_1P1T_XKB_TS-1187A",
+      "source_footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "BOOT0"
+      },
+      "page": "04_target_debug",
+      "x": 280,
+      "y": 88,
+      "pin_names": {
+        "1": "A_B",
+        "2": "C_D"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "kind": "pushbutton_no",
+      "datasheet": "https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf",
+      "description": "BOOT momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed",
+      "uuid": "2cc442e8-0a89-541b-a2d6-1ad65150c203",
+      "lib_id": "FD21C-RevC4:SW1"
+    },
+    {
+      "ref": "SW2",
+      "value": "TS-1187A-B-A-B",
+      "footprint": "FD21C-RevC4:SW_Push_1P1T_XKB_TS-1187A",
+      "source_footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+      "pins": {
+        "1": "CTRL_RST_N",
+        "2": "GND"
+      },
+      "page": "04_target_debug",
+      "x": 350,
+      "y": 88,
+      "pin_names": {
+        "1": "A_B",
+        "2": "C_D"
+      },
+      "pin_types": {
+        "1": "passive",
+        "2": "passive"
+      },
+      "kind": "pushbutton_no",
+      "datasheet": "https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf",
+      "description": "RESET momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed",
+      "uuid": "a9bb270e-a70c-5767-9be6-34205c60606c",
+      "lib_id": "FD21C-RevC4:SW2"
+    },
+    {
+      "value": "TS3USB221ARSER",
+      "footprint": "FD21C-RevC4:TS3USB221A_UQFN-10_1.5x2mm_P0.5mm",
+      "pins": {
+        "1": "TARGET_USB_DP_MCU",
+        "2": "TARGET_USB_DM_MCU",
+        "3": null,
+        "4": null,
+        "5": "GND",
+        "6": "TARGET_PRESENT_N",
+        "7": "TARGET_USB_DM",
+        "8": "TARGET_USB_DP",
+        "9": "GND",
+        "10": "VCC_3V45"
+      },
+      "pin_names": {
+        "1": "1D+",
+        "2": "1D-",
+        "3": "2D+",
+        "4": "2D-",
+        "5": "GND",
+        "6": "~{OE}",
+        "7": "D-",
+        "8": "D+",
+        "9": "S",
+        "10": "VCC"
+      },
+      "pin_types": {
+        "5": "power_in",
+        "6": "input",
+        "9": "input",
+        "10": "power_in"
+      },
+      "left": [
+        "8",
+        "7",
+        "10",
+        "9",
+        "5"
+      ],
+      "right": [
+        "1",
+        "2",
+        "6",
+        "3",
+        "4"
+      ],
+      "width": 15.24,
+      "page": "04_target_debug",
+      "x": 200,
+      "y": 135,
+      "description": "TI RSE0010A; no EP. 1/2 MCU D+/D-,3/4 NC,5 GND,6 OE=TARGET_PRESENT_N,7/8 connector D-/D+,9 S=GND,10 VCC_3V45. Normal analog range0-5.5V; IOFF at VCC=0. Shared GND.",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf",
+      "ref": "U7"
+    },
+    {
+      "value": "100nF 50V X7R ±10%",
+      "footprint": "FD21C-RevC4:C_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "GND"
+      },
+      "page": "04_target_debug",
+      "x": 250,
+      "y": 165,
+      "description": "U7 local bypass.",
+      "ref": "C27"
+    },
+    {
+      "value": "16kΩ ±0.1% 25ppm/K 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "VCC_3V45",
+        "2": "U4_FB"
+      },
+      "page": "01_power",
+      "x": 155,
+      "y": 130,
+      "description": "Upper feedback: VCC_3V45 to U4_FB. Do not substitute 1% general-purpose resistor.",
+      "ref": "R31"
+    },
+    {
+      "value": "9.09kΩ ±0.1% 25ppm/K 0.1W",
+      "footprint": "FD21C-RevC4:R_0603_1608Metric",
+      "pins": {
+        "1": "U4_FB",
+        "2": "GND"
+      },
+      "page": "01_power",
+      "x": 195,
+      "y": 160,
+      "description": "Lower feedback: U4_FB to GND. Do not substitute 1% general-purpose resistor.",
+      "ref": "R32"
+    }
+  ],
+  "pages": [
+    {
+      "id": "01_power",
+      "title": "01 / Fixed5V input and3.45V precision LDO",
+      "notes": [
+        {
+          "text": "Fixed USB5V only: CONTROL CC1/CC2 each have an independent5.1k Rd; no PD controller.",
+          "x": 20,
+          "y": 218,
+          "size": 1.27
+        },
+        {
+          "text": "SGM2212-ADJ: pins2/3/4 IN,5/6/7+EP9 OUT,1 GND,8 ADJ. Exposed pad is VOUT, NOT GND.",
+          "x": 20,
+          "y": 228,
+          "size": 1.27
+        },
+        {
+          "text": "C22/C25=2.2uF X7R; effective local Cout must stay >=1uF. Check DC-bias, temperature and ageing.",
+          "x": 20,
+          "y": 238,
+          "size": 1.27
+        },
+        {
+          "text": "Default board current budget100mA; also obey USB bMaxPower/suspend. Thermal/transient validation required.",
+          "x": 20,
+          "y": 248,
+          "size": 1.27
+        },
+        {
+          "text": "R31=16k/R32=9.09k,0.1%,25ppm: nominal3.45022V; static budget3.37057-3.53099V. Verify dynamics.",
+          "x": 20,
+          "y": 258,
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "id": "02_control",
+      "title": "02 / CONTROL USB and UART",
+      "notes": [
+        {
+          "text": "3.45V UART with USART3 RTS/CTS: TEN#=MCU RTS, RDY#=MCU CTS. Configure before I/O.",
+          "x": 20,
+          "y": 270
+        },
+        {
+          "text": "DTR# physical LOW >=60ms then HIGH produces a short active-low MCU reset.",
+          "x": 20,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "03_mcu",
+      "title": "03 / CH32V305RBT6 core",
+      "notes": [
+        {
+          "text": "C1/C2/C18/C19: one100nF for each VDD/VIO pin19/48/32/64; C5 at VBAT1.",
+          "x": 20,
+          "y": 246
+        },
+        {
+          "text": "PC0 is active-low GPIO VBUS sense. PA9/PA10 NC; force USB device in application firmware.",
+          "x": 20,
+          "y": 254
+        },
+        {
+          "text": "8MHz HSE; CL12pF assumption: 18pF/2 +3pF stray. Verify crystal startup and load.",
+          "x": 20,
+          "y": 262
+        }
+      ]
+    },
+    {
+      "id": "04_target_debug",
+      "title": "04 / TARGET USB, ISP buttons and debug pads",
+      "notes": [
+        {
+          "text": "TARGET is USB FS device-only; CONTROL powers board. U7 isolates data when unpowered or TARGET absent.",
+          "x": 20,
+          "y": 232,
+          "size": 1.27
+        },
+        {
+          "text": "PC0 LOW = TARGET present; also enables U7. Keep PC0 INPUT. PA9/PA10 NC; ports share GND.",
+          "x": 20,
+          "y": 240,
+          "size": 1.27
+        },
+        {
+          "text": "Hold BOOT, press/release RESET, release BOOT to enter factory USB ISP; BOOT1 stays LOW via R13.",
+          "x": 20,
+          "y": 248,
+          "size": 1.27
+        },
+        {
+          "text": "TP4 = board3V45 measurement/VTREF only. Leave WCH-LinkE power outputs open; TP5/6/7 = DIO/GND/CLK.",
+          "x": 20,
+          "y": 256,
+          "size": 1.27
+        },
+        {
+          "text": "ESD5305F: data pins1/3; ground pin2; pins4/5/6 NC. U7 supplies TARGET data isolation.",
+          "x": 20,
+          "y": 264,
+          "size": 1.27
+        },
+        {
+          "text": "BOOT / factory USB ISP",
+          "x": 260,
+          "y": 65,
+          "size": 1.52
+        },
+        {
+          "text": "RESET / active LOW",
+          "x": 330,
+          "y": 65,
+          "size": 1.52
+        }
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "net": "VBUS_CTRL",
+      "page": "01_power",
+      "x": 250,
+      "y": 35
+    },
+    {
+      "net": "USB_5V",
+      "page": "01_power",
+      "x": 310,
+      "y": 35
+    },
+    {
+      "net": "GND",
+      "page": "01_power",
+      "x": 365,
+      "y": 35
+    }
+  ]
+}

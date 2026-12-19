@@ -1,0 +1,14 @@
+#VRML V2.0 utf8
+# Generic TI RSE package preview, not manufacturer-certified mechanical CAD.
+Transform { translation 0.00000000 0.00000000 0.12598425 children [ Shape { appearance Appearance { material Material { diffuseColor 0.12 0.12 0.13 } } geometry Box { size 0.59055118 0.78740157 0.19685039 } } ] }
+Transform { translation -0.26574803 0.29527559 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.18405512 0.08366142 0.03149606 } } ] }
+Transform { translation -0.26574803 0.09842520 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.18405512 0.06692913 0.03149606 } } ] }
+Transform { translation -0.26574803 -0.09842520 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.18405512 0.06692913 0.03149606 } } ] }
+Transform { translation -0.26574803 -0.29527559 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.18405512 0.08366142 0.03149606 } } ] }
+Transform { translation 0.00000000 -0.35433071 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.10039370 0.20078740 0.03149606 } } ] }
+Transform { translation 0.26574803 -0.29527559 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.18405512 0.08366142 0.03149606 } } ] }
+Transform { translation 0.26574803 -0.09842520 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.18405512 0.06692913 0.03149606 } } ] }
+Transform { translation 0.26574803 0.09842520 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.18405512 0.06692913 0.03149606 } } ] }
+Transform { translation 0.26574803 0.29527559 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.18405512 0.08366142 0.03149606 } } ] }
+Transform { translation 0.00000000 0.35433071 0.01574803 children [ Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 } } geometry Box { size 0.10039370 0.20078740 0.03149606 } } ] }
+Transform { translation -0.16535433 0.25590551 0.22637795 children [ Shape { appearance Appearance { material Material { diffuseColor 0.85 0.85 0.85 } } geometry Box { size 0.07086614 0.07086614 0.00590551 } } ] }

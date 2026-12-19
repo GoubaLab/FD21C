@@ -1,0 +1,344 @@
+{
+  "parameters": {
+    "revision": "E2",
+    "pcb_revision": "C4.6",
+    "board": [
+      80.0,
+      50.0,
+      1.6
+    ],
+    "outer": [
+      86.0,
+      56.0,
+      15.6
+    ],
+    "outer_radius": 5.0,
+    "pcb_bottom": 5.0,
+    "pcb_top": 6.6,
+    "floor": 2.8,
+    "split_z": 10.6,
+    "roof_bottom": 12.6,
+    "board_xy_clearance": 0.5,
+    "capture_z": 6.8,
+    "screw_clearance": 3.0,
+    "nut_af": 5.35,
+    "nut_depth": 3.2,
+    "head_pocket_d": 5.3,
+    "head_bearing_z": 12.6,
+    "screw_length": 12.0,
+    "usb_cutout": [
+      14.8,
+      8.4
+    ],
+    "usb_center_z": 8.33,
+    "plunger_guide_d": 6.0,
+    "plunger_stem_d": 5.4,
+    "plunger_flange_d": 7.8,
+    "plunger_tip_d": 1.2,
+    "plunger_tip_z": 8.6,
+    "plunger_top_z": 17.0,
+    "usb_center_y": 25.0,
+    "usb_corner_radius": 1.0,
+    "led_aperture_d": 4.0,
+    "vent_slot": [
+      12.0,
+      1.6
+    ],
+    "pcb_hole_d": 2.7,
+    "button_gravity_drop": 0.5
+  },
+  "mounting_holes_xy_mm": [
+    [
+      4,
+      4
+    ],
+    [
+      76,
+      4
+    ],
+    [
+      4,
+      46
+    ],
+    [
+      76,
+      46
+    ]
+  ],
+  "button_xy_mm": [
+    [
+      53,
+      40
+    ],
+    [
+      64,
+      40
+    ]
+  ],
+  "led_xy_mm": [
+    [
+      11.5,
+      10
+    ],
+    [
+      73.5,
+      10
+    ]
+  ],
+  "vent_centers_xy_mm": [
+    [
+      38,
+      37
+    ],
+    [
+      38,
+      40.5
+    ],
+    [
+      38,
+      44
+    ]
+  ],
+  "component_envelopes": [
+    {
+      "ref": "F1",
+      "xy": [
+        11.5,
+        44.3
+      ],
+      "size": [
+        4.9,
+        3.6,
+        1.4
+      ]
+    },
+    {
+      "ref": "U4",
+      "xy": [
+        38,
+        42
+      ],
+      "size": [
+        3.3,
+        3.3,
+        1.0
+      ]
+    },
+    {
+      "ref": "U7",
+      "xy": [
+        64.6,
+        24.5
+      ],
+      "size": [
+        2.0,
+        2.5,
+        0.8
+      ]
+    },
+    {
+      "ref": "Y2",
+      "xy": [
+        44,
+        25.4
+      ],
+      "size": [
+        5.35,
+        3.55,
+        1.55
+      ]
+    }
+  ],
+  "metrics": {
+    "base": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 18477.89383189688,
+      "assembly_bounds": {
+        "min": [
+          -3.0,
+          -3.0,
+          0.0
+        ],
+        "max": [
+          83.0,
+          53.0,
+          12.000000000000052
+        ],
+        "size": [
+          86.0,
+          56.0,
+          12.000000000000052
+        ]
+      },
+      "print_mesh": {
+        "watertight": true,
+        "winding_consistent": true,
+        "connected_components": 1,
+        "volume_mm3": 18477.202109167283,
+        "bounds_mm": [
+          [
+            -1.1083447290646201e-16,
+            0.0,
+            0.0
+          ],
+          [
+            86.0,
+            56.0,
+            12.0
+          ]
+        ]
+      }
+    },
+    "lid": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 14964.251038938368,
+      "assembly_bounds": {
+        "min": [
+          -3.0000001,
+          -3.0000001,
+          6.8
+        ],
+        "max": [
+          83.0000001,
+          53.0000001,
+          15.600000099999999
+        ],
+        "size": [
+          86.00000019999999,
+          56.0000002,
+          8.800000099999998
+        ]
+      },
+      "print_mesh": {
+        "watertight": true,
+        "winding_consistent": true,
+        "connected_components": 1,
+        "volume_mm3": 14963.940948174104,
+        "bounds_mm": [
+          [
+            -1.1083447290646201e-16,
+            0.0,
+            -6.112874255887531e-16
+          ],
+          [
+            86.0,
+            56.0,
+            8.800000190734863
+          ]
+        ]
+      }
+    },
+    "button_local": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 196.11077980768925,
+      "assembly_bounds": {
+        "min": [
+          -3.9,
+          -3.9,
+          8.6
+        ],
+        "max": [
+          3.9,
+          3.9,
+          17.0
+        ],
+        "size": [
+          7.8,
+          7.8,
+          8.4
+        ]
+      }
+    },
+    "button_print_2": {
+      "print_mesh": {
+        "watertight": true,
+        "winding_consistent": true,
+        "connected_components": 1,
+        "volume_mm3": 195.91417116694706,
+        "bounds_mm": [
+          [
+            0.0017455141060054302,
+            0.00043640294461511075,
+            0.0
+          ],
+          [
+            7.800000190734863,
+            7.799563407897949,
+            8.399999618530273
+          ]
+        ]
+      }
+    },
+    "fit_coupon": {
+      "valid": true,
+      "solids": 1,
+      "watertight": true,
+      "print_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          32.0,
+          16.0,
+          4.0
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "base_lid_intersection_mm3": 0.0,
+    "base_nominal_PCB_intersection_mm3": 0.0,
+    "lid_nominal_PCB_intersection_mm3": 0.0,
+    "base_actual_STEP_intersection_mm3": 0.0,
+    "base_omitted_component_intersection_mm3": 0.0,
+    "base_switch_maximum_intersection_mm3": 0.0,
+    "lid_actual_STEP_intersection_mm3": 0.0,
+    "lid_omitted_component_intersection_mm3": 0.0,
+    "lid_switch_maximum_intersection_mm3": 0.0,
+    "button_0_lid_intersection_mm3": 0.0,
+    "button_0_PCB_STEP_intersection_mm3": 0.0,
+    "button_0_unpressed_envelope_intersection_mm3": 0.0,
+    "button_1_lid_intersection_mm3": 0.0,
+    "button_1_PCB_STEP_intersection_mm3": 0.0,
+    "button_1_unpressed_envelope_intersection_mm3": 0.0,
+    "plug_path_-10_case_intersection_mm3": 0.0,
+    "plug_path_80.475_case_intersection_mm3": 0.0,
+    "base_screw_4_4_intersection_mm3": 0.0,
+    "lid_screw_4_4_intersection_mm3": 0.0,
+    "PCB_screw_4_4_intersection_mm3": 0.0,
+    "base_nut_4_4_intersection_mm3": 0.0,
+    "base_screw_76_4_intersection_mm3": 0.0,
+    "lid_screw_76_4_intersection_mm3": 0.0,
+    "PCB_screw_76_4_intersection_mm3": 0.0,
+    "base_nut_76_4_intersection_mm3": 0.0,
+    "base_screw_4_46_intersection_mm3": 0.0,
+    "lid_screw_4_46_intersection_mm3": 0.0,
+    "PCB_screw_4_46_intersection_mm3": 0.0,
+    "base_nut_4_46_intersection_mm3": 0.0,
+    "base_screw_76_46_intersection_mm3": 0.0,
+    "lid_screw_76_46_intersection_mm3": 0.0,
+    "PCB_screw_76_46_intersection_mm3": 0.0,
+    "base_nut_76_46_intersection_mm3": 0.0
+  },
+  "print_to_assembly_transforms": {
+    "base": "translate(-3,-3,0)",
+    "lid": "rotate X 180 degrees, then translate(-3,53,15.6)",
+    "button_print_2": "translate(x-3.9,y-3.9,8.6), centers (53,40), (64,40)"
+  },
+  "notes": [
+    "Nominal CAD checks only; no manufactured sample or test print.",
+    "Board STEP substrate thickness 1.51; nominal finished 1.6 used separately for fit.",
+    "Floating buttons: 0.5 lift from nominal gravity contact, max 1.4 exposure; no independent overtravel stop.",
+    "Printed base/lid perimeter carries fastener compression. PCB capture clearance 0.2 mm.",
+    "Screw tips recessed 0.60 nominal, 0.25 minimum for length +0.35 mm, before print errors.",
+    "Nut slot depth 3.2, screw head bearing Z12.6; standard M2.5x12 and nuts, no washers.",
+    "Hole sizes and clearances depend on printer calibration; use optional fit coupon before final print."
+  ],
+  "source_PCB_sha256": "67b7a477dea88115087dde0e5a1e0b3d23e6d8579b8551e075d82268bbda7e75",
+  "board_step_sha256": "bd6580be46883a728f8e7d5a59e1ff31e6964410001f991a4b89c7a28049d5eb"
+}

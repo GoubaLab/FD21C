@@ -1,0 +1,3 @@
+U4: KiCad-library generic TDFN STEP preview, not a manufacturer-certified mechanical model. Preview EP is 1.5x2.25mm; actual electrical land is the manufacturer's 1.5x2.30mm and belongs to VOUT.
+U7: Project-created generic UQFN WRL preview for the 1.5x2mm TS3USB221A body, with no exposed pad. It is not a TI-certified mechanical model.
+See README.md and ../reports/final-audit.json for the active model references and hashes. Model geometry must not replace electrical land or exact-part mechanical drawings.

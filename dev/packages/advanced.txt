@@ -1,0 +1,9 @@
+# From the kit root: python -m pip install -r dev/packages/advanced.txt
+# Facedancer is optional. The four pinned dependencies below require an index or a prepared cache.
+./dev/packages/pyserial-3.5-py2.py3-none-any.whl
+./dev/packages/pyusb-1.3.1-py3-none-any.whl
+./dev/packages/facedancer-3.1.3.post1+git.98790aa1-py3-none-any.whl
+prompt_toolkit==3.0.53
+wcwidth==0.9.4
+libusb1==3.4.0
+hid-parser==0.1.0

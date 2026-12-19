@@ -1,0 +1,5 @@
+#VRML V2.0 utf8
+# Illustrative 4.55x3.24x0.70mm body within BHFUSE specified ranges; not mechanical clearance evidence.
+Transform { translation 0.0 0.0 0.15748031496062992 children [ Shape { appearance Appearance { material Material { diffuseColor 0.38 0.50 0.16 } } geometry Box { size 1.7913385826771653 1.2755905511811025 0.2755905511811023 } } ] }
+Transform { translation -0.8070866141732282 0.0 0.1653543307086614 children [ Shape { appearance Appearance { material Material { diffuseColor 0.72 0.73 0.75 } } geometry Box { size 0.17716535433070865 1.279527559055118 0.28346456692913385 } } ] }
+Transform { translation 0.8070866141732282 0.0 0.1653543307086614 children [ Shape { appearance Appearance { material Material { diffuseColor 0.72 0.73 0.75 } } geometry Box { size 0.17716535433070865 1.279527559055118 0.28346456692913385 } } ] }

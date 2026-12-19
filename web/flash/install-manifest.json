@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "board": "FD21C RevC4.6",
+  "chip": "CH32V305RBT6",
+  "version": "0.8.0",
+  "role": "install",
+  "filename": "firmware/fd21c-revc4.6-v0.8.0-factory-install.bin",
+  "flashAddress": 0,
+  "flashCapacity": 131072,
+  "size": 127008,
+  "sha256": "8f2aa03c1445b06d657afd69ba71c7905f4b0a8ea4bdbe4bfdd81b846a084c36",
+  "crc32": 1045086228,
+  "minBootloaderProtocol": 1,
+  "hardwareValidated": false,
+  "sourceRelease": "FD21C RevC4.6 v0.8.0 / factory 8f2aa03c"
+}

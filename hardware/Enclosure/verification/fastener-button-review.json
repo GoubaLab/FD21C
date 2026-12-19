@@ -1,0 +1,284 @@
+{
+  "status": "REVIEW_COMPLETE_PENDING_E2_CAD_AND_PHYSICAL_FIT",
+  "source_files_sha256": {
+    "deliverables/FD21C-RevC4-Enclosure-E1/source/build_enclosure.py": "1ea68e957c32079881d38e7e9c2d3fd8a3316c917a85cbf5090e9550ff25d4b1",
+    "deliverables/FD21C-RevC4-Enclosure-E1/README.md": "bb47e663f256c16c0479c0e8c8499ca1a6e593fbc49a67213649cf806165ed7a",
+    "build/revC4.4-smt/mechanical-sources/C318884.pdf": "64b75233cadaceb75ab3f3e33b532af8d04de98821c910ea13eb76c5fd1eed34"
+  },
+  "web_sources": [
+    {
+      "id": "screw_exact",
+      "title": "Accu SSCF-M2.5-12-A2 ISO4762/DIN912",
+      "url": "https://www.accu.co.uk/metric-cap-head-screws/3807-SSCF-M2-5-12-A2",
+      "facts": "M2.5 pitch0.45; full thread; headD4.5 +0/-0.18; H2.5 +0/-0.14; 2mm hex key"
+    },
+    {
+      "id": "screw_tolerance",
+      "title": "Westfield Fasteners DIN912/ISO4762 product specification",
+      "url": "https://www.westfieldfasteners.co.uk/Standards/ScrewBolt-SHCap-M.html",
+      "facts": "Table2 under-head length12-16mm +/-0.35; notes permit up to2incomplete end threads"
+    },
+    {
+      "id": "nut_exact",
+      "title": "Böllhoff DIN934 similar ISO4032 product sheet",
+      "url": "https://eshop.boellhoff.de/out/media/pdf/DIN_934_Stahl_8_gv___en.pdf",
+      "facts": "M2.5 pitch0.45; AF4.82-5.00; height1.75-2.00mm"
+    },
+    {
+      "id": "nut_standard_compare",
+      "title": "Würth Connect VolumeI Standardization, table20",
+      "url": "https://www.wurthindustry.uk/web/media/downloads/brochures/en_wis/connect-volume-I.pdf",
+      "facts": "M2.5 ordinary nut DIN934/ISO4032 both height2mm max, spanner5mm"
+    },
+    {
+      "id": "switch_manufacturer",
+      "title": "XKB TS-1187A-X-X-X manufacturer drawing A0 for exact C318884",
+      "url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf",
+      "local_path": "build/revC4.4-smt/mechanical-sources/C318884.pdf",
+      "facts": "5.1+/-0.05 square; H1.5+/-0.05; actuatorD2; top mechanical travel0.2+/-0.1; specificationblock0.25; forcecodeB160gf; buttonmaterialcodeBBrass"
+    },
+    {
+      "id": "tactile_guidance",
+      "title": "OMRON tactile switch operation precautions (generic guidance, not XKB rating)",
+      "url": "https://components.omron.com/sg-en/faq/switches/FAQE20065",
+      "facts": "Indirect external button should limit pressing and press center vertically; excess force/oblique pressure can damage tactile dome. No borrowed Omron force rating applied to XKB."
+    }
+  ],
+  "fastener_contract": {
+    "count_each": 4,
+    "screw": "M2.5x12 ISO4762/DIN912 full-thread socket-cap screw",
+    "pitch_mm": 0.45,
+    "length_range_supplier_published_mm": [
+      11.65,
+      12.35
+    ],
+    "head_diameter_selected_product_mm": [
+      4.32,
+      4.5
+    ],
+    "head_height_mm": [
+      2.36,
+      2.5
+    ],
+    "hex_key_mm": 2,
+    "nut": "M2.5 ordinary full hex nut, ISO4032 or dimensionally compatible DIN934",
+    "nut_AF_mm": [
+      4.82,
+      5.0
+    ],
+    "nut_height_mm": [
+      1.75,
+      2.0
+    ],
+    "no_washer": true,
+    "no_nyloc_substitute": true
+  },
+  "stack_scenarios": [
+    {
+      "version": "E1",
+      "head_bearing_z": 12.0,
+      "nut_roof_z": 2.4,
+      "screw_underhead_length": 12,
+      "nut_height": 2,
+      "screw_tip_z": 0.0,
+      "nut_bottom_z": 0.4,
+      "tip_beyond_nut_lower_face": 0.4,
+      "male_complete_profile_axial_overlap_before_nut_chamfer": 1.5,
+      "equivalent_pitches_before_nut_chamfer": 3.3333,
+      "complete_profile_spans_whole_nominal_nut": false
+    },
+    {
+      "version": "E1",
+      "head_bearing_z": 12.0,
+      "nut_roof_z": 2.4,
+      "screw_underhead_length": 12,
+      "nut_height": 1.75,
+      "screw_tip_z": 0.0,
+      "nut_bottom_z": 0.65,
+      "tip_beyond_nut_lower_face": 0.65,
+      "male_complete_profile_axial_overlap_before_nut_chamfer": 1.5,
+      "equivalent_pitches_before_nut_chamfer": 3.3333,
+      "complete_profile_spans_whole_nominal_nut": false
+    },
+    {
+      "version": "E1",
+      "head_bearing_z": 12.0,
+      "nut_roof_z": 2.4,
+      "screw_underhead_length": 11.65,
+      "nut_height": 2,
+      "screw_tip_z": 0.35,
+      "nut_bottom_z": 0.4,
+      "tip_beyond_nut_lower_face": 0.05,
+      "male_complete_profile_axial_overlap_before_nut_chamfer": 1.15,
+      "equivalent_pitches_before_nut_chamfer": 2.5556,
+      "complete_profile_spans_whole_nominal_nut": false
+    },
+    {
+      "version": "E1",
+      "head_bearing_z": 12.0,
+      "nut_roof_z": 2.4,
+      "screw_underhead_length": 12.35,
+      "nut_height": 1.75,
+      "screw_tip_z": -0.35,
+      "nut_bottom_z": 0.65,
+      "tip_beyond_nut_lower_face": 1.0,
+      "male_complete_profile_axial_overlap_before_nut_chamfer": 1.75,
+      "equivalent_pitches_before_nut_chamfer": 3.8889,
+      "complete_profile_spans_whole_nominal_nut": true
+    },
+    {
+      "version": "E2_proposed",
+      "head_bearing_z": 12.6,
+      "nut_roof_z": 3.2,
+      "screw_underhead_length": 12,
+      "nut_height": 2,
+      "screw_tip_z": 0.6,
+      "nut_bottom_z": 1.2,
+      "tip_beyond_nut_lower_face": 0.6,
+      "male_complete_profile_axial_overlap_before_nut_chamfer": 1.7,
+      "equivalent_pitches_before_nut_chamfer": 3.7778,
+      "complete_profile_spans_whole_nominal_nut": false
+    },
+    {
+      "version": "E2_proposed",
+      "head_bearing_z": 12.6,
+      "nut_roof_z": 3.2,
+      "screw_underhead_length": 12,
+      "nut_height": 1.75,
+      "screw_tip_z": 0.6,
+      "nut_bottom_z": 1.45,
+      "tip_beyond_nut_lower_face": 0.85,
+      "male_complete_profile_axial_overlap_before_nut_chamfer": 1.7,
+      "equivalent_pitches_before_nut_chamfer": 3.7778,
+      "complete_profile_spans_whole_nominal_nut": false
+    },
+    {
+      "version": "E2_proposed",
+      "head_bearing_z": 12.6,
+      "nut_roof_z": 3.2,
+      "screw_underhead_length": 11.65,
+      "nut_height": 2,
+      "screw_tip_z": 0.95,
+      "nut_bottom_z": 1.2,
+      "tip_beyond_nut_lower_face": 0.25,
+      "male_complete_profile_axial_overlap_before_nut_chamfer": 1.35,
+      "equivalent_pitches_before_nut_chamfer": 3.0,
+      "complete_profile_spans_whole_nominal_nut": false
+    },
+    {
+      "version": "E2_proposed",
+      "head_bearing_z": 12.6,
+      "nut_roof_z": 3.2,
+      "screw_underhead_length": 12.35,
+      "nut_height": 1.75,
+      "screw_tip_z": 0.25,
+      "nut_bottom_z": 1.45,
+      "tip_beyond_nut_lower_face": 1.2,
+      "male_complete_profile_axial_overlap_before_nut_chamfer": 1.75,
+      "equivalent_pitches_before_nut_chamfer": 3.8889,
+      "complete_profile_spans_whole_nominal_nut": true
+    }
+  ],
+  "E2_proposed": {
+    "case_top_z": 15.6,
+    "head_bearing_z": 12.6,
+    "head_top_max_z": 15.1,
+    "head_recess_nominal_min": 0.5,
+    "nut_pocket_depth": 3.2,
+    "nut_pocket_AF": 5.35,
+    "pcb_bottom_z": 5,
+    "pcb_top_z": 6.6,
+    "pcb_upper_capture_z": 6.8,
+    "body_nominal_envelope": [
+      86,
+      56,
+      15.6
+    ],
+    "button_max_top_z": 17.0,
+    "screw_tip_range_before_print_tolerance": [
+      0.25,
+      0.95
+    ],
+    "head_hole_diameter": 5.3,
+    "screw_clearance_diameter": 3,
+    "PCB_NPTH_diameter": 2.7,
+    "nut_min_sidewall_at_hex_corner_roof_mm": 0.5112,
+    "post_material_above_nut_roof_mm": 1.8
+  },
+  "fastener_assessment": {
+    "fit": "Nominal dimensions compatible; E2 removes zero-clearance screw-tip flaw of E1.",
+    "engagement": "Do not claim full nut depth has complete screw threads. Conservative male full-profile axial overlap is1.70mm nominal and1.35mm for11.65mm minimum screw, before nut-end chamfers; sufficient suitability for light housing is an engineering judgement awaiting fit/torque trial, not load-capacity certification.",
+    "printing": "The0.25mm minimum tip inset is before FDM dimensional error/settling. If measured head-bearing height drops by0.20mm the inset becomes0.05mm; if it drops>0.25mm a maximum-length screw may protrude.",
+    "shorter_screw": "Do not substituteM2.5x10: E2 tipZ2.6 leaves only0.6mm gross thread/nut overlap and can have no complete male thread after0.9mm end allowance.",
+    "torque": "Only snug four corners against perimeter; do not use a power driver to compress plastic or clamp PCB. No unsupported numeric torque supplied."
+  },
+  "switch_contract": {
+    "part": "TS-1187A-B-A-B",
+    "supplier_code": "C318884",
+    "body_xy_mm": [
+      5.1,
+      5.1
+    ],
+    "body_xy_tolerance_mm": 0.05,
+    "overall_height_mm": 1.5,
+    "overall_height_tolerance_mm": 0.05,
+    "actuator_diameter_mm": 2,
+    "travel_mechanical_mm": [
+      0.1,
+      0.3
+    ],
+    "travel_specification_block_mm": 0.25,
+    "nominal_operating_force_N": 1.569064,
+    "force_is_not_overload_limit": true,
+    "manufacturer_max_safe_overtravel": null,
+    "actuator_material_from_suffix": "Brass"
+  },
+  "button_assessment": {
+    "recommendation": "Retain E1-type two loose floating tapered plungers for E2 prototype with cautious centered light operation; no added snap-fit or threaded adjuster. Provide no-plunger use through existing guide holes as service-tool option.",
+    "guide_diameter_mm": 6,
+    "stem_diameter_mm": 5.4,
+    "radial_running_clearance_mm": 0.3,
+    "flange_diameter_mm": 7.8,
+    "retaining_radial_overlap_mm": 0.9,
+    "tip_diameter_mm": 1.2,
+    "cone_height_mm": 3.3,
+    "cone_nominal_slope_deg": 45,
+    "upper_rest_tip_z": 8.6,
+    "switch_unpressed_top_z": 8.1,
+    "upper_rest_free_gap_nominal_mm": 0.5,
+    "free_gap_with_switch_height_only_mm": [
+      0.45,
+      0.55
+    ],
+    "travel_from_upper_retainer_to_electrical_actuation_nominal_mm": [
+      0.6,
+      0.8
+    ],
+    "plunger_tip_z_at_full_mechanical_envelope": [
+      7.8,
+      8.0
+    ],
+    "button_top_when_gravity_contact_z": 16.5,
+    "button_exposure_when_gravity_contact_mm": 0.9,
+    "button_exposure_pressed_mm": [
+      0.6,
+      0.8
+    ],
+    "approx_solid_volume_mm3": 196.111,
+    "illustrative_weight_N_at_density1_27": 0.002442,
+    "weight_density_is_engineering_assumption": true,
+    "overtravel_stop": "None. Flange limits outward extraction only, not inward overload. Not ruggedized or overload-protected.",
+    "why_no_fixed_stop_now": "Switch operating stroke0.1-0.3mm overlaps FDM Z/tolerance stack; maximum safe overtravel is unpublished. A nominal0.2mm hard stop may prevent actuation or preload/crush the switch. Add compliance+stop only after actual sample stroke/force measurement if rugged use is required.",
+    "alignment": "Tipradius0.6 within actuatorradius1 leaves0.4mm centered-footprint margin; guide play0.3mm plus board positioning/tilt means full tip contact cannot be guaranteed by nominal geometry alone. Verify centered contact and free return on actual assembly.",
+    "direct_access": "The sameD6guide hole can be left without a plunger. Actuator is7.5mm below E2 exterior top; this is a blunt nonconductive service-tool access, not a fingertip pushbutton.",
+    "print_starting_recipe": "0.4mm nozzle,0.12-0.16mm layers,100% infill,5mm brim atD1.2flat tip; inspect slicer tip paths and remove brim without breaking tip; no claim of validated printer settings."
+  },
+  "next_CAD_checks": [
+    "Screw head pocket really startsZ12.6 and extends beyond15.6; headØ4.5x2.5 remains0.5recessed.",
+    "Nut roofZ3.2/AF5.35 and sidewall at upper hex corners; minimum analytic wall0.511mm before print effects.",
+    "Board supportZ5 andcaptureZ6.8 retain0.2nominal clearance.",
+    "Plunger stem reachesZ17 while tip/flange unchanged; guide cut extends throughnew15.6roof.",
+    "No case/plunger/board conflict at lift0, gravity0.5down and additional switch travel0.1/0.2/0.3.",
+    "Service access remains coaxial with actualSW1/SW2 actuator centers."
+  ]
+}

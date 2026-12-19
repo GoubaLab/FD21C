@@ -1,0 +1,56 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-14T03:48:28",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/e8cca4eb-4b96-5384-b2cf-8bc5953fb632",
+            "violations": []
+        },
+        {
+            "path": "/01 / Fixed5V input and3.45V precision LDO/",
+            "uuid_path": "/e8cca4eb-4b96-5384-b2cf-8bc5953fb632/37fe57c0-3e0d-5059-a0cf-950ad8c96d72",
+            "violations": []
+        },
+        {
+            "path": "/02 / CONTROL USB and UART/",
+            "uuid_path": "/e8cca4eb-4b96-5384-b2cf-8bc5953fb632/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64",
+            "violations": []
+        },
+        {
+            "path": "/03 / CH32V305RBT6 core/",
+            "uuid_path": "/e8cca4eb-4b96-5384-b2cf-8bc5953fb632/fffa6602-798a-5e2b-83a8-e027386256b7",
+            "violations": []
+        },
+        {
+            "path": "/04 / TARGET USB, ISP buttons and debug pads/",
+            "uuid_path": "/e8cca4eb-4b96-5384-b2cf-8bc5953fb632/da5a76d9-70ae-59e9-981e-f3debf4dea20",
+            "violations": []
+        }
+    ],
+    "source": "FD21C-RevC4.kicad_sch"
+}

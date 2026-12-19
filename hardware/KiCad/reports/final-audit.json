@@ -1,0 +1,5275 @@
+{
+  "status": "PASS",
+  "check_count": 715,
+  "pass_count": 715,
+  "board_sha256": "67b7a477dea88115087dde0e5a1e0b3d23e6d8579b8551e075d82268bbda7e75",
+  "components": 64,
+  "assembly_positions": 56,
+  "unique_C_codes": 26,
+  "pins": 265,
+  "NC_pins": 59,
+  "ERC_issues": 0,
+  "DRC_issues": 0,
+  "unconnected_items": 0,
+  "schematic_parity_issues": 0,
+  "models": {
+    "${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+    "${KIPRJMOD}/models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step": "6338ce740fa231c2d3dcc6384e0576994a47240a312a21413cb85d76990a69a0",
+    "${KIPRJMOD}/models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step": "0aa8b791804f5d72a2fc7d1bf231dd9959207d83df8ad801176fbc459f575b98",
+    "${KIPRJMOD}/models/kicad/Diode_SMD.3dshapes/D_SOD-123.step": "b3dc4065573abc72e3d5b4cca0e908f72a24205a41b6284b1f75ccacbe99adf8",
+    "${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+    "${KIPRJMOD}/models/TS3USB221A_UQFN_generic.wrl": "235bb1e61c602798ac994dbb4cb26fff135c51dc06c26e58e20bdd40040e9ff9",
+    "${KIPRJMOD}/models/TDFN-3x3-8_generic.step": "65626b93d9b55c6bfae7e3fdafcfd9dc36fe0121778aa04d8da3a20c7d1f041e",
+    "${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step": "c9fe686b4d1b56927a41fa84a9bc1efb61d8a45a123a3db43bcaa05c2891d635",
+    "${KIPRJMOD}/models/kicad/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step": "b0c827bc5c05552175d28affe44a5bd2ab45c9c36efff6ff07a74cc449b13db4",
+    "${KIPRJMOD}/models/XKB_TS-1187A-B-A-B_illustrative.wrl": "d6675daefa4d34971988c53ca50e887b19b99bf5e607314789efff7fcb21fb33",
+    "${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_5032-2Pin_5.0x3.2mm.step": "8db55547119e47f2a8f852b629b1df468b0a50286dbb4b62a50e10c6115975cc",
+    "${KIPRJMOD}/models/kicad/Package_SO.3dshapes/SOIC-28W_7.5x17.9mm_P1.27mm.step": "b889a13dbe9ec59e79fa9f1b5118b00bfa54f9582392335ff3365b64afc264b1",
+    "${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step": "9a669c1a2f1ea25b88b401acef6efeaa80a067bd7da9db6993de719a7fbe155c",
+    "${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step": "dd5d1711204e1d8d26cd11490923bd84340820baa69538c385a4300ec2539bc0",
+    "${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step": "d2a89df82ee5f0f56ef23ee59c8161b8d4e92af2b21959d72778316dde3f9f22",
+    "${KIPRJMOD}/models/F_BHFUSE_BSMD1812_illustrative.wrl": "ce65f692e30b452701a406b37a033bc12f32295d7f708da65441fd0f45516f75"
+  },
+  "gerbers": {
+    "F.Cu": {
+      "sha256": "8850723d9d693dd6c0ad618803e858d8535f325ac9257061e4cca51891a21caf",
+      "geometry_review": "pcb/final-manufacturing-ground-review.json"
+    },
+    "B.Cu": {
+      "sha256": "548d88000a79df89d449d63601744f3e6c5d925dde20fd1f755437eb3a202f03",
+      "geometry_review": "pcb/final-manufacturing-ground-review.json"
+    }
+  },
+  "NPTH": [
+    [
+      0.65,
+      [
+        55.805,
+        72.11
+      ]
+    ],
+    [
+      0.65,
+      [
+        55.805,
+        77.89
+      ]
+    ],
+    [
+      0.65,
+      [
+        124.195,
+        72.11
+      ]
+    ],
+    [
+      0.65,
+      [
+        124.195,
+        77.89
+      ]
+    ],
+    [
+      2.7,
+      [
+        54.0,
+        54.0
+      ]
+    ],
+    [
+      2.7,
+      [
+        54.0,
+        96.0
+      ]
+    ],
+    [
+      2.7,
+      [
+        126.0,
+        54.0
+      ]
+    ],
+    [
+      2.7,
+      [
+        126.0,
+        96.0
+      ]
+    ]
+  ],
+  "slots": [
+    [
+      0.6,
+      [
+        52.125,
+        70.68
+      ],
+      1.4
+    ],
+    [
+      0.6,
+      [
+        52.125,
+        79.32
+      ],
+      1.4
+    ],
+    [
+      0.6,
+      [
+        56.305,
+        70.68
+      ],
+      1.7
+    ],
+    [
+      0.6,
+      [
+        56.305,
+        79.32
+      ],
+      1.7
+    ],
+    [
+      0.6,
+      [
+        123.695,
+        70.68
+      ],
+      1.7
+    ],
+    [
+      0.6,
+      [
+        123.695,
+        79.32
+      ],
+      1.7
+    ],
+    [
+      0.6,
+      [
+        127.875,
+        70.68
+      ],
+      1.4
+    ],
+    [
+      0.6,
+      [
+        127.875,
+        79.32
+      ],
+      1.4
+    ]
+  ],
+  "checks": [
+    {
+      "name": "duplicate-pad same net J2.SH",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net J2.SH",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net J2.SH",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net SW1.1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net SW1.2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net J1.SH",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net J1.SH",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net J1.SH",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net SW2.1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "duplicate-pad same net SW2.2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "265 unique ref-pin networks equal; KiCad slash escape decoded only on six singleton NC labels",
+      "pass": true,
+      "details": {
+        "schematic": 265,
+        "PCB": 265,
+        "NC_display_escapes": [
+          {
+            "ref": "U1",
+            "pin": "3",
+            "PCB_internal_name": "unconnected-(U1-PC14{slash}OSC32_IN-Pad3)",
+            "XML_display_name": "unconnected-(U1-PC14/OSC32_IN-Pad3)"
+          },
+          {
+            "ref": "U1",
+            "pin": "4",
+            "PCB_internal_name": "unconnected-(U1-PC15{slash}OSC32_OUT-Pad4)",
+            "XML_display_name": "unconnected-(U1-PC15/OSC32_OUT-Pad4)"
+          },
+          {
+            "ref": "U1",
+            "pin": "42",
+            "PCB_internal_name": "unconnected-(U1-PA9{slash}USART1_TX{slash}OTG_FS_VBUS-Pad42)",
+            "XML_display_name": "unconnected-(U1-PA9/USART1_TX/OTG_FS_VBUS-Pad42)"
+          },
+          {
+            "ref": "U1",
+            "pin": "43",
+            "PCB_internal_name": "unconnected-(U1-PA10{slash}USART1_RX{slash}OTG_FS_ID-Pad43)",
+            "XML_display_name": "unconnected-(U1-PA10/USART1_RX/OTG_FS_ID-Pad43)"
+          },
+          {
+            "ref": "U1",
+            "pin": "58",
+            "PCB_internal_name": "unconnected-(U1-PB6{slash}USBHS_DM-Pad58)",
+            "XML_display_name": "unconnected-(U1-PB6/USBHS_DM-Pad58)"
+          },
+          {
+            "ref": "U1",
+            "pin": "59",
+            "PCB_internal_name": "unconnected-(U1-PB7{slash}USBHS_DP-Pad59)",
+            "XML_display_name": "unconnected-(U1-PB7/USBHS_DP-Pad59)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "64 electrical refs plus four PCB-only mechanical holes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "56 purchased refs and eight excluded test pads",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C12",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C12 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C12 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C12 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C12 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C12 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C13",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C13 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C13 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C13 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C13 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C13 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C14",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C14 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C14 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C14 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C14 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C14 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C15",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C15 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C15 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C15 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C15 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C15 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity D2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D2 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D2 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D2 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D2 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D2 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity D1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D1 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D1 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D1 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D1 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D1 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity U2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U2 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U2 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U2 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U2 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U2 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C1 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C1 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C1 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C1 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C1 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C2 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C2 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C2 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C2 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C2 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C4",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C4 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C4 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C4 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C4 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C4 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C5",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C5 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C5 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C5 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C5 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C5 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C6",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C6 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C6 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C6 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C6 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C6 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C7",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C7 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C7 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C7 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C7 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C7 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C16",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C16 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C16 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C16 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C16 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C16 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C17",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C17 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C17 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C17 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C17 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C17 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C18",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C18 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C18 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C18 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C18 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C18 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C19",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C19 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C19 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C19 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C19 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C19 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C21",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C21 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C21 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C21 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C21 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C21 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C26",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C26 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C26 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C26 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C26 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C26 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C27",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C27 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C27 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C27 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C27 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C27 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R9",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R9 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R9 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R9 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R9 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R9 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R10",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R10 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R10 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R10 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R10 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R10 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R11",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R11 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R11 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R11 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R11 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R11 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R12",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R12 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R12 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R12 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R12 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R12 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R29",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R29 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R29 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R29 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R29 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R29 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R30",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R30 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R30 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R30 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R30 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R30 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R15",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R15 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R15 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R15 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R15 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R15 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R19",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R19 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R19 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R19 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R19 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R19 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R1 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R1 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R1 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R1 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R1 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R2 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R2 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R2 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R2 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R2 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R13",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R13 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R13 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R13 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R13 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R13 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R14",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R14 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R14 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R14 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R14 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R14 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R20",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R20 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R20 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R20 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R20 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R20 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R18",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R18 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R18 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R18 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R18 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R18 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C22",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C22 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C22 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C22 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C22 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C22 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C25",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C25 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C25 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C25 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C25 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C25 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity Q2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q2 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q2 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q2 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q2 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q2 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity Q3",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q3 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q3 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q3 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q3 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q3 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity D3",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D3 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D3 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D3 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D3 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "D3 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C3",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C3 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C3 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C3 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C3 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C3 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C8",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C8 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C8 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C8 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C8 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C8 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity C20",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C20 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C20 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C20 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C20 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C20 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity Y2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y2 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y2 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y2 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y2 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y2 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity U7",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U7 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U7 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U7 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U7 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U7 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity U5",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U5 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U5 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U5 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U5 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U5 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity U6",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U6 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U6 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U6 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U6 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U6 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity SW1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW1 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW1 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW1 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW1 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW1 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity SW2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW2 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW2 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW2 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW2 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "SW2 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity F1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "F1 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "F1 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "F1 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "F1 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "F1 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity Y1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y1 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y1 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y1 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y1 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y1 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R32",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R32 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R32 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R32 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R32 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R32 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity R31",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R31 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R31 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R31 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R31 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "R31 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity J1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J1 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J1 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J1 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J1 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J1 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity J2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J2 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J2 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J2 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J2 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J2 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity U4",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U4 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U4 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U4 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U4 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U4 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "value parity U1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U1 Manufacturer Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U1 Manufacturer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U1 Supplier Part",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U1 Supplier",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "U1 嘉立创元件编号",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "two copper layers",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "1.6mm board",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "closed valid board outline",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "80x50mm board outline",
+      "pass": true,
+      "details": [
+        80.0,
+        50.0
+      ]
+    },
+    {
+      "name": "all through vias use0.3mm drill",
+      "pass": true,
+      "details": 151
+    },
+    {
+      "name": "all copper zones saved and no dirty fill",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "C4.6 revision silk",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "erc.json has zero violations",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "drc.json has zero violations",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Diode_SMD.3dshapes/D_SOD-123.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Diode_SMD.3dshapes/D_SOD-123.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/TS3USB221A_UQFN_generic.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/TS3USB221A_UQFN_generic.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/TDFN-3x3-8_generic.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/TDFN-3x3-8_generic.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/XKB_TS-1187A-B-A-B_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/XKB_TS-1187A-B-A-B_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_5032-2Pin_5.0x3.2mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_5032-2Pin_5.0x3.2mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_SO.3dshapes/SOIC-28W_7.5x17.9mm_P1.27mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_SO.3dshapes/SOIC-28W_7.5x17.9mm_P1.27mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/XKB_TS-1187A-B-A-B_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/XKB_TS-1187A-B-A-B_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/F_BHFUSE_BSMD1812_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/F_BHFUSE_BSMD1812_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_SO.3dshapes/SOIC-28W_7.5x17.9mm_P1.27mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_SO.3dshapes/SOIC-28W_7.5x17.9mm_P1.27mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/F_BHFUSE_BSMD1812_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/F_BHFUSE_BSMD1812_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_5032-2Pin_5.0x3.2mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_5032-2Pin_5.0x3.2mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/LED_SMD.3dshapes/LED_0805_2012Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/XKB_TS-1187A-B-A-B_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/XKB_TS-1187A-B-A-B_illustrative.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Diode_SMD.3dshapes/D_SOD-123.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Diode_SMD.3dshapes/D_SOD-123.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/TDFN-3x3-8_generic.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/TDFN-3x3-8_generic.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/TS3USB221A_UQFN_generic.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/TS3USB221A_UQFN_generic.wrl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "local model path ${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "model exists ${KIPRJMOD}/models/kicad/Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "exactly two exported copper Gerbers",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "8 NPTH exact centers and diameters",
+      "pass": true,
+      "details": [
+        [
+          0.65,
+          [
+            55.805,
+            72.11
+          ]
+        ],
+        [
+          0.65,
+          [
+            55.805,
+            77.89
+          ]
+        ],
+        [
+          0.65,
+          [
+            124.195,
+            72.11
+          ]
+        ],
+        [
+          0.65,
+          [
+            124.195,
+            77.89
+          ]
+        ],
+        [
+          2.7,
+          [
+            54.0,
+            54.0
+          ]
+        ],
+        [
+          2.7,
+          [
+            54.0,
+            96.0
+          ]
+        ],
+        [
+          2.7,
+          [
+            126.0,
+            54.0
+          ]
+        ],
+        [
+          2.7,
+          [
+            126.0,
+            96.0
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          52.0,
+          60.0
+        ],
+        "drill": [
+          52.0,
+          60.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          52.0,
+          68.0
+        ],
+        "drill": [
+          52.0,
+          68.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          52.0,
+          82.0
+        ],
+        "drill": [
+          52.0,
+          82.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          52.0,
+          90.0
+        ],
+        "drill": [
+          52.0,
+          90.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          54.7,
+          75.25
+        ],
+        "drill": [
+          54.7,
+          75.25
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          55.5,
+          75.25
+        ],
+        "drill": [
+          55.5,
+          75.25
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          55.5,
+          77.0
+        ],
+        "drill": [
+          55.5,
+          77.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          56.8,
+          62.95
+        ],
+        "drill": [
+          56.8,
+          62.95
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          58.0,
+          75.0
+        ],
+        "drill": [
+          58.0,
+          75.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          58.2,
+          72.6
+        ],
+        "drill": [
+          58.2,
+          72.6
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          58.2,
+          73.8
+        ],
+        "drill": [
+          58.2,
+          73.8
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          58.2,
+          75.95
+        ],
+        "drill": [
+          58.2,
+          75.95
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          58.4,
+          76.8
+        ],
+        "drill": [
+          58.4,
+          76.8
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          59.55,
+          90.0
+        ],
+        "drill": [
+          59.55,
+          90.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          60.0,
+          52.0
+        ],
+        "drill": [
+          60.0,
+          52.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          60.0,
+          73.1
+        ],
+        "drill": [
+          60.0,
+          73.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          60.0,
+          87.0
+        ],
+        "drill": [
+          60.0,
+          87.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          60.5,
+          75.0
+        ],
+        "drill": [
+          60.5,
+          75.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          60.8525,
+          59.2237
+        ],
+        "drill": [
+          60.852,
+          59.224
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          61.2,
+          63.0
+        ],
+        "drill": [
+          61.2,
+          63.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          61.2,
+          64.0
+        ],
+        "drill": [
+          61.2,
+          64.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          61.65,
+          79.2
+        ],
+        "drill": [
+          61.65,
+          79.2
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          62.1,
+          69.0
+        ],
+        "drill": [
+          62.1,
+          69.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          62.1,
+          80.5
+        ],
+        "drill": [
+          62.1,
+          80.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          62.5,
+          72.45
+        ],
+        "drill": [
+          62.5,
+          72.45
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          62.5,
+          77.55
+        ],
+        "drill": [
+          62.5,
+          77.55
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          64.0,
+          98.0
+        ],
+        "drill": [
+          64.0,
+          98.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          64.5,
+          73.85
+        ],
+        "drill": [
+          64.5,
+          73.85
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          64.5,
+          75.75
+        ],
+        "drill": [
+          64.5,
+          75.75
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          65.05,
+          82.55
+        ],
+        "drill": [
+          65.05,
+          82.55
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          65.45,
+          72.5
+        ],
+        "drill": [
+          65.45,
+          72.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          66.5,
+          74.0
+        ],
+        "drill": [
+          66.5,
+          74.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          66.5,
+          75.75
+        ],
+        "drill": [
+          66.5,
+          75.75
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          66.621,
+          69.9427
+        ],
+        "drill": [
+          66.621,
+          69.943
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          67.65,
+          85.8
+        ],
+        "drill": [
+          67.65,
+          85.8
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          67.675,
+          89.6
+        ],
+        "drill": [
+          67.675,
+          89.6
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          68.5,
+          73.85
+        ],
+        "drill": [
+          68.5,
+          73.85
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          68.5,
+          75.75
+        ],
+        "drill": [
+          68.5,
+          75.75
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          68.75,
+          79.05
+        ],
+        "drill": [
+          68.75,
+          79.05
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          71.8295,
+          77.0272
+        ],
+        "drill": [
+          71.829,
+          77.027
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          72.0,
+          52.0
+        ],
+        "drill": [
+          72.0,
+          52.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          76.0,
+          98.0
+        ],
+        "drill": [
+          76.0,
+          98.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          76.3,
+          61.1
+        ],
+        "drill": [
+          76.3,
+          61.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          78.0,
+          95.0
+        ],
+        "drill": [
+          78.0,
+          95.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          79.2016,
+          80.2334
+        ],
+        "drill": [
+          79.202,
+          80.233
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          80.3,
+          61.15
+        ],
+        "drill": [
+          80.3,
+          61.15
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          81.75,
+          67.0
+        ],
+        "drill": [
+          81.75,
+          67.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          82.0,
+          66.215
+        ],
+        "drill": [
+          82.0,
+          66.215
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          82.4,
+          58.3
+        ],
+        "drill": [
+          82.4,
+          58.3
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          83.6,
+          71.1
+        ],
+        "drill": [
+          83.6,
+          71.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          84.0,
+          69.1
+        ],
+        "drill": [
+          84.0,
+          69.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          84.0,
+          95.0
+        ],
+        "drill": [
+          84.0,
+          95.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          86.0,
+          56.3875
+        ],
+        "drill": [
+          86.0,
+          56.387
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          87.3,
+          74.75
+        ],
+        "drill": [
+          87.3,
+          74.75
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          88.0,
+          52.5
+        ],
+        "drill": [
+          88.0,
+          52.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          88.0,
+          98.0
+        ],
+        "drill": [
+          88.0,
+          98.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          88.05,
+          73.165
+        ],
+        "drill": [
+          88.05,
+          73.165
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          89.5,
+          60.5
+        ],
+        "drill": [
+          89.5,
+          60.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          90.5,
+          52.5
+        ],
+        "drill": [
+          90.5,
+          52.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          91.2,
+          72.6
+        ],
+        "drill": [
+          91.2,
+          72.6
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          92.0,
+          66.8
+        ],
+        "drill": [
+          92.0,
+          66.8
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          92.4,
+          69.3
+        ],
+        "drill": [
+          92.4,
+          69.3
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          93.0,
+          78.45
+        ],
+        "drill": [
+          93.0,
+          78.45
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          93.5,
+          52.5
+        ],
+        "drill": [
+          93.5,
+          52.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          94.05,
+          58.325
+        ],
+        "drill": [
+          94.05,
+          58.325
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          94.2,
+          69.45
+        ],
+        "drill": [
+          94.2,
+          69.45
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          94.25,
+          77.895
+        ],
+        "drill": [
+          94.25,
+          77.895
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          94.8,
+          81.3
+        ],
+        "drill": [
+          94.8,
+          81.3
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          94.95,
+          79.4
+        ],
+        "drill": [
+          94.95,
+          79.4
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          95.0,
+          77.8
+        ],
+        "drill": [
+          95.0,
+          77.8
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          95.15,
+          63.5
+        ],
+        "drill": [
+          95.15,
+          63.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          95.575,
+          82.25
+        ],
+        "drill": [
+          95.575,
+          82.25
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          95.82,
+          83.1
+        ],
+        "drill": [
+          95.82,
+          83.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          95.9,
+          70.0
+        ],
+        "drill": [
+          95.9,
+          70.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          96.4,
+          55.075
+        ],
+        "drill": [
+          96.4,
+          55.075
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          96.5,
+          52.5
+        ],
+        "drill": [
+          96.5,
+          52.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          96.5,
+          57.0
+        ],
+        "drill": [
+          96.5,
+          57.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          96.5,
+          60.0
+        ],
+        "drill": [
+          96.5,
+          60.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          96.875,
+          78.55
+        ],
+        "drill": [
+          96.875,
+          78.55
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          96.975,
+          70.125
+        ],
+        "drill": [
+          96.975,
+          70.125
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          97.4,
+          72.6
+        ],
+        "drill": [
+          97.4,
+          72.6
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          98.0,
+          56.3
+        ],
+        "drill": [
+          98.0,
+          56.3
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          98.525,
+          70.125
+        ],
+        "drill": [
+          98.525,
+          70.125
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          99.2,
+          68.2
+        ],
+        "drill": [
+          99.2,
+          68.2
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          99.975,
+          68.225
+        ],
+        "drill": [
+          99.975,
+          68.225
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          100.0,
+          55.075
+        ],
+        "drill": [
+          100.0,
+          55.075
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          100.0,
+          66.7
+        ],
+        "drill": [
+          100.0,
+          66.7
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          100.225,
+          85.775
+        ],
+        "drill": [
+          100.225,
+          85.775
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          100.3,
+          57.225
+        ],
+        "drill": [
+          100.3,
+          57.225
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          100.575,
+          73.725
+        ],
+        "drill": [
+          100.575,
+          73.725
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          100.575,
+          79.7
+        ],
+        "drill": [
+          100.575,
+          79.7
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          100.8,
+          88.0
+        ],
+        "drill": [
+          100.8,
+          88.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          100.9,
+          78.75
+        ],
+        "drill": [
+          100.9,
+          78.75
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          101.25,
+          66.95
+        ],
+        "drill": [
+          101.25,
+          66.95
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          101.275,
+          84.675
+        ],
+        "drill": [
+          101.275,
+          84.675
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          101.75,
+          72.9
+        ],
+        "drill": [
+          101.75,
+          72.9
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          101.75,
+          81.1
+        ],
+        "drill": [
+          101.75,
+          81.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          102.25,
+          87.1
+        ],
+        "drill": [
+          102.25,
+          87.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          102.575,
+          81.1
+        ],
+        "drill": [
+          102.575,
+          81.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          102.85,
+          66.25
+        ],
+        "drill": [
+          102.85,
+          66.25
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          103.25,
+          66.9
+        ],
+        "drill": [
+          103.25,
+          66.9
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          103.5,
+          80.545
+        ],
+        "drill": [
+          103.5,
+          80.545
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          103.95,
+          62.725
+        ],
+        "drill": [
+          103.95,
+          62.725
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          104.2,
+          69.325
+        ],
+        "drill": [
+          104.2,
+          69.325
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          104.52,
+          64.849999
+        ],
+        "drill": [
+          104.52,
+          64.85
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          104.675,
+          77.8
+        ],
+        "drill": [
+          104.675,
+          77.8
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          105.0,
+          66.0
+        ],
+        "drill": [
+          105.0,
+          66.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          105.5,
+          64.875
+        ],
+        "drill": [
+          105.5,
+          64.875
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          105.8,
+          61.025
+        ],
+        "drill": [
+          105.8,
+          61.025
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          106.75,
+          87.1
+        ],
+        "drill": [
+          106.75,
+          87.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          107.8,
+          84.575
+        ],
+        "drill": [
+          107.8,
+          84.575
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          108.25,
+          81.1
+        ],
+        "drill": [
+          108.25,
+          81.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          108.75,
+          87.1
+        ],
+        "drill": [
+          108.75,
+          87.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          109.1,
+          72.5
+        ],
+        "drill": [
+          109.1,
+          72.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          109.1,
+          73.75
+        ],
+        "drill": [
+          109.1,
+          73.75
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          110.0,
+          57.5
+        ],
+        "drill": [
+          110.0,
+          57.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          110.0,
+          64.5
+        ],
+        "drill": [
+          110.0,
+          64.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          111.875,
+          72.9
+        ],
+        "drill": [
+          111.875,
+          72.9
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          111.9,
+          79.365
+        ],
+        "drill": [
+          111.9,
+          79.365
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          112.0,
+          52.0
+        ],
+        "drill": [
+          112.0,
+          52.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          112.0,
+          67.099999
+        ],
+        "drill": [
+          112.0,
+          67.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          112.0,
+          78.615
+        ],
+        "drill": [
+          112.0,
+          78.615
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          113.3,
+          84.25
+        ],
+        "drill": [
+          113.3,
+          84.25
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          114.075,
+          70.9
+        ],
+        "drill": [
+          114.075,
+          70.9
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          114.6,
+          77.25
+        ],
+        "drill": [
+          114.6,
+          77.25
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          115.725,
+          71.2
+        ],
+        "drill": [
+          115.725,
+          71.2
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          115.8,
+          73.475
+        ],
+        "drill": [
+          115.8,
+          73.475
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          116.7,
+          81.6
+        ],
+        "drill": [
+          116.7,
+          81.6
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          117.325,
+          89.6
+        ],
+        "drill": [
+          117.325,
+          89.6
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          117.4143,
+          82.7675
+        ],
+        "drill": [
+          117.414,
+          82.767
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          118.0,
+          57.5
+        ],
+        "drill": [
+          118.0,
+          57.5
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          118.0,
+          72.1
+        ],
+        "drill": [
+          118.0,
+          72.1
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          118.0,
+          73.2
+        ],
+        "drill": [
+          118.0,
+          73.2
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          118.0,
+          77.6
+        ],
+        "drill": [
+          118.0,
+          77.6
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          118.3,
+          86.0
+        ],
+        "drill": [
+          118.3,
+          86.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          119.5,
+          75.0
+        ],
+        "drill": [
+          119.5,
+          75.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          120.0,
+          52.0
+        ],
+        "drill": [
+          120.0,
+          52.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          120.0,
+          77.6
+        ],
+        "drill": [
+          120.0,
+          77.6
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          120.0,
+          98.0
+        ],
+        "drill": [
+          120.0,
+          98.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          120.7,
+          68.9
+        ],
+        "drill": [
+          120.7,
+          68.9
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          121.3,
+          81.0
+        ],
+        "drill": [
+          121.3,
+          81.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          121.7,
+          68.8
+        ],
+        "drill": [
+          121.7,
+          68.8
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          121.8106,
+          77.8408
+        ],
+        "drill": [
+          121.811,
+          77.841
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          124.4375,
+          81.9
+        ],
+        "drill": [
+          124.438,
+          81.9
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          125.45,
+          90.0
+        ],
+        "drill": [
+          125.45,
+          90.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          125.9,
+          69.3
+        ],
+        "drill": [
+          125.9,
+          69.3
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          125.9,
+          71.8
+        ],
+        "drill": [
+          125.9,
+          71.8
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          128.0,
+          60.0
+        ],
+        "drill": [
+          128.0,
+          60.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          128.0,
+          68.0
+        ],
+        "drill": [
+          128.0,
+          68.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          128.0,
+          82.0
+        ],
+        "drill": [
+          128.0,
+          82.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drill matches one source via within0.001mm coordinate export resolution",
+      "pass": true,
+      "details": {
+        "source": [
+          128.0,
+          90.0
+        ],
+        "drill": [
+          128.0,
+          90.0
+        ]
+      }
+    },
+    {
+      "name": "PTH via drills bijectively accounted",
+      "pass": true,
+      "details": {
+        "max_coordinate_rounding_distance_mm": 0.0005830951894843896
+      }
+    },
+    {
+      "name": "8 plated USB shell slots exact centers and finished sizes",
+      "pass": true,
+      "details": [
+        [
+          0.6,
+          [
+            52.125,
+            70.68
+          ],
+          1.4
+        ],
+        [
+          0.6,
+          [
+            52.125,
+            79.32
+          ],
+          1.4
+        ],
+        [
+          0.6,
+          [
+            56.305,
+            70.68
+          ],
+          1.7
+        ],
+        [
+          0.6,
+          [
+            56.305,
+            79.32
+          ],
+          1.7
+        ],
+        [
+          0.6,
+          [
+            123.695,
+            70.68
+          ],
+          1.7
+        ],
+        [
+          0.6,
+          [
+            123.695,
+            79.32
+          ],
+          1.7
+        ],
+        [
+          0.6,
+          [
+            127.875,
+            70.68
+          ],
+          1.4
+        ],
+        [
+          0.6,
+          [
+            127.875,
+            79.32
+          ],
+          1.4
+        ]
+      ]
+    },
+    {
+      "name": "native CPL exact56refs",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C3",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C4",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C5",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C6",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C7",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C8",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C12",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C13",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C14",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C15",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C16",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C17",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C18",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C19",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C20",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C21",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C22",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C25",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C26",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle C27",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle D1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle D2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle D3",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle F1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle J1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle J2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle Q2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle Q3",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R9",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R10",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R11",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R12",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R13",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R14",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R15",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R18",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R19",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R20",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R29",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R30",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R31",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle R32",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle SW1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle SW2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle U1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle U2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle U4",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle U5",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle U6",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle U7",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle Y1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "CPL source coordinates/angle Y2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "source PCB unchanged by audits and exports",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "limits": [
+    "CAD metadata, netlist, models, drills and CPL audit; actual copper polygon safety is covered separately by final-manufacturing-ground-review. No physical power-up/ISP test.",
+    "CPL uses KiCad physical convention; supplier model rotation has not been checked in the new SMT order."
+  ]
+}

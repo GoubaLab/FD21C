@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1244" height="648" viewBox="0 0 1244 648" role="img" aria-label="俯视图。三个散热槽在两键左边；左口 CONTROL，右口 TARGET。左键 BOOT，右键 RESET。">
+<defs>
+<linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#50636d"/><stop offset=".7" stop-color="#2d414b"/><stop offset="1" stop-color="#253541"/></linearGradient>
+<linearGradient id="key" x2="0" y2="1"><stop stop-color="#ffbe79"/><stop offset="1" stop-color="#e7843a"/></linearGradient>
+<linearGradient id="pin" x2=".6" y2="1"><stop stop-color="#e9eeee"/><stop offset="1" stop-color="#97a5ae"/></linearGradient>
+</defs><style>text{font-family:Arial,"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#142e38;font-size:28px;font-weight:700}.desc{font-size:24px;font-weight:500;fill:#48616a}.main{font-size:34px;letter-spacing:.6px}.wire{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}.port{font-size:36px;letter-spacing:.5px;font-weight:750}.tag{font-size:23px;fill:#097a6d}</style>
+<rect width="1244" height="648" fill="#ffffff" rx="18"/>
+<rect x="321" y="109" width="602" height="392" rx="35" fill="#12242d"/>
+<rect x="321" y="99" width="602" height="392" rx="35" fill="url(#lid)" stroke="#1b303a" stroke-width="3"/>
+<rect x="324" y="102" width="596" height="386" rx="33" fill="none" stroke="#8da2ac" opacity=".56" stroke-width="2"/><g transform="translate(370,442)"><circle r="19" fill="#152c37"/><circle r="15.8" fill="url(#pin)"/><path d="M-8 0 -4 -7 4 -7 8 0 4 7 -4 7 Z" fill="#2f424d"/></g><g transform="translate(874,442)"><circle r="19" fill="#152c37"/><circle r="15.8" fill="url(#pin)"/><path d="M-8 0 -4 -7 4 -7 8 0 4 7 -4 7 Z" fill="#2f424d"/></g><g transform="translate(370,148)"><circle r="19" fill="#152c37"/><circle r="15.8" fill="url(#pin)"/><path d="M-8 0 -4 -7 4 -7 8 0 4 7 -4 7 Z" fill="#2f424d"/></g><g transform="translate(874,148)"><circle r="19" fill="#152c37"/><circle r="15.8" fill="url(#pin)"/><path d="M-8 0 -4 -7 4 -7 8 0 4 7 -4 7 Z" fill="#2f424d"/></g><rect x="566" y="205.4" width="84" height="11.2" rx="5.6" fill="#10222d" stroke="#617681"/><rect x="566" y="180.9" width="84" height="11.2" rx="5.6" fill="#10222d" stroke="#617681"/><rect x="566" y="156.4" width="84" height="11.2" rx="5.6" fill="#10222d" stroke="#617681"/><g transform="translate(713,190)"><circle r="22" fill="#121e25"/><circle cy="1" r="18.9" fill="#a95828"/><circle cy="-2" r="18.9" fill="url(#key)" stroke="#ffd298" stroke-width="1.5"/></g><g transform="translate(790,190)"><circle r="22" fill="#121e25"/><circle cy="1" r="18.9" fill="#a95828"/><circle cy="-2" r="18.9" fill="url(#key)" stroke="#ffd298" stroke-width="1.5"/></g><circle cx="422.5" cy="400" r="14" fill="#0c202a" stroke="#89999e"/><circle cx="422.5" cy="400" r="7" fill="#91deb3"/><circle cx="856.5" cy="400" r="14" fill="#0c202a" stroke="#89999e"/><circle cx="856.5" cy="400" r="7" fill="#ffe786"/><path d="M713 160 V84 H638" class="wire" stroke="#bf601c"/><text x="630" y="37" text-anchor="middle" class="main" style="fill:#aa5012">BOOT</text><text x="630" y="68" text-anchor="middle" class="desc">左键 · 靠散热槽</text>
+<path d="M790 160 V84 H953" class="wire" stroke="#187765"/><text x="950" y="37" text-anchor="middle" class="main" style="fill:#116e62">RESET</text><text x="950" y="68" text-anchor="middle" class="desc">右键 · 靠外边缘</text>
+<path d="M422.5 422 V537 H335" class="wire" stroke="#669992"/><path d="M856.5 422 V537 H900" class="wire" stroke="#96865c"/>
+<text x="341" y="574" text-anchor="middle">PWR · 绿灯窗</text><text x="902" y="574" text-anchor="middle">ACT · 黄灯窗</text>
+<text x="622" y="625" class="desc" text-anchor="middle">两键摆在右上角，三个散热槽在按键左边。按键颜色仅作示意。</text>
+<text x="25" y="197" class="tag">左侧口  /  J1</text>
+<text x="25" y="243" class="port" style="fill:#087968">CONTROL</text>
+<text x="25" y="362" class="desc">接控制电脑</text><text x="25" y="399" class="desc">供电 + 串口</text>
+<text x="1219" y="197" text-anchor="end" class="tag" style="fill:#2d60a0">右侧口  /  J2</text>
+<text x="1219" y="243" text-anchor="end" class="port" style="fill:#295a97">TARGET</text>
+<text x="1219" y="362" class="desc" text-anchor="end">接测试主机</text><text x="1219" y="399" class="desc" text-anchor="end">仿真 / ISP 救援</text><g transform="translate(321,295) scale(1,1)">
+<path d="M-296 0H-119" stroke="#087968" stroke-width="14"/><rect x="-132" y="-22" width="86" height="44" rx="9" fill="#087968"/><rect x="-46" y="-15" width="31" height="30" rx="4" fill="url(#pin)" stroke="#70828c" stroke-width="2"/>
+<path d="M-6 -50h21V50H-6" fill="none" stroke="#dbe7ea" stroke-width="5"/><path d="M-6 -50h21V50H-6" fill="none" stroke="#087968" stroke-width="3"/>
+</g><g transform="translate(923,295) scale(-1,1)">
+<path d="M-296 0H-119" stroke="#295a97" stroke-width="14"/><rect x="-132" y="-22" width="86" height="44" rx="9" fill="#295a97"/><rect x="-46" y="-15" width="31" height="30" rx="4" fill="url(#pin)" stroke="#70828c" stroke-width="2"/>
+<path d="M-6 -50h21V50H-6" fill="none" stroke="#dbe7ea" stroke-width="5"/><path d="M-6 -50h21V50H-6" fill="none" stroke="#295a97" stroke-width="3"/>
+</g></svg>

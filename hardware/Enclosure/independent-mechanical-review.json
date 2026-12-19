@@ -1,0 +1,1596 @@
+{
+  "status": "PASS_NOMINAL_GEOMETRY",
+  "checks": 189,
+  "passed": 189,
+  "failures": [],
+  "scope": "Independent read-only imports of actual exported STEP/STL; no builder import or CAD modification. Numeric measurements and boolean/probe tests are performed on export geometry.",
+  "measurements": {
+    "base": {
+      "step_volume_mm3": 18477.893831897116,
+      "mesh_volume_mm3": 18477.202109167283,
+      "mesh_faces": 7588,
+      "assembly_bounds": [
+        -3.0,
+        -3.0,
+        0.0,
+        83.0,
+        53.0,
+        12.00000000000012
+      ]
+    },
+    "lid": {
+      "step_volume_mm3": 14964.25103893838,
+      "mesh_volume_mm3": 14963.940948174104,
+      "mesh_faces": 37756,
+      "assembly_bounds": [
+        -3.0000001,
+        -3.0000001,
+        6.8,
+        83.0000001,
+        53.0000001,
+        15.600000099999999
+      ]
+    },
+    "button": {
+      "step_volume_mm3": 196.11077980764514,
+      "mesh_volume_mm3": 195.91417116694706,
+      "mesh_faces": 1576,
+      "assembly_bounds": [
+        -3.9,
+        -3.9,
+        8.6,
+        3.900000000000001,
+        3.9,
+        17.0
+      ]
+    },
+    "fastener_tip_ranges": [
+      {
+        "hole": 1,
+        "underhead_length_mm": 11.65,
+        "tip_z_mm": 0.95
+      },
+      {
+        "hole": 1,
+        "underhead_length_mm": 12,
+        "tip_z_mm": 0.6
+      },
+      {
+        "hole": 1,
+        "underhead_length_mm": 12.35,
+        "tip_z_mm": 0.25
+      },
+      {
+        "hole": 2,
+        "underhead_length_mm": 11.65,
+        "tip_z_mm": 0.95
+      },
+      {
+        "hole": 2,
+        "underhead_length_mm": 12,
+        "tip_z_mm": 0.6
+      },
+      {
+        "hole": 2,
+        "underhead_length_mm": 12.35,
+        "tip_z_mm": 0.25
+      },
+      {
+        "hole": 3,
+        "underhead_length_mm": 11.65,
+        "tip_z_mm": 0.95
+      },
+      {
+        "hole": 3,
+        "underhead_length_mm": 12,
+        "tip_z_mm": 0.6
+      },
+      {
+        "hole": 3,
+        "underhead_length_mm": 12.35,
+        "tip_z_mm": 0.25
+      },
+      {
+        "hole": 4,
+        "underhead_length_mm": 11.65,
+        "tip_z_mm": 0.95
+      },
+      {
+        "hole": 4,
+        "underhead_length_mm": 12,
+        "tip_z_mm": 0.6
+      },
+      {
+        "hole": 4,
+        "underhead_length_mm": 12.35,
+        "tip_z_mm": 0.25
+      }
+    ],
+    "USB_insertions": [
+      {
+        "port": "CONTROL",
+        "design_overmold_mm": [
+          14,
+          7.4
+        ],
+        "minimum_case_distance_mm": 0.21897503240933305,
+        "recess_mm": 2.525
+      },
+      {
+        "port": "TARGET",
+        "design_overmold_mm": [
+          14,
+          7.4
+        ],
+        "minimum_case_distance_mm": 0.21897503240933364,
+        "recess_mm": 2.525
+      }
+    ],
+    "button_states": [
+      {
+        "button": 1,
+        "state": "lifted",
+        "tip_z_mm": 8.6,
+        "top_z_mm": 17.0,
+        "exposure_above_lid_mm": 1.4000000000000004
+      },
+      {
+        "button": 1,
+        "state": "gravity_contact",
+        "tip_z_mm": 8.1,
+        "top_z_mm": 16.5,
+        "exposure_above_lid_mm": 0.9000000000000004
+      },
+      {
+        "button": 1,
+        "state": "pressed_min",
+        "tip_z_mm": 8.0,
+        "top_z_mm": 16.4,
+        "exposure_above_lid_mm": 0.7999999999999989
+      },
+      {
+        "button": 1,
+        "state": "pressed_typ",
+        "tip_z_mm": 7.8999999999999995,
+        "top_z_mm": 16.3,
+        "exposure_above_lid_mm": 0.7000000000000011
+      },
+      {
+        "button": 1,
+        "state": "pressed_specification",
+        "tip_z_mm": 7.85,
+        "top_z_mm": 16.25,
+        "exposure_above_lid_mm": 0.6500000000000004
+      },
+      {
+        "button": 1,
+        "state": "pressed_max_nominal",
+        "tip_z_mm": 7.8,
+        "top_z_mm": 16.2,
+        "exposure_above_lid_mm": 0.5999999999999996
+      },
+      {
+        "button": 2,
+        "state": "lifted",
+        "tip_z_mm": 8.6,
+        "top_z_mm": 17.0,
+        "exposure_above_lid_mm": 1.4000000000000004
+      },
+      {
+        "button": 2,
+        "state": "gravity_contact",
+        "tip_z_mm": 8.1,
+        "top_z_mm": 16.5,
+        "exposure_above_lid_mm": 0.9000000000000004
+      },
+      {
+        "button": 2,
+        "state": "pressed_min",
+        "tip_z_mm": 8.0,
+        "top_z_mm": 16.4,
+        "exposure_above_lid_mm": 0.7999999999999989
+      },
+      {
+        "button": 2,
+        "state": "pressed_typ",
+        "tip_z_mm": 7.8999999999999995,
+        "top_z_mm": 16.3,
+        "exposure_above_lid_mm": 0.7000000000000011
+      },
+      {
+        "button": 2,
+        "state": "pressed_specification",
+        "tip_z_mm": 7.85,
+        "top_z_mm": 16.25,
+        "exposure_above_lid_mm": 0.6500000000000004
+      },
+      {
+        "button": 2,
+        "state": "pressed_max_nominal",
+        "tip_z_mm": 7.8,
+        "top_z_mm": 16.2,
+        "exposure_above_lid_mm": 0.5999999999999996
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "base STEP is one valid solid",
+      "pass": true,
+      "detail": {
+        "solids": 1,
+        "volume_mm3": 18477.893831897116
+      }
+    },
+    {
+      "name": "base mesh closed oriented single component",
+      "pass": true,
+      "detail": {
+        "watertight": true,
+        "winding_consistent": true,
+        "components": 1,
+        "volume_mm3": 18477.202109167283
+      }
+    },
+    {
+      "name": "base mesh finite and without degenerate triangles",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "base print bounds match dimensions and touch Z0",
+      "pass": true,
+      "detail": [
+        [
+          -1.1083447290646201e-16,
+          0.0,
+          0.0
+        ],
+        [
+          86.0,
+          56.0,
+          12.0
+        ]
+      ]
+    },
+    {
+      "name": "base STL STEP volume agrees within0.5percent",
+      "pass": true,
+      "detail": {
+        "relative_error": 3.743515013808648e-05
+      }
+    },
+    {
+      "name": "base restored print pose matches assembly bounds",
+      "pass": true,
+      "detail": [
+        [
+          -3.0,
+          -3.0,
+          0.0
+        ],
+        [
+          83.0,
+          53.0,
+          12.0
+        ]
+      ]
+    },
+    {
+      "name": "base restored STL surfaces coincide with assembly STEP",
+      "pass": true,
+      "detail": {
+        "sampled_faces": 64,
+        "max_distance_mm": 0.0009413166833454025
+      }
+    },
+    {
+      "name": "lid STEP is one valid solid",
+      "pass": true,
+      "detail": {
+        "solids": 1,
+        "volume_mm3": 14964.25103893838
+      }
+    },
+    {
+      "name": "lid mesh closed oriented single component",
+      "pass": true,
+      "detail": {
+        "watertight": true,
+        "winding_consistent": true,
+        "components": 1,
+        "volume_mm3": 14963.940948174104
+      }
+    },
+    {
+      "name": "lid mesh finite and without degenerate triangles",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "lid print bounds match dimensions and touch Z0",
+      "pass": true,
+      "detail": [
+        [
+          -1.1083447290646201e-16,
+          0.0,
+          -6.112874255887531e-16
+        ],
+        [
+          86.0,
+          56.0,
+          8.800000190734863
+        ]
+      ]
+    },
+    {
+      "name": "lid STL STEP volume agrees within0.5percent",
+      "pass": true,
+      "detail": {
+        "relative_error": 2.0722103864045896e-05
+      }
+    },
+    {
+      "name": "lid restored print pose matches assembly bounds",
+      "pass": true,
+      "detail": [
+        [
+          -3.0,
+          -3.0,
+          6.799999809265136
+        ],
+        [
+          83.0,
+          53.0,
+          15.6
+        ]
+      ]
+    },
+    {
+      "name": "lid restored STL surfaces coincide with assembly STEP",
+      "pass": true,
+      "detail": {
+        "sampled_faces": 64,
+        "max_distance_mm": 0.003873774958904909
+      }
+    },
+    {
+      "name": "button STEP is one valid solid",
+      "pass": true,
+      "detail": {
+        "solids": 1,
+        "volume_mm3": 196.11077980764514
+      }
+    },
+    {
+      "name": "button mesh closed oriented single component",
+      "pass": true,
+      "detail": {
+        "watertight": true,
+        "winding_consistent": true,
+        "components": 1,
+        "volume_mm3": 195.91417116694706
+      }
+    },
+    {
+      "name": "button mesh finite and without degenerate triangles",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button print bounds match dimensions and touch Z0",
+      "pass": true,
+      "detail": [
+        [
+          0.0017455141060054302,
+          0.00043640294461511075,
+          0.0
+        ],
+        [
+          7.800000190734863,
+          7.799563407897949,
+          8.399999618530273
+        ]
+      ]
+    },
+    {
+      "name": "button STL STEP volume agrees within0.5percent",
+      "pass": true,
+      "detail": {
+        "relative_error": 0.0010025386717187653
+      }
+    },
+    {
+      "name": "button restored print pose matches assembly bounds",
+      "pass": true,
+      "detail": [
+        [
+          -3.8982544858939945,
+          -3.899563597055385,
+          8.6
+        ],
+        [
+          3.9000001907348634,
+          3.8995634078979493,
+          16.999999618530275
+        ]
+      ]
+    },
+    {
+      "name": "button restored STL surfaces coincide with assembly STEP",
+      "pass": true,
+      "detail": {
+        "sampled_faces": 64,
+        "max_distance_mm": 0.0009433200730458266
+      }
+    },
+    {
+      "name": "fit coupon STL is closed oriented single printable solid",
+      "pass": true,
+      "detail": {
+        "bounds": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            32.0,
+            16.0,
+            4.0
+          ]
+        ],
+        "volume": 1836.234787475806
+      }
+    },
+    {
+      "name": "frozen final electrical PCB hash unchanged",
+      "pass": true,
+      "detail": "67b7a477dea88115087dde0e5a1e0b3d23e6d8579b8551e075d82268bbda7e75"
+    },
+    {
+      "name": "base and lid have no volumetric interference",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "assembled case actual envelope86x56x15.6",
+      "pass": true,
+      "detail": [
+        -3.0000001,
+        -3.0000001,
+        0.0,
+        83.0000001,
+        53.0000001,
+        15.600000099999999
+      ]
+    },
+    {
+      "name": "base clears independently recreated nominal1.6mm PCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "base clears exported assembled PCB components",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "base clears missing-component conservative envelopes",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "base clears switch maximum body-and-lead envelopes",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "lid clears independently recreated nominal1.6mm PCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "lid clears exported assembled PCB components",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "lid clears missing-component conservative envelopes",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "lid clears switch maximum body-and-lead envelopes",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "switch maximum envelope1 includes7.1x5.5x1.75",
+      "pass": true,
+      "detail": [
+        7.099999999999994,
+        5.5,
+        1.75
+      ]
+    },
+    {
+      "name": "switch maximum envelope2 includes7.1x5.5x1.75",
+      "pass": true,
+      "detail": [
+        7.099999999999994,
+        5.5,
+        1.75
+      ]
+    },
+    {
+      "name": "H1 length11.65 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 length11.65 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 length11.65 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 length12 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 length12 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 length12 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 length12.35 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 length12.35 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 length12.35 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 DIN912 head fits pocket",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 screw head can enter from top",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 head bearing surface atZ12.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H1 max-size ordinary nut fits",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 nut can enter through open bottom",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H1 min-size nut cannot freely rotate30deg",
+      "pass": true,
+      "detail": {
+        "interference_mm3": 0.21145376522749085
+      }
+    },
+    {
+      "name": "H1 nut bears on real roofZ3.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H1 bottom support actualZ5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H1 upper capture actualZ6.8 nominalgap0.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H2 length11.65 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 length11.65 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 length11.65 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 length12 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 length12 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 length12 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 length12.35 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 length12.35 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 length12.35 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 DIN912 head fits pocket",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 screw head can enter from top",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 head bearing surface atZ12.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H2 max-size ordinary nut fits",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 nut can enter through open bottom",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H2 min-size nut cannot freely rotate30deg",
+      "pass": true,
+      "detail": {
+        "interference_mm3": 0.21145376522634457
+      }
+    },
+    {
+      "name": "H2 nut bears on real roofZ3.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H2 bottom support actualZ5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H2 upper capture actualZ6.8 nominalgap0.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H3 length11.65 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 length11.65 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 length11.65 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 length12 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 length12 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 length12 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 length12.35 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 length12.35 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 length12.35 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 DIN912 head fits pocket",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 screw head can enter from top",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 head bearing surface atZ12.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H3 max-size ordinary nut fits",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 nut can enter through open bottom",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H3 min-size nut cannot freely rotate30deg",
+      "pass": true,
+      "detail": {
+        "interference_mm3": 0.21145376522749473
+      }
+    },
+    {
+      "name": "H3 nut bears on real roofZ3.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H3 bottom support actualZ5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H3 upper capture actualZ6.8 nominalgap0.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H4 length11.65 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 length11.65 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 length11.65 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 length12 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 length12 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 length12 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 length12.35 M2.5 shank clears base",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 length12.35 M2.5 shank clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 length12.35 M2.5 shank clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 DIN912 head fits pocket",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 screw head can enter from top",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 head bearing surface atZ12.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H4 max-size ordinary nut fits",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 nut can enter through open bottom",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "H4 min-size nut cannot freely rotate30deg",
+      "pass": true,
+      "detail": {
+        "interference_mm3": 0.2114537652263328
+      }
+    },
+    {
+      "name": "H4 nut bears on real roofZ3.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H4 bottom support actualZ5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H4 upper capture actualZ6.8 nominalgap0.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "exported hardware reference clears case",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "exported hardware reference clears nominalPCB",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "exported hardware nominal boundsZ0.6to15.1",
+      "pass": true,
+      "detail": [
+        1.113248654051403,
+        1.4999999999999982,
+        0.6,
+        78.8867513459486,
+        48.5,
+        15.1
+      ]
+    },
+    {
+      "name": "perimeter provides actual closing hard stop",
+      "pass": true,
+      "detail": {
+        "intersection_after0.01_closure_mm3": 3.142514129120773
+      }
+    },
+    {
+      "name": "CONTROL14x7.4 overmold swept insertion path clears case",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "TARGET14x7.4 overmold swept insertion path clears case",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 lifted clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 lifted clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 lifted clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 lifted clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 lifted stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button1 gravity_contact clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 gravity_contact clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 gravity_contact clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 gravity_contact clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 gravity_contact stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button1 pressed_min clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_min clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_min clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_min clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_min stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button1 pressed_typ clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_typ clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_typ clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_typ clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_typ stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button1 pressed_specification clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_specification clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_specification clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_specification clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_specification stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button1 pressed_max_nominal clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_max_nominal clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_max_nominal clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 pressed_max_nominal stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button1 stem insertion from below clears guide",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 flange prevents outward escape",
+      "pass": true,
+      "detail": {
+        "upward0.05_interference_mm3": 0.9754645189396661
+      }
+    },
+    {
+      "name": "button1 no-plunger service tool accessD1.5",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 actual guide passesD5.98",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button1 actual guide blocksD6.02",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button2 lifted clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 lifted clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 lifted clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 lifted clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 lifted stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button2 gravity_contact clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 gravity_contact clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 gravity_contact clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 gravity_contact clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 gravity_contact stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button2 pressed_min clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_min clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_min clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_min clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_min stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button2 pressed_typ clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_typ clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_typ clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_typ clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_typ stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button2 pressed_specification clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_specification clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_specification clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_specification clears moving actuator volume",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_specification stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button2 pressed_max_nominal clears lid",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_max_nominal clears actual PCB STEP",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_max_nominal clears nominal fixed switch metal body",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 pressed_max_nominal stays reachable above lid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "button2 stem insertion from below clears guide",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 flange prevents outward escape",
+      "pass": true,
+      "detail": {
+        "upward0.05_interference_mm3": 0.9754645189396677
+      }
+    },
+    {
+      "name": "button2 no-plunger service tool accessD1.5",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 actual guide passesD5.98",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "button2 actual guide blocksD6.02",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "PWRD3.98 LED sightline passes",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "PWR actualD4 opening blocksD4.02",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "ACTD3.98 LED sightline passes",
+      "pass": true,
+      "detail": {
+        "intersection_mm3": 0.0
+      }
+    },
+    {
+      "name": "ACT actualD4 opening blocksD4.02",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "exported button tip isD1.2flat with45degree cone",
+      "pass": true,
+      "detail": [
+        -0.6099999999999907,
+        -0.6099999999999907,
+        8.6,
+        0.6099999999999998,
+        0.6099999999999907,
+        8.61
+      ]
+    },
+    {
+      "name": "exported plunger top isZ17",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "manifest revision agrees with physically audited E2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "all audited input STEP/STL/manifest bytes unchanged",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "file_sha256": {
+    "step/FD21C-C4.6-E2-assembly.step": "6ad61aecaebe6813e01772a01b555750a4438c1e3ded1fb96279cabc2046a32f",
+    "step/base_assembly_coordinates.step": "18bda9e6f6c28f0023407fb9d1d3294255a74562d32331d79f2c456ca4e4d172",
+    "step/button_local_assembly_coordinates.step": "8ecdb29268098d369e0738f6c021d5f33d2ca1d06e167d241d8a52bd3611cfbe",
+    "step/lid_assembly_coordinates.step": "f4af9e715eddd75606f75737a3d94146c582bb455d7c12da384847170513788b",
+    "stl/base.stl": "10602dd9a8366323ee6713b164d317022233af673226235024dc362e3eddcf5f",
+    "stl/button_print_2.stl": "00568069708511eeb84d284a3ff1fe337aad135cd251947194209f1dba7ab844",
+    "stl/lid.stl": "8b97c1a1a973915439deb6705544108cb44ebdf71cd1aafc81bed45413ef054c",
+    "reference/M2p5_hardware_envelopes_NOT_FOR_PRINT.step": "e779e7c46aa6f6ca38ba5b36e45d0a5a38fe18f739a87fb6bf2e248acddd280f",
+    "reference/PCB_assembly_coordinates_NOT_FOR_PRINT.step": "fa19708bbf3fdfcfb710097b7d95f4c3078f61147562b510194bc6436a336b0b",
+    "reference/PCB_origin_at_board_bottom.step": "bd6580be46883a728f8e7d5a59e1ff31e6964410001f991a4b89c7a28049d5eb",
+    "reference/omitted_component_envelopes.step": "809a20e8afb65cfb6bdbe9509bc2e6871b45403f115745e2ca4b1de294c5a80c",
+    "reference/switch_maximum_envelopes.step": "39a4c9e1a3403840d05a75ca29e335242b0d9284c1e71f882c797b5b719c7724",
+    "optional/fit_coupon_NOT_AN_ASSEMBLY_PART.stl": "024732ce480104b06a4056749400051b1aee29f1be9fb70a3cad09e4c9fcf60a",
+    "parameters-and-validation.json": "43362e97e1cf079484f8afef5aa07487c47cd85a40a4403ad78073bfb7adb942"
+  },
+  "audit_script_sha256": "78739847cbf8b3e5f0a77f14f48c1c6ea996ea823d5dd3756986fa02b2ab303d",
+  "limitations": [
+    "No physical first print or assembled-board sample has been tested; hole size, shrinkage, tolerances, nut seating and free button return require actual fit.",
+    "Floating buttons have no independent inward overtravel or overload stop. Only nominal actuator states0.1/0.2/0.25/0.3mm were checked; XKB drawing height+/-0.05 and FDM lateral/vertical tolerances are not certified by these tests.",
+    "M2.5x12 length11.65-12.35mm gives tipZ0.25-0.95 before FDM error. Complete male-profile thread overlap is conservatively1.70mm nominal and1.35mm shortest screw before nut chamfers; no full-nut-engagement or load rating is claimed.",
+    "PCB nominal upper capture gap0.2mm; perimeter closure, not PCB crushing, should take clamping load.",
+    "USB overmold qualification is only the declared14x7.4mm envelope up to receptacle front, not every cable.",
+    "No-plungerD6hole is7.5mm deep to actuator and requires a blunt nonconductive service tool, not fingertip access.",
+    "Electrical behavior, actual firmware flashing, heat rise, drop/impact, screw torque and switch lifetime are outside this CAD review."
+  ],
+  "sources": {
+    "fastener_button_review": "workspace/build/enclosure-c46/fastener-button-review.md",
+    "geometry_contract": "workspace/build/enclosure-c46/geometry-contract.json",
+    "screw_tolerances": "https://www.westfieldfasteners.co.uk/Standards/ScrewBolt-SHCap-M.html",
+    "nut": "https://eshop.boellhoff.de/out/media/pdf/DIN_934_Stahl_8_gv___en.pdf",
+    "switch_manufacturer": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+  }
+}

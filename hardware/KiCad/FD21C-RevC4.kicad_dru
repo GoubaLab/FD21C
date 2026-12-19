@@ -1,0 +1,33 @@
+(version 1)
+
+(rule "C4.1 mechanical isolation H1 F.Cu copper pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('C4.1 mechanical isolation H1 F.Cu')")
+  (constraint disallow pad))
+
+(rule "C4.1 mechanical isolation H1 B.Cu copper pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('C4.1 mechanical isolation H1 B.Cu')")
+  (constraint disallow pad))
+
+(rule "C4.1 mechanical isolation H2 F.Cu copper pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('C4.1 mechanical isolation H2 F.Cu')")
+  (constraint disallow pad))
+
+(rule "C4.1 mechanical isolation H2 B.Cu copper pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('C4.1 mechanical isolation H2 B.Cu')")
+  (constraint disallow pad))
+
+(rule "C4.1 mechanical isolation H3 F.Cu copper pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('C4.1 mechanical isolation H3 F.Cu')")
+  (constraint disallow pad))
+
+(rule "C4.1 mechanical isolation H3 B.Cu copper pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('C4.1 mechanical isolation H3 B.Cu')")
+  (constraint disallow pad))
+
+(rule "C4.1 mechanical isolation H4 F.Cu copper pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('C4.1 mechanical isolation H4 F.Cu')")
+  (constraint disallow pad))
+
+(rule "C4.1 mechanical isolation H4 B.Cu copper pads"
+  (condition "A.Type == 'Pad' && A.Pad_Type != 'NPTH, mechanical' && A.intersectsArea('C4.1 mechanical isolation H4 B.Cu')")
+  (constraint disallow pad))

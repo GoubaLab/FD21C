@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1200" viewBox="0 0 1400 1200" role="img" aria-labelledby="title desc">
+<title id="title">FD21C Rev C4.6 enclosure E2 nominal mechanical dimensions</title>
+<desc id="desc">Body 86 by 56 by 15.6 millimeters; button maximum 17. Nominal CAD; not test printed.</desc>
+<metadata>{&quot;source&quot;: &quot;workspace/deliverables/FD21C-RevC4.6-Enclosure-E2/parameters-and-validation.json&quot;, &quot;source_sha256&quot;: &quot;43362e97e1cf079484f8afef5aa07487c47cd85a40a4403ad78073bfb7adb942&quot;, &quot;parameters&quot;: {&quot;revision&quot;: &quot;E2&quot;, &quot;pcb_revision&quot;: &quot;C4.6&quot;, &quot;board&quot;: [80.0, 50.0, 1.6], &quot;outer&quot;: [86.0, 56.0, 15.6], &quot;outer_radius&quot;: 5.0, &quot;pcb_bottom&quot;: 5.0, &quot;pcb_top&quot;: 6.6, &quot;floor&quot;: 2.8, &quot;split_z&quot;: 10.6, &quot;roof_bottom&quot;: 12.6, &quot;board_xy_clearance&quot;: 0.5, &quot;capture_z&quot;: 6.8, &quot;screw_clearance&quot;: 3.0, &quot;nut_af&quot;: 5.35, &quot;nut_depth&quot;: 3.2, &quot;head_pocket_d&quot;: 5.3, &quot;head_bearing_z&quot;: 12.6, &quot;screw_length&quot;: 12.0, &quot;usb_cutout&quot;: [14.8, 8.4], &quot;usb_center_z&quot;: 8.33, &quot;plunger_guide_d&quot;: 6.0, &quot;plunger_stem_d&quot;: 5.4, &quot;plunger_flange_d&quot;: 7.8, &quot;plunger_tip_d&quot;: 1.2, &quot;plunger_tip_z&quot;: 8.6, &quot;plunger_top_z&quot;: 17.0, &quot;usb_center_y&quot;: 25.0, &quot;usb_corner_radius&quot;: 1.0, &quot;led_aperture_d&quot;: 4.0, &quot;vent_slot&quot;: [12.0, 1.6], &quot;pcb_hole_d&quot;: 2.7, &quot;button_gravity_drop&quot;: 0.5}, &quot;holes&quot;: [[4, 4], [76, 4], [4, 46], [76, 46]], &quot;buttons&quot;: [[53, 40], [64, 40]], &quot;leds&quot;: [[11.5, 10], [73.5, 10]], &quot;vents&quot;: [[38, 37], [38, 40.5], [38, 44]], &quot;status&quot;: &quot;NOMINAL DESIGN; NOT TEST PRINTED&quot;, &quot;XY_origin&quot;: &quot;PCB lower-left&quot;, &quot;Z_origin&quot;: &quot;enclosure bottom&quot;}</metadata>
+<defs>
+<marker id="arrow" viewBox="0 -4 8 8" refX="7" refY="0" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,-3.2 L7,0 L0,3.2 Z" fill="#263645"/></marker>
+<style>
+text{font-family:Arial,Helvetica,"Noto Sans CJK SC",sans-serif;fill:#243746}.bold{font-weight:700}.white{fill:white}
+.edge{stroke:#243746;stroke-width:1.7;fill:none}.body{stroke:#243746;stroke-width:2;fill:#f6f8fa}
+.pcb{stroke:#398368;stroke-width:1.4;stroke-dasharray:8 5;fill:none}
+.hole{stroke:#243746;stroke-width:1.3;fill:white}.pocket{stroke:#7e8b96;stroke-width:1.2;fill:#e7edf2}
+.button{stroke:#9c5b1d;stroke-width:1.4;fill:#e5a05c}.vent{stroke:#748491;stroke-width:1;fill:white}
+.usb{stroke:#2279a5;stroke-width:1.7;fill:#e7f5fc}.hiddenusb{stroke:#2279a5;stroke-width:1.2;stroke-dasharray:5 4;fill:none}
+.center{stroke:#7a8c9b;stroke-width:.8;stroke-dasharray:6 3 1 3}.dimension{stroke:#263645;stroke-width:1;fill:none}.extension{stroke:#8694a0;stroke-width:.8}
+.tablehead{fill:#263c4e;stroke:none}.tablerow{fill:#f1f5f8;stroke:white;stroke-width:1}.tablealt{fill:#fafcfd;stroke:white;stroke-width:1}
+.note{fill:#566875}.warning{fill:#994e25;font-weight:700}.notice{fill:#fff7ed;stroke:#d7a67a;stroke-width:1}
+</style></defs>
+<rect x="0.000" y="0.000" width="1400.000" height="1200.000" rx="0.000" class="white"/>
+<text x="55.000" y="49.000" font-size="29" text-anchor="start" class="bold">FD21C Rev C4.6 / ENCLOSURE E2</text>
+<text x="55.000" y="76.000" font-size="15" text-anchor="start" class="note">NOMINAL MECHANICAL DIMENSIONS / mm（毫米）</text>
+<rect x="1030.000" y="29.000" width="315.000" height="35.000" rx="5.000" class="notice"/>
+<text x="1187.000" y="52.000" font-size="16" text-anchor="middle" class="warning">NOT TEST PRINTED / 未实物试打</text>
+<line x1="55.000" y1="93.000" x2="1345.000" y2="93.000" class="extension" />
+<text x="94.000" y="119.000" font-size="18" text-anchor="start" class="bold">TOP VIEW</text>
+<rect x="94.000" y="179.000" width="602.000" height="392.000" rx="35.000" class="body"/>
+<rect x="115.000" y="200.000" width="560.000" height="350.000" rx="14.000" class="pcb"/>
+<rect x="94.000" y="323.200" width="21.000" height="103.600" rx="0.000" class="hiddenusb"/>
+<rect x="675.000" y="323.200" width="21.000" height="103.600" rx="0.000" class="hiddenusb"/>
+<circle cx="143.000" cy="522.000" r="18.550" class="pocket"/>
+<circle cx="143.000" cy="522.000" r="10.500" class="hole"/>
+<line x1="120.000" y1="522.000" x2="166.000" y2="522.000" class="center" />
+<line x1="143.000" y1="499.000" x2="143.000" y2="545.000" class="center" />
+<circle cx="647.000" cy="522.000" r="18.550" class="pocket"/>
+<circle cx="647.000" cy="522.000" r="10.500" class="hole"/>
+<line x1="624.000" y1="522.000" x2="670.000" y2="522.000" class="center" />
+<line x1="647.000" y1="499.000" x2="647.000" y2="545.000" class="center" />
+<circle cx="143.000" cy="228.000" r="18.550" class="pocket"/>
+<circle cx="143.000" cy="228.000" r="10.500" class="hole"/>
+<line x1="120.000" y1="228.000" x2="166.000" y2="228.000" class="center" />
+<line x1="143.000" y1="205.000" x2="143.000" y2="251.000" class="center" />
+<circle cx="647.000" cy="228.000" r="18.550" class="pocket"/>
+<circle cx="647.000" cy="228.000" r="10.500" class="hole"/>
+<line x1="624.000" y1="228.000" x2="670.000" y2="228.000" class="center" />
+<line x1="647.000" y1="205.000" x2="647.000" y2="251.000" class="center" />
+<rect x="339.000" y="285.400" width="84.000" height="11.200" rx="5.600" class="vent"/>
+<rect x="339.000" y="260.900" width="84.000" height="11.200" rx="5.600" class="vent"/>
+<rect x="339.000" y="236.400" width="84.000" height="11.200" rx="5.600" class="vent"/>
+<circle cx="486.000" cy="270.000" r="21.000" class="hole"/>
+<circle cx="486.000" cy="270.000" r="18.900" class="button"/>
+<line x1="479.000" y1="270.000" x2="493.000" y2="270.000" class="center" />
+<line x1="486.000" y1="263.000" x2="486.000" y2="277.000" class="center" />
+<text x="486.000" y="241.000" font-size="15" text-anchor="middle" class="bold">BOOT</text>
+<circle cx="563.000" cy="270.000" r="21.000" class="hole"/>
+<circle cx="563.000" cy="270.000" r="18.900" class="button"/>
+<line x1="556.000" y1="270.000" x2="570.000" y2="270.000" class="center" />
+<line x1="563.000" y1="263.000" x2="563.000" y2="277.000" class="center" />
+<text x="563.000" y="241.000" font-size="15" text-anchor="middle" class="bold">RESET</text>
+<circle cx="195.500" cy="480.000" r="14.000" class="hole"/>
+<line x1="188.500" y1="480.000" x2="202.500" y2="480.000" class="center" />
+<line x1="195.500" y1="473.000" x2="195.500" y2="487.000" class="center" />
+<text x="195.500" y="459.000" font-size="14" text-anchor="middle" class="bold">PWR</text>
+<circle cx="629.500" cy="480.000" r="14.000" class="hole"/>
+<line x1="622.500" y1="480.000" x2="636.500" y2="480.000" class="center" />
+<line x1="629.500" y1="473.000" x2="629.500" y2="487.000" class="center" />
+<text x="629.500" y="459.000" font-size="14" text-anchor="middle" class="bold">ACT</text>
+<text x="136.000" y="375.000" font-size="13" text-anchor="middle" class="" transform="rotate(-90 136.0 375.0)">CONTROL</text>
+<text x="654.000" y="375.000" font-size="13" text-anchor="middle" class="" transform="rotate(90 654.0 375.0)">TARGET</text>
+<text x="395.000" y="382.000" font-size="17" text-anchor="middle" class="note">PCB REFERENCE</text>
+<text x="395.000" y="406.500" font-size="16" text-anchor="middle" class="note">80 x 50 x 1.6</text>
+<line x1="94.000" y1="179.000" x2="94.000" y2="144.000" class="extension" />
+<line x1="696.000" y1="179.000" x2="696.000" y2="144.000" class="extension" />
+<line x1="94.000" y1="151.000" x2="696.000" y2="151.000" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="395.000" y="143.000" font-size="16" text-anchor="middle" class="">86</text>
+<line x1="94.000" y1="179.000" x2="54.000" y2="179.000" class="extension" />
+<line x1="94.000" y1="571.000" x2="54.000" y2="571.000" class="extension" />
+<line x1="61.000" y1="179.000" x2="61.000" y2="571.000" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="51.000" y="375.000" font-size="16" text-anchor="middle" class="" transform="rotate(-90 51 375.0)">56</text>
+<line x1="143.000" y1="544.000" x2="143.000" y2="622.000" class="extension" />
+<line x1="647.000" y1="544.000" x2="647.000" y2="622.000" class="extension" />
+<line x1="143.000" y1="615.000" x2="647.000" y2="615.000" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="395.000" y="607.000" font-size="16" text-anchor="middle" class="">72</text>
+<line x1="669.000" y1="228.000" x2="744.000" y2="228.000" class="extension" />
+<line x1="669.000" y1="522.000" x2="744.000" y2="522.000" class="extension" />
+<line x1="737.000" y1="228.000" x2="737.000" y2="522.000" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="727.000" y="375.000" font-size="16" text-anchor="middle" class="" transform="rotate(-90 727 375.0)">42</text>
+<text x="176.000" y="176.000" font-size="13" text-anchor="start" class="note">R5 BODY</text>
+<line x1="170.000" y1="180.000" x2="106.000" y2="191.000" class="extension" marker-end="url(#arrow)"/>
+<line x1="115.000" y1="550.000" x2="150.000" y2="550.000" class="dimension" marker-end="url(#arrow)"/>
+<line x1="115.000" y1="550.000" x2="115.000" y2="515.000" class="dimension" marker-end="url(#arrow)"/>
+<text x="157.000" y="555.000" font-size="13" text-anchor="start" class="">X</text>
+<text x="108.000" y="508.000" font-size="13" text-anchor="start" class="">Y</text>
+<text x="225.000" y="588.000" font-size="13" text-anchor="start" class="note">PCB XY origin (0,0)</text>
+<text x="115.000" y="648.000" font-size="13" text-anchor="start" class="note">Dashed green: PCB; blue: USB apertures below lid.</text>
+<text x="850.000" y="119.000" font-size="18" text-anchor="start" class="bold">USB END VIEW</text>
+<text x="850.000" y="140.000" font-size="13" text-anchor="start" class="note">Both ends; PCB heights shown dashed</text>
+<rect x="850.000" y="304.800" width="392.000" height="109.200" rx="0.000" class="body"/>
+<rect x="1132.100" y="295.000" width="37.800" height="9.800" rx="0.000" class="button"/>
+<rect x="871.000" y="367.800" width="350.000" height="11.200" rx="0.000" class="pcb"/>
+<rect x="994.200" y="326.290" width="103.600" height="58.800" rx="7.000" class="usb"/>
+<line x1="1008.000" y1="355.690" x2="1084.000" y2="355.690" class="center" />
+<line x1="1046.000" y1="317.690" x2="1046.000" y2="393.690" class="center" />
+<text x="1046.000" y="360.690" font-size="14" text-anchor="middle" class="bold">USB</text>
+<line x1="850.000" y1="414.000" x2="850.000" y2="463.000" class="extension" />
+<line x1="1242.000" y1="414.000" x2="1242.000" y2="463.000" class="extension" />
+<line x1="850.000" y1="456.000" x2="1242.000" y2="456.000" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1046.000" y="448.000" font-size="16" text-anchor="middle" class="">56</text>
+<line x1="1242.000" y1="304.800" x2="1289.000" y2="304.800" class="extension" />
+<line x1="1242.000" y1="414.000" x2="1289.000" y2="414.000" class="extension" />
+<line x1="1282.000" y1="304.800" x2="1282.000" y2="414.000" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1272.000" y="359.400" font-size="16" text-anchor="middle" class="" transform="rotate(-90 1272 359.4)">15.6 BODY</text>
+<line x1="1169.900" y1="295.000" x2="1350.000" y2="295.000" class="extension" />
+<line x1="1242.000" y1="414.000" x2="1350.000" y2="414.000" class="extension" />
+<line x1="1343.000" y1="295.000" x2="1343.000" y2="414.000" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1333.000" y="354.500" font-size="16" text-anchor="middle" class="" transform="rotate(-90 1333 354.5)">17 MAX</text>
+<line x1="994.200" y1="326.290" x2="994.200" y2="259.000" class="extension" />
+<line x1="1097.800" y1="326.290" x2="1097.800" y2="259.000" class="extension" />
+<line x1="994.200" y1="266.000" x2="1097.800" y2="266.000" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1046.000" y="258.000" font-size="16" text-anchor="middle" class="">14.8</text>
+<line x1="1097.800" y1="326.290" x2="1131.000" y2="326.290" class="extension" />
+<line x1="1097.800" y1="385.090" x2="1131.000" y2="385.090" class="extension" />
+<line x1="1124.000" y1="326.290" x2="1124.000" y2="385.090" class="dimension" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="1114.000" y="355.690" font-size="16" text-anchor="middle" class="" transform="rotate(-90 1114 355.69)">8.4</text>
+<line x1="821.000" y1="414.000" x2="821.000" y2="379.000" class="dimension" marker-end="url(#arrow)"/>
+<text x="810.000" y="372.000" font-size="13" text-anchor="start" class="">Z</text>
+<text x="797.000" y="433.000" font-size="13" text-anchor="start" class="">Z0</text>
+<line x1="1105.800" y1="355.690" x2="1182.000" y2="355.690" class="extension" />
+<text x="1191.000" y="359.690" font-size="14" text-anchor="start" class="">Z8.33</text>
+<text x="850.000" y="487.000" font-size="13" text-anchor="start" class="note">USB corner R1; centre Y25 on each end.</text>
+<rect x="75.000" y="684.000" width="660.000" height="32.000" rx="4.000" class="tablehead"/>
+<text x="88.000" y="706.000" font-size="17" text-anchor="start" class="white bold">PLAN / FASTENERS</text>
+<rect x="75.000" y="716.000" width="660.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="88.000" y="735.000" font-size="14" text-anchor="start" class="">PCB holes; case through holes</text>
+<text x="722.000" y="735.000" font-size="14" text-anchor="end" class="bold">4X DIA 2.7; 4X DIA 3</text>
+<rect x="75.000" y="744.000" width="660.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="88.000" y="763.000" font-size="14" text-anchor="start" class="">Hole centres, PCB XY</text>
+<text x="722.000" y="763.000" font-size="14" text-anchor="end" class="bold">(4,4), (76,4), (4,46), (76,46)</text>
+<rect x="75.000" y="772.000" width="660.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="88.000" y="791.000" font-size="14" text-anchor="start" class="">Button centres, PCB XY</text>
+<text x="722.000" y="791.000" font-size="14" text-anchor="end" class="bold">BOOT (53,40); RESET (64,40)</text>
+<rect x="75.000" y="800.000" width="660.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="88.000" y="819.000" font-size="14" text-anchor="start" class="">LED centres, PCB XY</text>
+<text x="722.000" y="819.000" font-size="14" text-anchor="end" class="bold">PWR (11.5,10); ACT (73.5,10)</text>
+<rect x="75.000" y="828.000" width="660.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="88.000" y="847.000" font-size="14" text-anchor="start" class="">LED apertures; button guides</text>
+<text x="722.000" y="847.000" font-size="14" text-anchor="end" class="bold">DIA 4; DIA 6</text>
+<rect x="75.000" y="856.000" width="660.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="88.000" y="875.000" font-size="14" text-anchor="start" class="">Fasteners</text>
+<text x="722.000" y="875.000" font-size="14" text-anchor="end" class="bold">4X M2.5 x 12 DIN912 + 4X M2.5 nuts</text>
+<rect x="75.000" y="884.000" width="660.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="88.000" y="903.000" font-size="14" text-anchor="start" class="">Head pocket diameter / depth</text>
+<text x="722.000" y="903.000" font-size="14" text-anchor="end" class="bold">5.3 / 3</text>
+<rect x="75.000" y="912.000" width="660.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="88.000" y="931.000" font-size="14" text-anchor="start" class="">Nut pocket across flats / depth</text>
+<text x="722.000" y="931.000" font-size="14" text-anchor="end" class="bold">5.35 AF / 3.2</text>
+<rect x="75.000" y="940.000" width="660.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="88.000" y="959.000" font-size="14" text-anchor="start" class="">Vent centres X,Y</text>
+<text x="722.000" y="959.000" font-size="14" text-anchor="end" class="bold">(38,37); (38,40.5); (38,44)</text>
+<rect x="75.000" y="968.000" width="660.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="88.000" y="987.000" font-size="14" text-anchor="start" class="">Vent slot length x width</text>
+<text x="722.000" y="987.000" font-size="14" text-anchor="end" class="bold">12 x 1.6</text>
+<rect x="850.000" y="520.000" width="485.000" height="32.000" rx="4.000" class="tablehead"/>
+<text x="863.000" y="542.000" font-size="17" text-anchor="start" class="white bold">Z HEIGHTS / ENCLOSURE BOTTOM = 0</text>
+<rect x="850.000" y="552.000" width="485.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="863.000" y="571.000" font-size="14" text-anchor="start" class="">PCB bottom / top</text>
+<text x="1322.000" y="571.000" font-size="14" text-anchor="end" class="bold">5.00 / 6.60</text>
+<rect x="850.000" y="580.000" width="485.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="863.000" y="599.000" font-size="14" text-anchor="start" class="">USB opening centre</text>
+<text x="1322.000" y="599.000" font-size="14" text-anchor="end" class="bold">8.33</text>
+<rect x="850.000" y="608.000" width="485.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="863.000" y="627.000" font-size="14" text-anchor="start" class="">Base / lid split</text>
+<text x="1322.000" y="627.000" font-size="14" text-anchor="end" class="bold">10.60</text>
+<rect x="850.000" y="636.000" width="485.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="863.000" y="655.000" font-size="14" text-anchor="start" class="">Lid underside</text>
+<text x="1322.000" y="655.000" font-size="14" text-anchor="end" class="bold">12.60</text>
+<rect x="850.000" y="664.000" width="485.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="863.000" y="683.000" font-size="14" text-anchor="start" class="">Head bearing plane</text>
+<text x="1322.000" y="683.000" font-size="14" text-anchor="end" class="bold">12.60</text>
+<rect x="850.000" y="692.000" width="485.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="863.000" y="711.000" font-size="14" text-anchor="start" class="">Body top</text>
+<text x="1322.000" y="711.000" font-size="14" text-anchor="end" class="bold">15.60</text>
+<rect x="850.000" y="720.000" width="485.000" height="28.000" rx="0.000" class="tablerow"/>
+<text x="863.000" y="739.000" font-size="14" text-anchor="start" class="">Button tip / maximum top</text>
+<text x="1322.000" y="739.000" font-size="14" text-anchor="end" class="bold">8.60 / 17.00</text>
+<rect x="850.000" y="748.000" width="485.000" height="28.000" rx="0.000" class="tablealt"/>
+<text x="863.000" y="767.000" font-size="14" text-anchor="start" class="">Nominal screw tip</text>
+<text x="1322.000" y="767.000" font-size="14" text-anchor="end" class="bold">0.60</text>
+<text x="850.000" y="810.000" font-size="14" text-anchor="start" class="">Body bounds: X -3..83; Y -3..53.</text>
+<text x="850.000" y="836.000" font-size="14" text-anchor="start" class="">PCB bounds: X 0..80; Y 0..50.</text>
+<text x="850.000" y="862.000" font-size="13" text-anchor="start" class="note">XY origin: PCB lower-left; Z0: case bottom.</text>
+<text x="850.000" y="888.000" font-size="13" text-anchor="start" class="note">Buttons drawn at maximum floating height.</text>
+<text x="850.000" y="914.000" font-size="13" text-anchor="start" class="note">Maximum button height is not a fixed rest.</text>
+<text x="850.000" y="940.000" font-size="13" text-anchor="start" class="note">Fastener length measured below its head.</text>
+<rect x="55.000" y="1047.000" width="1290.000" height="85.000" rx="5.000" class="notice"/>
+<text x="74.000" y="1074.000" font-size="17" text-anchor="start" class="warning">NOMINAL DESIGN ONLY / NOT TEST PRINTED / 未实物试打</text>
+<text x="74.000" y="1100.000" font-size="14" text-anchor="start" class="">Dimensions do not establish a tested fit. Allowance depends on printer, material, PCB and USB cable overmould.</text>
+<text x="55.000" y="1170.000" font-size="13" text-anchor="start" class="note">Source: parameters-and-validation.json | Rev C4.6 / E2 | mm | NOT TO SCALE | No PCB changes</text>
+</svg>

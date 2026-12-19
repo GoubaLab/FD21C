@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "FD21C-RevC4") (type "KiCad") (uri "${KIPRJMOD}/FD21C-RevC4.pretty") (options "") (descr "C4 frozen footprints; ordinary passives0603; USB0R0402; LDO capacitors0805")))

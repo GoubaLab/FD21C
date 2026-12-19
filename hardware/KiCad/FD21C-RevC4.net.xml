@@ -1,0 +1,4050 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>workspace/build/revC4.6-review/schematic/FD21C-RevC4.kicad_sch</source>
+    <date>2026-11-14T03:41:07</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>FD21C Rev C4.6 - electrical review</title>
+        <company/>
+        <rev>C4.6</rev>
+        <date>2026-11-14</date>
+        <source>FD21C-RevC4.kicad_sch</source>
+        <comment number="1" value="Engineering design - verify release status in README"/>
+        <comment number="2" value="Index"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/">
+      <title_block>
+        <title>FD21C Rev C4.6 - electrical review</title>
+        <company/>
+        <rev>C4.6</rev>
+        <date>2026-11-14</date>
+        <source>01_power.kicad_sch</source>
+        <comment number="1" value="Engineering design - verify release status in README"/>
+        <comment number="2" value="01 / Fixed5V input and3.45V precision LDO"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/">
+      <title_block>
+        <title>FD21C Rev C4.6 - electrical review</title>
+        <company/>
+        <rev>C4.6</rev>
+        <date>2026-11-14</date>
+        <source>02_control.kicad_sch</source>
+        <comment number="1" value="Engineering design - verify release status in README"/>
+        <comment number="2" value="02 / CONTROL USB and UART"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/">
+      <title_block>
+        <title>FD21C Rev C4.6 - electrical review</title>
+        <company/>
+        <rev>C4.6</rev>
+        <date>2026-11-14</date>
+        <source>03_mcu.kicad_sch</source>
+        <comment number="1" value="Engineering design - verify release status in README"/>
+        <comment number="2" value="03 / CH32V305RBT6 core"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/">
+      <title_block>
+        <title>FD21C Rev C4.6 - electrical review</title>
+        <company/>
+        <rev>C4.6</rev>
+        <date>2026-11-14</date>
+        <source>04_target_debug.kicad_sch</source>
+        <comment number="1" value="Engineering design - verify release status in README"/>
+        <comment number="2" value="04 / TARGET USB, ISP buttons and debug pads"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C22">
+      <value>2.2uF 16V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0805_2012Metric</footprint>
+      <description>2.2uF 16V X7R +/-10%; local LDO input bypass; verify effective capacitance over bias and temperature.</description>
+      <fields>
+        <field name="Manufacturer Part">CL21B225KOFNNNE</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics / 三星</field>
+        <field name="Supplier Part">C28234</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C28234</field>
+        <field name="Footprint">FD21C-RevC4:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">2.2uF 16V X7R +/-10%; local LDO input bypass; verify effective capacitance over bias and temperature.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C22" description="2.2uF 16V X7R +/-10%; local LDO input bypass; verify effective capacitance over bias and temperature."/>
+      <property name="Manufacturer Part" value="CL21B225KOFNNNE"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics / 三星"/>
+      <property name="Supplier Part" value="C28234"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C28234"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>f62b969e-3ff6-5e47-85b6-75e742c11736</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C25">
+      <value>2.2uF 16V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0805_2012Metric</footprint>
+      <description>2.2uF 16V X7R +/-10%; local LDO output bypass; effective Cout must remain within 1-10uF.</description>
+      <fields>
+        <field name="Manufacturer Part">CL21B225KOFNNNE</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics / 三星</field>
+        <field name="Supplier Part">C28234</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C28234</field>
+        <field name="Footprint">FD21C-RevC4:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">2.2uF 16V X7R +/-10%; local LDO output bypass; effective Cout must remain within 1-10uF.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C25" description="2.2uF 16V X7R +/-10%; local LDO output bypass; effective Cout must remain within 1-10uF."/>
+      <property name="Manufacturer Part" value="CL21B225KOFNNNE"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics / 三星"/>
+      <property name="Supplier Part" value="C28234"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C28234"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>6b52bbec-72e3-5278-be13-c5855ba000de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C26">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C26" description=""/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>6392701e-f996-5e5f-9fcf-60f591d91dfe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="F1">
+      <value>PTC 0.5A hold / 1A trip 30V</value>
+      <footprint>FD21C-RevC4:F_BHFUSE_BSMD1812</footprint>
+      <datasheet>https://datasheet.lcsc.com/datasheet/pdf/5d64a96d2854b34a986411c86a560ca3.pdf</datasheet>
+      <description>0.5A/30V PTC retained; fixed USB5V input; not a precise current limiter or overvoltage protector</description>
+      <fields>
+        <field name="Manufacturer Part">BSMD1812-050-30V</field>
+        <field name="Manufacturer">BHFUSE / 佰宏</field>
+        <field name="Supplier Part">C883141</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C883141</field>
+        <field name="Footprint">FD21C-RevC4:F_BHFUSE_BSMD1812</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/5d64a96d2854b34a986411c86a560ca3.pdf</field>
+        <field name="Description">0.5A/30V PTC retained; fixed USB5V input; not a precise current limiter or overvoltage protector</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="F1" description="0.5A/30V PTC retained; fixed USB5V input; not a precise current limiter or overvoltage protector"/>
+      <property name="Manufacturer Part" value="BSMD1812-050-30V"/>
+      <property name="Manufacturer" value="BHFUSE / 佰宏"/>
+      <property name="Supplier Part" value="C883141"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C883141"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>fa8e5632-718a-5263-965c-4c8bea8d4eda</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R29">
+      <value>5.1kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <description>Independent USB-C Rd; fixed5V sink, no PD negotiation</description>
+      <fields>
+        <field name="Manufacturer Part">0603WAF5101T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C23186</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C23186</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Independent USB-C Rd; fixed5V sink, no PD negotiation</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R29" description="Independent USB-C Rd; fixed5V sink, no PD negotiation"/>
+      <property name="Manufacturer Part" value="0603WAF5101T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C23186"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C23186"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>5068f6ba-10e1-5324-8e00-f47a10465a6b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R30">
+      <value>5.1kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <description>Independent USB-C Rd; fixed5V sink, no PD negotiation</description>
+      <fields>
+        <field name="Manufacturer Part">0603WAF5101T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C23186</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C23186</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Independent USB-C Rd; fixed5V sink, no PD negotiation</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R30" description="Independent USB-C Rd; fixed5V sink, no PD negotiation"/>
+      <property name="Manufacturer Part" value="0603WAF5101T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C23186"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C23186"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>adc5a6bc-f575-5ab2-9445-b416b726bdc2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R31">
+      <value>16kΩ ±0.1% 25ppm/K 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <description>Upper feedback: VCC_3V45 to U4_FB. Do not substitute 1% general-purpose resistor.</description>
+      <fields>
+        <field name="Manufacturer Part">TC0325B1602T5F</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C2989453</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2989453</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Upper feedback: VCC_3V45 to U4_FB. Do not substitute 1% general-purpose resistor.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R31" description="Upper feedback: VCC_3V45 to U4_FB. Do not substitute 1% general-purpose resistor."/>
+      <property name="Manufacturer Part" value="TC0325B1602T5F"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C2989453"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C2989453"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>27d4b56c-e127-5bb3-82ec-53c7862382ae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R32">
+      <value>9.09kΩ ±0.1% 25ppm/K 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <description>Lower feedback: U4_FB to GND. Do not substitute 1% general-purpose resistor.</description>
+      <fields>
+        <field name="Manufacturer Part">TC0325B9091T5F</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C2989198</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2989198</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Lower feedback: U4_FB to GND. Do not substitute 1% general-purpose resistor.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R32" description="Lower feedback: U4_FB to GND. Do not substitute 1% general-purpose resistor."/>
+      <property name="Manufacturer Part" value="TC0325B9091T5F"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C2989198"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C2989198"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>d010a4c8-c62c-5303-9ecd-fb4a0ebe9089</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>VCC_3V45</value>
+      <footprint>FD21C-RevC4:TestPoint_Pad_D1.5mm</footprint>
+      <description>Bare copper test pad, no fitted component</description>
+      <fields>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare copper test pad, no fitted component</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="TP1" description="Bare copper test pad, no fitted component"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>b7f02009-f90e-541f-8f1c-77f7ce1f6121</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>GND</value>
+      <footprint>FD21C-RevC4:TestPoint_Pad_D1.5mm</footprint>
+      <description>Bare copper test pad, no fitted component</description>
+      <fields>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare copper test pad, no fitted component</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="TP2" description="Bare copper test pad, no fitted component"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>4d9ab971-1496-58ef-9870-18a0ee28e05e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>USB_5V</value>
+      <footprint>FD21C-RevC4:TestPoint_Pad_D1.5mm</footprint>
+      <description>Bare copper test pad, no fitted component</description>
+      <fields>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare copper test pad, no fitted component</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="TP3" description="Bare copper test pad, no fitted component"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>c66fa574-1c5f-5ec4-be99-209522c3e0f1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>SGM2212-ADJXTDB8G/TR</value>
+      <footprint>FD21C-RevC4:SGM2212_TDFN-3x3-8L_EP9_VOUT</footprint>
+      <datasheet>https://www.sg-micro.com/product/SGM2212</datasheet>
+      <description>EP9=VOUT, NOT GND; pin1 GND,2/3/4 IN,5/6/7 OUT,8 ADJ. R31=16k/R32=9.09k sets nominal3.45022V; default board budget100mA; verify transient/thermal response.</description>
+      <fields>
+        <field name="Manufacturer Part">SGM2212-ADJXTDB8G/TR</field>
+        <field name="Manufacturer">SGMICRO / 圣邦微</field>
+        <field name="Supplier Part">C5139782</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C5139782</field>
+        <field name="Footprint">FD21C-RevC4:SGM2212_TDFN-3x3-8L_EP9_VOUT</field>
+        <field name="Datasheet">https://www.sg-micro.com/product/SGM2212</field>
+        <field name="Description">EP9=VOUT, NOT GND; pin1 GND,2/3/4 IN,5/6/7 OUT,8 ADJ. R31=16k/R32=9.09k sets nominal3.45022V; default board budget100mA; verify transient/thermal response.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="U4" description="EP9=VOUT, NOT GND; pin1 GND,2/3/4 IN,5/6/7 OUT,8 ADJ. R31=16k/R32=9.09k sets nominal3.45022V; default board budget100mA; verify transient/thermal response."/>
+      <property name="Manufacturer Part" value="SGM2212-ADJXTDB8G/TR"/>
+      <property name="Manufacturer" value="SGMICRO / 圣邦微"/>
+      <property name="Supplier Part" value="C5139782"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C5139782"/>
+      <property name="Sheetname" value="01 / Fixed5V input and3.45V precision LDO"/>
+      <property name="Sheetfile" value="01_power.kicad_sch"/>
+      <sheetpath names="/01 / Fixed5V input and3.45V precision LDO/" tstamps="/37fe57c0-3e0d-5059-a0cf-950ad8c96d72/"/>
+      <tstamps>214f9ac9-3227-53da-b162-80afc3fe3477</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U2 V3 pin9 local bypass</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U2 V3 pin9 local bypass</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C6" description="U2 V3 pin9 local bypass"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>55ece7a9-34ea-572b-adf8-7c2bbce30973</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U2 VCC pin28 local bypass</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U2 VCC pin28 local bypass</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C7" description="U2 VCC pin28 local bypass"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>525ae455-92ef-57de-a7fa-a1542c297a5d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>1uF 16V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>X7R +/-10%; 1uF local CH341A bulk bypass; included in LDO output capacitance budget.</description>
+      <fields>
+        <field name="Manufacturer Part">0603B105K160NT</field>
+        <field name="Manufacturer">FH / 风华高科</field>
+        <field name="Supplier Part">C93816</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C93816</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R +/-10%; 1uF local CH341A bulk bypass; included in LDO output capacitance budget.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C8" description="X7R +/-10%; 1uF local CH341A bulk bypass; included in LDO output capacitance budget."/>
+      <property name="Manufacturer Part" value="0603B105K160NT"/>
+      <property name="Manufacturer" value="FH / 风华高科"/>
+      <property name="Supplier Part" value="C93816"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C93816"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>ebc32599-e0a7-56ee-99b3-b56e3b74357f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>18pF 50V C0G ±5%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">CL10C180JB8NNNC</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics / 三星</field>
+        <field name="Supplier Part">C1647</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C1647</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C12" description=""/>
+      <property name="Manufacturer Part" value="CL10C180JB8NNNC"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics / 三星"/>
+      <property name="Supplier Part" value="C1647"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C1647"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>cb13dbce-c869-50ac-b1a3-9ef502416bf7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>18pF 50V C0G ±5%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">CL10C180JB8NNNC</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics / 三星</field>
+        <field name="Supplier Part">C1647</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C1647</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C13" description=""/>
+      <property name="Manufacturer Part" value="CL10C180JB8NNNC"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics / 三星"/>
+      <property name="Supplier Part" value="C1647"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C1647"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>8f33055e-cceb-56df-9979-f7c5d48de95e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>Replaces mis-designated R3 coupling capacitor; physical rising edge</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Replaces mis-designated R3 coupling capacitor; physical rising edge</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C17" description="Replaces mis-designated R3 coupling capacitor; physical rising edge"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>f7bfe1dc-7832-5ca2-868e-390739f001de</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>CH341A RSTI active-high power-on pulse; internal pulldown</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">CH341A RSTI active-high power-on pulse; internal pulldown</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C21" description="CH341A RSTI active-high power-on pulse; internal pulldown"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>cdc6aa78-2f80-59b9-8143-bcc0170c7c51</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>L1N4148WT1G</value>
+      <footprint>FD21C-RevC4:D_SOD-123</footprint>
+      <datasheet>https://www.lrc.cn/Upload/PDF/Product/SWI/L1N4148WT1G.pdf</datasheet>
+      <description>LRC diode K at reset base, A at GND; clips negative B-E pulse</description>
+      <fields>
+        <field name="Manufacturer Part">L1N4148WT1G</field>
+        <field name="Manufacturer">LRC / 乐山无线电</field>
+        <field name="Supplier Part">C78089</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C78089</field>
+        <field name="Footprint">FD21C-RevC4:D_SOD-123</field>
+        <field name="Datasheet">https://www.lrc.cn/Upload/PDF/Product/SWI/L1N4148WT1G.pdf</field>
+        <field name="Description">LRC diode K at reset base, A at GND; clips negative B-E pulse</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="D3" description="LRC diode K at reset base, A at GND; clips negative B-E pulse"/>
+      <property name="Manufacturer Part" value="L1N4148WT1G"/>
+      <property name="Manufacturer" value="LRC / 乐山无线电"/>
+      <property name="Supplier Part" value="C78089"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C78089"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>1bff1979-a591-53bf-baf5-4a0b38984aa7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>USB4105-GF-A</value>
+      <footprint>FD21C-RevC4:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
+      <datasheet>https://gct.co/files/drawings/usb4105.pdf</datasheet>
+      <description>CTRL USB2 UFP; duplicate data contacts tied; shields direct GND</description>
+      <fields>
+        <field name="Manufacturer Part">USB4105-GF-A</field>
+        <field name="Manufacturer">GCT / Global Connector Technology</field>
+        <field name="Supplier Part">C3020560</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C3020560</field>
+        <field name="Footprint">FD21C-RevC4:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet">https://gct.co/files/drawings/usb4105.pdf</field>
+        <field name="Description">CTRL USB2 UFP; duplicate data contacts tied; shields direct GND</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="J1" description="CTRL USB2 UFP; duplicate data contacts tied; shields direct GND"/>
+      <property name="Manufacturer Part" value="USB4105-GF-A"/>
+      <property name="Manufacturer" value="GCT / Global Connector Technology"/>
+      <property name="Supplier Part" value="C3020560"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C3020560"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>94382eb1-6641-5c22-a4de-4b63c2527b63</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A1"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B12"/>
+            <pin num="SH"/>
+            <pin num="A4"/>
+            <pin num="A9"/>
+            <pin num="B4"/>
+            <pin num="B9"/>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="A6"/>
+            <pin num="B6"/>
+            <pin num="A7"/>
+            <pin num="B7"/>
+            <pin num="A8"/>
+            <pin num="B8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>LMBT3904LT1G</value>
+      <footprint>FD21C-RevC4:SOT-23</footprint>
+      <datasheet>https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf</datasheet>
+      <description>LRC NPN; 1 base, 2 emitter, 3 collector</description>
+      <fields>
+        <field name="Manufacturer Part">LMBT3904LT1G</field>
+        <field name="Manufacturer">LRC / 乐山无线电</field>
+        <field name="Supplier Part">C49580</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C49580</field>
+        <field name="Footprint">FD21C-RevC4:SOT-23</field>
+        <field name="Datasheet">https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf</field>
+        <field name="Description">LRC NPN; 1 base, 2 emitter, 3 collector</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="Q2" description="LRC NPN; 1 base, 2 emitter, 3 collector"/>
+      <property name="Manufacturer Part" value="LMBT3904LT1G"/>
+      <property name="Manufacturer" value="LRC / 乐山无线电"/>
+      <property name="Supplier Part" value="C49580"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C49580"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>f6395dea-90a9-5379-9e1f-4d1f1d730636</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R14">
+      <value>10kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R14" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1002T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C25804"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C25804"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>af7bf498-2fcc-5ceb-aaa2-26efe632ba9b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R15">
+      <value>100kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1003T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25803</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25803</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R15" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1003T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C25803"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C25803"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>d02c7f3f-b505-519a-a62c-fb61978ddf39</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>CH341A</value>
+      <footprint>FD21C-RevC4:SOIC-28W_7.5x17.9mm_P1.27mm</footprint>
+      <datasheet>https://www.wch.cn/downloads/CH341DS1_PDF.html</datasheet>
+      <description>3.3V supply class, nominal3.45V: VCC/V3 tied; TEN#=MCU RTS, RDY#=MCU CTS; SDA/SCL NC selects UART.</description>
+      <fields>
+        <field name="Manufacturer Part">CH341A</field>
+        <field name="Manufacturer">WCH / 沁恒</field>
+        <field name="Supplier Part">C13517</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C13517</field>
+        <field name="Footprint">FD21C-RevC4:SOIC-28W_7.5x17.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.wch.cn/downloads/CH341DS1_PDF.html</field>
+        <field name="Description">3.3V supply class, nominal3.45V: VCC/V3 tied; TEN#=MCU RTS, RDY#=MCU CTS; SDA/SCL NC selects UART.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="U2" description="3.3V supply class, nominal3.45V: VCC/V3 tied; TEN#=MCU RTS, RDY#=MCU CTS; SDA/SCL NC selects UART."/>
+      <property name="Manufacturer Part" value="CH341A"/>
+      <property name="Manufacturer" value="WCH / 沁恒"/>
+      <property name="Supplier Part" value="C13517"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C13517"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>5837c267-df3f-5e7f-bf0e-88118052c89b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>ESD5305F-6/TR</value>
+      <footprint>FD21C-RevC4:SOT-23-6</footprint>
+      <datasheet>https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf</datasheet>
+      <description>ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.</description>
+      <fields>
+        <field name="Manufacturer Part">ESD5305F-6/TR</field>
+        <field name="Manufacturer">WILLSEMI / 韦尔（现 OMNIVISION）</field>
+        <field name="Supplier Part">C136137</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C136137</field>
+        <field name="Footprint">FD21C-RevC4:SOT-23-6</field>
+        <field name="Datasheet">https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf</field>
+        <field name="Description">ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="U5" description="ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation."/>
+      <property name="Manufacturer Part" value="ESD5305F-6/TR"/>
+      <property name="Manufacturer" value="WILLSEMI / 韦尔（现 OMNIVISION）"/>
+      <property name="Supplier Part" value="C136137"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C136137"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>535b920c-8514-52c4-ba5f-b1fab4671356</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y1">
+      <value>12MHz CL12pF ±10ppm</value>
+      <footprint>FD21C-RevC4:Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
+      <description>CH341A requires external crystal; CL12pF and 18pF loads with estimated3pF stray</description>
+      <fields>
+        <field name="Manufacturer Part">CJ13-120001210B20</field>
+        <field name="Manufacturer">JSCJ / 江苏长晶</field>
+        <field name="Supplier Part">C2875246</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2875246</field>
+        <field name="Footprint">FD21C-RevC4:Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">CH341A requires external crystal; CL12pF and 18pF loads with estimated3pF stray</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="Y1" description="CH341A requires external crystal; CL12pF and 18pF loads with estimated3pF stray"/>
+      <property name="Manufacturer Part" value="CJ13-120001210B20"/>
+      <property name="Manufacturer" value="JSCJ / 江苏长晶"/>
+      <property name="Supplier Part" value="C2875246"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C2875246"/>
+      <property name="Sheetname" value="02 / CONTROL USB and UART"/>
+      <property name="Sheetfile" value="02_control.kicad_sch"/>
+      <sheetpath names="/02 / CONTROL USB and UART/" tstamps="/bc3c5cc8-9d8b-5458-94a0-0b73fd540b64/"/>
+      <tstamps>f59547e1-6fe3-587a-9505-24645c0e67be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U1 pin 19 local bypass, X7R</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 19 local bypass, X7R</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C1" description="U1 pin 19 local bypass, X7R"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>34b54e7d-3184-5f7b-af51-d743dfba17b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U1 pin 48 local bypass, X7R</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 48 local bypass, X7R</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C2" description="U1 pin 48 local bypass, X7R"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>a8546b21-c533-5fbe-939e-2202b0e6210b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>1uF 16V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U1 VDDA13 low-frequency bypass</description>
+      <fields>
+        <field name="Manufacturer Part">0603B105K160NT</field>
+        <field name="Manufacturer">FH / 风华高科</field>
+        <field name="Supplier Part">C93816</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C93816</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 VDDA13 low-frequency bypass</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C3" description="U1 VDDA13 low-frequency bypass"/>
+      <property name="Manufacturer Part" value="0603B105K160NT"/>
+      <property name="Manufacturer" value="FH / 风华高科"/>
+      <property name="Supplier Part" value="C93816"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C93816"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>bb8c379a-4b64-5f86-bceb-49785e7d838f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U1 VDDA13 high-frequency bypass</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 VDDA13 high-frequency bypass</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C4" description="U1 VDDA13 high-frequency bypass"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>517efba0-e29a-5c77-a5d3-3706fdcd4c12</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U1 pin 1 local bypass, X7R</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 1 local bypass, X7R</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C5" description="U1 pin 1 local bypass, X7R"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>8462cee8-494c-578b-b6fa-d7db7b9dd672</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>33pF 50V C0G 5%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">CL10C330JB8NNNC</field>
+        <field name="Manufacturer">SAMSUNG</field>
+        <field name="Supplier Part">C1663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C1663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C14" description=""/>
+      <property name="Manufacturer Part" value="CL10C330JB8NNNC"/>
+      <property name="Manufacturer" value="SAMSUNG"/>
+      <property name="Supplier Part" value="C1663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C1663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>c838d78c-9802-5a4a-a8f3-38ef69f1955c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>33pF 50V C0G 5%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">CL10C330JB8NNNC</field>
+        <field name="Manufacturer">SAMSUNG</field>
+        <field name="Supplier Part">C1663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C1663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C15" description=""/>
+      <property name="Manufacturer Part" value="CL10C330JB8NNNC"/>
+      <property name="Manufacturer" value="SAMSUNG"/>
+      <property name="Supplier Part" value="C1663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C1663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>babbff2d-c213-5579-adf4-7e1c2cf23b67</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C16" description=""/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>4b0ee4c1-4246-5ac0-9f3e-a8656c3c4e01</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U1 pin 32 local bypass, X7R</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 32 local bypass, X7R</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C18" description="U1 pin 32 local bypass, X7R"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>6bc68fbd-6b84-57bc-90be-a974cc57aac1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C19">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U1 pin 64 local bypass, X7R</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 64 local bypass, X7R</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C19" description="U1 pin 64 local bypass, X7R"/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>7e32c289-b8e8-5bbf-9384-47dc1ffb0374</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>1uF 16V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>X7R +/-10%; 1uF local MCU bulk bypass; included in LDO output capacitance budget.</description>
+      <fields>
+        <field name="Manufacturer Part">0603B105K160NT</field>
+        <field name="Manufacturer">FH / 风华高科</field>
+        <field name="Supplier Part">C93816</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C93816</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R +/-10%; 1uF local MCU bulk bypass; included in LDO output capacitance budget.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C20" description="X7R +/-10%; 1uF local MCU bulk bypass; included in LDO output capacitance budget."/>
+      <property name="Manufacturer Part" value="0603B105K160NT"/>
+      <property name="Manufacturer" value="FH / 风华高科"/>
+      <property name="Supplier Part" value="C93816"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C93816"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>fccf785d-9b75-5462-860b-fe31e22fd03a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>10kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R1" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1002T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C25804"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C25804"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>46038eb7-3c79-504b-a0fe-668695039424</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>10kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R2" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1002T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C25804"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C25804"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>b9364e5f-2ecb-5ced-8e65-186f2e8e3dab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R13">
+      <value>10kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R13" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1002T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C25804"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C25804"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>020d2b11-b225-53de-908b-9b2a6cad55fd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>CH32V305RBT6</value>
+      <footprint>FD21C-RevC4:LQFP-64_10x10mm_P0.5mm</footprint>
+      <datasheet>https://file.wch.cn/download/file?id=416</datasheet>
+      <description>WCH CH32V305RBT6; PC0 active-low TARGET sense; PA9/PA10 unused; native TARGET USB ISP and WCH two-wire debug</description>
+      <fields>
+        <field name="Manufacturer Part">CH32V305RBT6</field>
+        <field name="Manufacturer">WCH / 沁恒</field>
+        <field name="Supplier Part">C5187529</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C5187529</field>
+        <field name="Footprint">FD21C-RevC4:LQFP-64_10x10mm_P0.5mm</field>
+        <field name="Datasheet">https://file.wch.cn/download/file?id=416</field>
+        <field name="Description">WCH CH32V305RBT6; PC0 active-low TARGET sense; PA9/PA10 unused; native TARGET USB ISP and WCH two-wire debug</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="U1" description="WCH CH32V305RBT6; PC0 active-low TARGET sense; PA9/PA10 unused; native TARGET USB ISP and WCH two-wire debug"/>
+      <property name="Manufacturer Part" value="CH32V305RBT6"/>
+      <property name="Manufacturer" value="WCH / 沁恒"/>
+      <property name="Supplier Part" value="C5187529"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C5187529"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>2c0fa2fb-f7ea-5378-9b23-07b99c2b6788</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="49"/>
+            <pin num="50"/>
+            <pin num="51"/>
+            <pin num="52"/>
+            <pin num="53"/>
+            <pin num="54"/>
+            <pin num="55"/>
+            <pin num="56"/>
+            <pin num="57"/>
+            <pin num="58"/>
+            <pin num="59"/>
+            <pin num="60"/>
+            <pin num="61"/>
+            <pin num="62"/>
+            <pin num="63"/>
+            <pin num="64"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y2">
+      <value>8MHz CL20pF ESR&lt;=80ohm</value>
+      <footprint>FD21C-RevC4:Crystal_SMD_5032-2Pin_5.0x3.2mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C115962.html</datasheet>
+      <description>YXC X50328MSB2GI; 8MHz 5032-2P, CL20pF, ESR&lt;=80ohm; C14/C15=33pF with assumed3.5pF stray; verify startup/drive.</description>
+      <fields>
+        <field name="Manufacturer Part">X50328MSB2GI</field>
+        <field name="Manufacturer">YXC</field>
+        <field name="Supplier Part">C115962</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C115962</field>
+        <field name="Footprint">FD21C-RevC4:Crystal_SMD_5032-2Pin_5.0x3.2mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C115962.html</field>
+        <field name="Description">YXC X50328MSB2GI; 8MHz 5032-2P, CL20pF, ESR&lt;=80ohm; C14/C15=33pF with assumed3.5pF stray; verify startup/drive.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="Y2" description="YXC X50328MSB2GI; 8MHz 5032-2P, CL20pF, ESR&lt;=80ohm; C14/C15=33pF with assumed3.5pF stray; verify startup/drive."/>
+      <property name="Manufacturer Part" value="X50328MSB2GI"/>
+      <property name="Manufacturer" value="YXC"/>
+      <property name="Supplier Part" value="C115962"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C115962"/>
+      <property name="Sheetname" value="03 / CH32V305RBT6 core"/>
+      <property name="Sheetfile" value="03_mcu.kicad_sch"/>
+      <sheetpath names="/03 / CH32V305RBT6 core/" tstamps="/fffa6602-798a-5e2b-83a8-e027386256b7/"/>
+      <tstamps>5525b4ce-e357-5d19-b600-bdea243da78c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C27">
+      <value>100nF 50V X7R ±10%</value>
+      <footprint>FD21C-RevC4:C_0603_1608Metric</footprint>
+      <description>U7 local bypass.</description>
+      <fields>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U7 local bypass.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="C27" description="U7 local bypass."/>
+      <property name="Manufacturer Part" value="CC0603KRX7R9BB104"/>
+      <property name="Manufacturer" value="YAGEO / 国巨"/>
+      <property name="Supplier Part" value="C14663"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C14663"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>1d1e8ade-192b-5dd6-a5f4-46cb65c283b2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>GREEN / 翠绿</value>
+      <footprint>FD21C-RevC4:LED_0805_2012Metric</footprint>
+      <description>GPIO-controlled status; turn off for USB suspend</description>
+      <fields>
+        <field name="Manufacturer Part">KT-0805G</field>
+        <field name="Manufacturer">Hubei KENTO / 湖北匡通</field>
+        <field name="Supplier Part">C2297</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2297</field>
+        <field name="Footprint">FD21C-RevC4:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">GPIO-controlled status; turn off for USB suspend</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="D1" description="GPIO-controlled status; turn off for USB suspend"/>
+      <property name="Manufacturer Part" value="KT-0805G"/>
+      <property name="Manufacturer" value="Hubei KENTO / 湖北匡通"/>
+      <property name="Supplier Part" value="C2297"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C2297"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>1b75a9a6-7ada-552c-b58c-d88c2b9d543e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>YELLOW / 黄色</value>
+      <footprint>FD21C-RevC4:LED_0805_2012Metric</footprint>
+      <description>GPIO-controlled status; turn off for USB suspend</description>
+      <fields>
+        <field name="Manufacturer Part">KT-0805Y</field>
+        <field name="Manufacturer">Hubei KENTO / 湖北匡通</field>
+        <field name="Supplier Part">C2296</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2296</field>
+        <field name="Footprint">FD21C-RevC4:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">GPIO-controlled status; turn off for USB suspend</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="D2" description="GPIO-controlled status; turn off for USB suspend"/>
+      <property name="Manufacturer Part" value="KT-0805Y"/>
+      <property name="Manufacturer" value="Hubei KENTO / 湖北匡通"/>
+      <property name="Supplier Part" value="C2296"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C2296"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>56c0be39-9abf-5bf2-b546-c7d93dd3461c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>USB4105-GF-A</value>
+      <footprint>FD21C-RevC4:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</footprint>
+      <datasheet>https://gct.co/files/drawings/usb4105.pdf</datasheet>
+      <description>TARGET USB2 UFP; duplicate data contacts tied; shields direct GND</description>
+      <fields>
+        <field name="Manufacturer Part">USB4105-GF-A</field>
+        <field name="Manufacturer">GCT / Global Connector Technology</field>
+        <field name="Supplier Part">C3020560</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C3020560</field>
+        <field name="Footprint">FD21C-RevC4:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet">https://gct.co/files/drawings/usb4105.pdf</field>
+        <field name="Description">TARGET USB2 UFP; duplicate data contacts tied; shields direct GND</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="J2" description="TARGET USB2 UFP; duplicate data contacts tied; shields direct GND"/>
+      <property name="Manufacturer Part" value="USB4105-GF-A"/>
+      <property name="Manufacturer" value="GCT / Global Connector Technology"/>
+      <property name="Supplier Part" value="C3020560"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C3020560"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>05967e07-9233-562f-ad33-8a8ece4c9159</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A1"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B12"/>
+            <pin num="SH"/>
+            <pin num="A4"/>
+            <pin num="A9"/>
+            <pin num="B4"/>
+            <pin num="B9"/>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="A6"/>
+            <pin num="B6"/>
+            <pin num="A7"/>
+            <pin num="B7"/>
+            <pin num="A8"/>
+            <pin num="B8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>LMBT3904LT1G</value>
+      <footprint>FD21C-RevC4:SOT-23</footprint>
+      <datasheet>https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf</datasheet>
+      <description>LRC NPN; 1 base, 2 emitter, 3 collector</description>
+      <fields>
+        <field name="Manufacturer Part">LMBT3904LT1G</field>
+        <field name="Manufacturer">LRC / 乐山无线电</field>
+        <field name="Supplier Part">C49580</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C49580</field>
+        <field name="Footprint">FD21C-RevC4:SOT-23</field>
+        <field name="Datasheet">https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf</field>
+        <field name="Description">LRC NPN; 1 base, 2 emitter, 3 collector</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="Q3" description="LRC NPN; 1 base, 2 emitter, 3 collector"/>
+      <property name="Manufacturer Part" value="LMBT3904LT1G"/>
+      <property name="Manufacturer" value="LRC / 乐山无线电"/>
+      <property name="Supplier Part" value="C49580"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C49580"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>726127d6-ea6d-53c8-b34a-6c97f3b00c5b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>1kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1001T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C21190</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C21190</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R9" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1001T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C21190"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C21190"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>db7024b4-ef55-57ae-80db-0397f3b04df2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>1kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1001T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C21190</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C21190</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R10" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1001T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C21190"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C21190"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>04116d61-266d-5663-9314-2f96d46265d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R11">
+      <value>5.1kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF5101T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C23186</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C23186</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R11" description=""/>
+      <property name="Manufacturer Part" value="0603WAF5101T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C23186"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C23186"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>49e9883f-49ff-5769-9258-c7b424d01870</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R12">
+      <value>5.1kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF5101T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C23186</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C23186</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R12" description=""/>
+      <property name="Manufacturer Part" value="0603WAF5101T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C23186"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C23186"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>5f6cd1c8-5b8e-5ce7-a97a-a25769f9c09b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R18">
+      <value>47kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF4702T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25819</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25819</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R18" description=""/>
+      <property name="Manufacturer Part" value="0603WAF4702T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C25819"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C25819"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>b438c157-f8b0-54f7-a8b7-3d02571e7ce2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>100kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1003T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25803</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25803</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R19" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1003T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C25803"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C25803"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>841f97ee-be37-567b-a3fc-100220ca2277</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R20">
+      <value>10kΩ ±1% 0.1W</value>
+      <footprint>FD21C-RevC4:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="R20" description=""/>
+      <property name="Manufacturer Part" value="0603WAF1002T5E"/>
+      <property name="Manufacturer" value="UNI-ROYAL / 厚声"/>
+      <property name="Supplier Part" value="C25804"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C25804"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>9e71b8c7-0a5d-5fa8-a4a9-07d8855ff9c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>TS-1187A-B-A-B</value>
+      <footprint>FD21C-RevC4:SW_Push_1P1T_XKB_TS-1187A</footprint>
+      <datasheet>https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf</datasheet>
+      <description>BOOT momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed</description>
+      <fields>
+        <field name="Manufacturer Part">TS-1187A-B-A-B</field>
+        <field name="Manufacturer">XKB / 星坤</field>
+        <field name="Supplier Part">C318884</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C318884</field>
+        <field name="Footprint">FD21C-RevC4:SW_Push_1P1T_XKB_TS-1187A</field>
+        <field name="Datasheet">https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf</field>
+        <field name="Description">BOOT momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="SW1" description="BOOT momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed"/>
+      <property name="Manufacturer Part" value="TS-1187A-B-A-B"/>
+      <property name="Manufacturer" value="XKB / 星坤"/>
+      <property name="Supplier Part" value="C318884"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C318884"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>2cc442e8-0a89-541b-a2d6-1ad65150c203</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW2">
+      <value>TS-1187A-B-A-B</value>
+      <footprint>FD21C-RevC4:SW_Push_1P1T_XKB_TS-1187A</footprint>
+      <datasheet>https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf</datasheet>
+      <description>RESET momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed</description>
+      <fields>
+        <field name="Manufacturer Part">TS-1187A-B-A-B</field>
+        <field name="Manufacturer">XKB / 星坤</field>
+        <field name="Supplier Part">C318884</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C318884</field>
+        <field name="Footprint">FD21C-RevC4:SW_Push_1P1T_XKB_TS-1187A</field>
+        <field name="Datasheet">https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf</field>
+        <field name="Description">RESET momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="SW2" description="RESET momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed"/>
+      <property name="Manufacturer Part" value="TS-1187A-B-A-B"/>
+      <property name="Manufacturer" value="XKB / 星坤"/>
+      <property name="Supplier Part" value="C318884"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C318884"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>a9bb270e-a70c-5767-9be6-34205c60606c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>VTREF_3V45</value>
+      <footprint>FD21C-RevC4:TestPoint_Pad_D1.5mm</footprint>
+      <description>Bare 1.5mm VCC_3V45 measurement/VTREF pad; no component or paste; leave WCH-LinkE power outputs open.</description>
+      <fields>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm VCC_3V45 measurement/VTREF pad; no component or paste; leave WCH-LinkE power outputs open.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="TP4" description="Bare 1.5mm VCC_3V45 measurement/VTREF pad; no component or paste; leave WCH-LinkE power outputs open."/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>4ceddc3c-7855-5c86-9414-8b6556c0621c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>SWDIO</value>
+      <footprint>FD21C-RevC4:TestPoint_Pad_D1.5mm</footprint>
+      <description>Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</description>
+      <fields>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="TP5" description="Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>7310056c-ef2c-590c-9139-c8025e18f6a9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>GND</value>
+      <footprint>FD21C-RevC4:TestPoint_Pad_D1.5mm</footprint>
+      <description>Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</description>
+      <fields>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="TP6" description="Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>43b89ffb-4931-5d04-bb61-85e39d8b69d2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP7">
+      <value>SWCLK</value>
+      <footprint>FD21C-RevC4:TestPoint_Pad_D1.5mm</footprint>
+      <description>Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</description>
+      <fields>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="TP7" description="Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>972d993b-587f-58e5-a23a-57443c69c541</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP8">
+      <value>NRST</value>
+      <footprint>FD21C-RevC4:TestPoint_Pad_D1.5mm</footprint>
+      <description>Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</description>
+      <fields>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="TP8" description="Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>826a8fd9-87f2-5b77-a8ea-cbe97ead0ea9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U6">
+      <value>ESD5305F-6/TR</value>
+      <footprint>FD21C-RevC4:SOT-23-6</footprint>
+      <datasheet>https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf</datasheet>
+      <description>ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.</description>
+      <fields>
+        <field name="Manufacturer Part">ESD5305F-6/TR</field>
+        <field name="Manufacturer">WILLSEMI / 韦尔（现 OMNIVISION）</field>
+        <field name="Supplier Part">C136137</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C136137</field>
+        <field name="Footprint">FD21C-RevC4:SOT-23-6</field>
+        <field name="Datasheet">https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf</field>
+        <field name="Description">ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="U6" description="ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation."/>
+      <property name="Manufacturer Part" value="ESD5305F-6/TR"/>
+      <property name="Manufacturer" value="WILLSEMI / 韦尔（现 OMNIVISION）"/>
+      <property name="Supplier Part" value="C136137"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C136137"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>272521ab-3932-58bc-a5c9-d29170ac08e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U7">
+      <value>TS3USB221ARSER</value>
+      <footprint>FD21C-RevC4:TS3USB221A_UQFN-10_1.5x2mm_P0.5mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf</datasheet>
+      <description>TI RSE0010A; no EP. 1/2 MCU D+/D-,3/4 NC,5 GND,6 OE=TARGET_PRESENT_N,7/8 connector D-/D+,9 S=GND,10 VCC_3V45. Normal analog range0-5.5V; IOFF at VCC=0. Shared GND.</description>
+      <fields>
+        <field name="Manufacturer Part">TS3USB221ARSER</field>
+        <field name="Manufacturer">Texas Instruments / 德州仪器</field>
+        <field name="Supplier Part">C128396</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C128396</field>
+        <field name="Footprint">FD21C-RevC4:TS3USB221A_UQFN-10_1.5x2mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf</field>
+        <field name="Description">TI RSE0010A; no EP. 1/2 MCU D+/D-,3/4 NC,5 GND,6 OE=TARGET_PRESENT_N,7/8 connector D-/D+,9 S=GND,10 VCC_3V45. Normal analog range0-5.5V; IOFF at VCC=0. Shared GND.</field>
+      </fields>
+      <libsource lib="FD21C-RevC4" part="U7" description="TI RSE0010A; no EP. 1/2 MCU D+/D-,3/4 NC,5 GND,6 OE=TARGET_PRESENT_N,7/8 connector D-/D+,9 S=GND,10 VCC_3V45. Normal analog range0-5.5V; IOFF at VCC=0. Shared GND."/>
+      <property name="Manufacturer Part" value="TS3USB221ARSER"/>
+      <property name="Manufacturer" value="Texas Instruments / 德州仪器"/>
+      <property name="Supplier Part" value="C128396"/>
+      <property name="Supplier" value="LCSC"/>
+      <property name="嘉立创元件编号" value="C128396"/>
+      <property name="Sheetname" value="04 / TARGET USB, ISP buttons and debug pads"/>
+      <property name="Sheetfile" value="04_target_debug.kicad_sch"/>
+      <sheetpath names="/04 / TARGET USB, ISP buttons and debug pads/" tstamps="/da5a76d9-70ae-59e9-981e-f3debf4dea20/"/>
+      <tstamps>1f9c504c-66d0-586a-91ee-234b95dda5a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="5"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="FD21C-RevC4" part="C1">
+      <description>U1 pin 19 local bypass, X7R</description>
+      <fields>
+        <field name="Reference">C1</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 19 local bypass, X7R</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C12">
+      <fields>
+        <field name="Reference">C12</field>
+        <field name="Value">18pF 50V C0G ±5%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">CL10C180JB8NNNC</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics / 三星</field>
+        <field name="Supplier Part">C1647</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C1647</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C13">
+      <fields>
+        <field name="Reference">C13</field>
+        <field name="Value">18pF 50V C0G ±5%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">CL10C180JB8NNNC</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics / 三星</field>
+        <field name="Supplier Part">C1647</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C1647</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C14">
+      <fields>
+        <field name="Reference">C14</field>
+        <field name="Value">33pF 50V C0G 5%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">CL10C330JB8NNNC</field>
+        <field name="Manufacturer">SAMSUNG</field>
+        <field name="Supplier Part">C1663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C1663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C15">
+      <fields>
+        <field name="Reference">C15</field>
+        <field name="Value">33pF 50V C0G 5%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">CL10C330JB8NNNC</field>
+        <field name="Manufacturer">SAMSUNG</field>
+        <field name="Supplier Part">C1663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C1663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C16">
+      <fields>
+        <field name="Reference">C16</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C17">
+      <description>Replaces mis-designated R3 coupling capacitor; physical rising edge</description>
+      <fields>
+        <field name="Reference">C17</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Replaces mis-designated R3 coupling capacitor; physical rising edge</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C18">
+      <description>U1 pin 32 local bypass, X7R</description>
+      <fields>
+        <field name="Reference">C18</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 32 local bypass, X7R</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C19">
+      <description>U1 pin 64 local bypass, X7R</description>
+      <fields>
+        <field name="Reference">C19</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 64 local bypass, X7R</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C2">
+      <description>U1 pin 48 local bypass, X7R</description>
+      <fields>
+        <field name="Reference">C2</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 48 local bypass, X7R</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C20">
+      <description>X7R +/-10%; 1uF local MCU bulk bypass; included in LDO output capacitance budget.</description>
+      <fields>
+        <field name="Reference">C20</field>
+        <field name="Value">1uF 16V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R +/-10%; 1uF local MCU bulk bypass; included in LDO output capacitance budget.</field>
+        <field name="Manufacturer Part">0603B105K160NT</field>
+        <field name="Manufacturer">FH / 风华高科</field>
+        <field name="Supplier Part">C93816</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C93816</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C21">
+      <description>CH341A RSTI active-high power-on pulse; internal pulldown</description>
+      <fields>
+        <field name="Reference">C21</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">CH341A RSTI active-high power-on pulse; internal pulldown</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C22">
+      <description>2.2uF 16V X7R +/-10%; local LDO input bypass; verify effective capacitance over bias and temperature.</description>
+      <fields>
+        <field name="Reference">C22</field>
+        <field name="Value">2.2uF 16V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">2.2uF 16V X7R +/-10%; local LDO input bypass; verify effective capacitance over bias and temperature.</field>
+        <field name="Manufacturer Part">CL21B225KOFNNNE</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics / 三星</field>
+        <field name="Supplier Part">C28234</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C28234</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C25">
+      <description>2.2uF 16V X7R +/-10%; local LDO output bypass; effective Cout must remain within 1-10uF.</description>
+      <fields>
+        <field name="Reference">C25</field>
+        <field name="Value">2.2uF 16V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">2.2uF 16V X7R +/-10%; local LDO output bypass; effective Cout must remain within 1-10uF.</field>
+        <field name="Manufacturer Part">CL21B225KOFNNNE</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics / 三星</field>
+        <field name="Supplier Part">C28234</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C28234</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C26">
+      <fields>
+        <field name="Reference">C26</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C27">
+      <description>U7 local bypass.</description>
+      <fields>
+        <field name="Reference">C27</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U7 local bypass.</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C3">
+      <description>U1 VDDA13 low-frequency bypass</description>
+      <fields>
+        <field name="Reference">C3</field>
+        <field name="Value">1uF 16V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 VDDA13 low-frequency bypass</field>
+        <field name="Manufacturer Part">0603B105K160NT</field>
+        <field name="Manufacturer">FH / 风华高科</field>
+        <field name="Supplier Part">C93816</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C93816</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C4">
+      <description>U1 VDDA13 high-frequency bypass</description>
+      <fields>
+        <field name="Reference">C4</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 VDDA13 high-frequency bypass</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C5">
+      <description>U1 pin 1 local bypass, X7R</description>
+      <fields>
+        <field name="Reference">C5</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U1 pin 1 local bypass, X7R</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C6">
+      <description>U2 V3 pin9 local bypass</description>
+      <fields>
+        <field name="Reference">C6</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U2 V3 pin9 local bypass</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C7">
+      <description>U2 VCC pin28 local bypass</description>
+      <fields>
+        <field name="Reference">C7</field>
+        <field name="Value">100nF 50V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">U2 VCC pin28 local bypass</field>
+        <field name="Manufacturer Part">CC0603KRX7R9BB104</field>
+        <field name="Manufacturer">YAGEO / 国巨</field>
+        <field name="Supplier Part">C14663</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="C8">
+      <description>X7R +/-10%; 1uF local CH341A bulk bypass; included in LDO output capacitance budget.</description>
+      <fields>
+        <field name="Reference">C8</field>
+        <field name="Value">1uF 16V X7R ±10%</field>
+        <field name="Footprint">FD21C-RevC4:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">X7R +/-10%; 1uF local CH341A bulk bypass; included in LDO output capacitance budget.</field>
+        <field name="Manufacturer Part">0603B105K160NT</field>
+        <field name="Manufacturer">FH / 风华高科</field>
+        <field name="Supplier Part">C93816</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C93816</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="D1">
+      <description>GPIO-controlled status; turn off for USB suspend</description>
+      <fields>
+        <field name="Reference">D1</field>
+        <field name="Value">GREEN / 翠绿</field>
+        <field name="Footprint">FD21C-RevC4:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">GPIO-controlled status; turn off for USB suspend</field>
+        <field name="Manufacturer Part">KT-0805G</field>
+        <field name="Manufacturer">Hubei KENTO / 湖北匡通</field>
+        <field name="Supplier Part">C2297</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2297</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="D2">
+      <description>GPIO-controlled status; turn off for USB suspend</description>
+      <fields>
+        <field name="Reference">D2</field>
+        <field name="Value">YELLOW / 黄色</field>
+        <field name="Footprint">FD21C-RevC4:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">GPIO-controlled status; turn off for USB suspend</field>
+        <field name="Manufacturer Part">KT-0805Y</field>
+        <field name="Manufacturer">Hubei KENTO / 湖北匡通</field>
+        <field name="Supplier Part">C2296</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2296</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="D3">
+      <description>LRC diode K at reset base, A at GND; clips negative B-E pulse</description>
+      <docs>https://www.lrc.cn/Upload/PDF/Product/SWI/L1N4148WT1G.pdf</docs>
+      <fields>
+        <field name="Reference">D3</field>
+        <field name="Value">L1N4148WT1G</field>
+        <field name="Footprint">FD21C-RevC4:D_SOD-123</field>
+        <field name="Datasheet">https://www.lrc.cn/Upload/PDF/Product/SWI/L1N4148WT1G.pdf</field>
+        <field name="Description">LRC diode K at reset base, A at GND; clips negative B-E pulse</field>
+        <field name="Manufacturer Part">L1N4148WT1G</field>
+        <field name="Manufacturer">LRC / 乐山无线电</field>
+        <field name="Supplier Part">C78089</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C78089</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="F1">
+      <description>0.5A/30V PTC retained; fixed USB5V input; not a precise current limiter or overvoltage protector</description>
+      <docs>https://datasheet.lcsc.com/datasheet/pdf/5d64a96d2854b34a986411c86a560ca3.pdf</docs>
+      <fields>
+        <field name="Reference">F1</field>
+        <field name="Value">PTC 0.5A hold / 1A trip 30V</field>
+        <field name="Footprint">FD21C-RevC4:F_BHFUSE_BSMD1812</field>
+        <field name="Datasheet">https://datasheet.lcsc.com/datasheet/pdf/5d64a96d2854b34a986411c86a560ca3.pdf</field>
+        <field name="Description">0.5A/30V PTC retained; fixed USB5V input; not a precise current limiter or overvoltage protector</field>
+        <field name="Manufacturer Part">BSMD1812-050-30V</field>
+        <field name="Manufacturer">BHFUSE / 佰宏</field>
+        <field name="Supplier Part">C883141</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C883141</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="J1">
+      <description>CTRL USB2 UFP; duplicate data contacts tied; shields direct GND</description>
+      <docs>https://gct.co/files/drawings/usb4105.pdf</docs>
+      <fields>
+        <field name="Reference">J1</field>
+        <field name="Value">USB4105-GF-A</field>
+        <field name="Footprint">FD21C-RevC4:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet">https://gct.co/files/drawings/usb4105.pdf</field>
+        <field name="Description">CTRL USB2 UFP; duplicate data contacts tied; shields direct GND</field>
+        <field name="Manufacturer Part">USB4105-GF-A</field>
+        <field name="Manufacturer">GCT / Global Connector Technology</field>
+        <field name="Supplier Part">C3020560</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C3020560</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="D+" type="passive"/>
+        <pin num="A7" name="D-" type="passive"/>
+        <pin num="A8" name="SBU" type="passive"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="D+" type="passive"/>
+        <pin num="B7" name="D-" type="passive"/>
+        <pin num="B8" name="SBU" type="passive"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="J2">
+      <description>TARGET USB2 UFP; duplicate data contacts tied; shields direct GND</description>
+      <docs>https://gct.co/files/drawings/usb4105.pdf</docs>
+      <fields>
+        <field name="Reference">J2</field>
+        <field name="Value">USB4105-GF-A</field>
+        <field name="Footprint">FD21C-RevC4:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal</field>
+        <field name="Datasheet">https://gct.co/files/drawings/usb4105.pdf</field>
+        <field name="Description">TARGET USB2 UFP; duplicate data contacts tied; shields direct GND</field>
+        <field name="Manufacturer Part">USB4105-GF-A</field>
+        <field name="Manufacturer">GCT / Global Connector Technology</field>
+        <field name="Supplier Part">C3020560</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C3020560</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="D+" type="passive"/>
+        <pin num="A7" name="D-" type="passive"/>
+        <pin num="A8" name="SBU" type="passive"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="D+" type="passive"/>
+        <pin num="B7" name="D-" type="passive"/>
+        <pin num="B8" name="SBU" type="passive"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="Q2">
+      <description>LRC NPN; 1 base, 2 emitter, 3 collector</description>
+      <docs>https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf</docs>
+      <fields>
+        <field name="Reference">Q2</field>
+        <field name="Value">LMBT3904LT1G</field>
+        <field name="Footprint">FD21C-RevC4:SOT-23</field>
+        <field name="Datasheet">https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf</field>
+        <field name="Description">LRC NPN; 1 base, 2 emitter, 3 collector</field>
+        <field name="Manufacturer Part">LMBT3904LT1G</field>
+        <field name="Manufacturer">LRC / 乐山无线电</field>
+        <field name="Supplier Part">C49580</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C49580</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="Q3">
+      <description>LRC NPN; 1 base, 2 emitter, 3 collector</description>
+      <docs>https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf</docs>
+      <fields>
+        <field name="Reference">Q3</field>
+        <field name="Value">LMBT3904LT1G</field>
+        <field name="Footprint">FD21C-RevC4:SOT-23</field>
+        <field name="Datasheet">https://www.lrc.cn/Upload/PDF/Product/SWBJ/LMBT3904LT1G.pdf</field>
+        <field name="Description">LRC NPN; 1 base, 2 emitter, 3 collector</field>
+        <field name="Manufacturer Part">LMBT3904LT1G</field>
+        <field name="Manufacturer">LRC / 乐山无线电</field>
+        <field name="Supplier Part">C49580</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C49580</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R1">
+      <fields>
+        <field name="Reference">R1</field>
+        <field name="Value">10kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R10">
+      <fields>
+        <field name="Reference">R10</field>
+        <field name="Value">1kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1001T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C21190</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C21190</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R11">
+      <fields>
+        <field name="Reference">R11</field>
+        <field name="Value">5.1kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF5101T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C23186</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C23186</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R12">
+      <fields>
+        <field name="Reference">R12</field>
+        <field name="Value">5.1kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF5101T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C23186</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C23186</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R13">
+      <fields>
+        <field name="Reference">R13</field>
+        <field name="Value">10kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R14">
+      <fields>
+        <field name="Reference">R14</field>
+        <field name="Value">10kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R15">
+      <fields>
+        <field name="Reference">R15</field>
+        <field name="Value">100kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1003T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25803</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25803</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R18">
+      <fields>
+        <field name="Reference">R18</field>
+        <field name="Value">47kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF4702T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25819</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25819</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R19">
+      <fields>
+        <field name="Reference">R19</field>
+        <field name="Value">100kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1003T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25803</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25803</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R2">
+      <fields>
+        <field name="Reference">R2</field>
+        <field name="Value">10kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R20">
+      <fields>
+        <field name="Reference">R20</field>
+        <field name="Value">10kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1002T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C25804</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R29">
+      <description>Independent USB-C Rd; fixed5V sink, no PD negotiation</description>
+      <fields>
+        <field name="Reference">R29</field>
+        <field name="Value">5.1kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Independent USB-C Rd; fixed5V sink, no PD negotiation</field>
+        <field name="Manufacturer Part">0603WAF5101T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C23186</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C23186</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R30">
+      <description>Independent USB-C Rd; fixed5V sink, no PD negotiation</description>
+      <fields>
+        <field name="Reference">R30</field>
+        <field name="Value">5.1kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Independent USB-C Rd; fixed5V sink, no PD negotiation</field>
+        <field name="Manufacturer Part">0603WAF5101T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C23186</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C23186</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R31">
+      <description>Upper feedback: VCC_3V45 to U4_FB. Do not substitute 1% general-purpose resistor.</description>
+      <fields>
+        <field name="Reference">R31</field>
+        <field name="Value">16kΩ ±0.1% 25ppm/K 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Upper feedback: VCC_3V45 to U4_FB. Do not substitute 1% general-purpose resistor.</field>
+        <field name="Manufacturer Part">TC0325B1602T5F</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C2989453</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2989453</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R32">
+      <description>Lower feedback: U4_FB to GND. Do not substitute 1% general-purpose resistor.</description>
+      <fields>
+        <field name="Reference">R32</field>
+        <field name="Value">9.09kΩ ±0.1% 25ppm/K 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Lower feedback: U4_FB to GND. Do not substitute 1% general-purpose resistor.</field>
+        <field name="Manufacturer Part">TC0325B9091T5F</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C2989198</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2989198</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="R9">
+      <fields>
+        <field name="Reference">R9</field>
+        <field name="Value">1kΩ ±1% 0.1W</field>
+        <field name="Footprint">FD21C-RevC4:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="Manufacturer Part">0603WAF1001T5E</field>
+        <field name="Manufacturer">UNI-ROYAL / 厚声</field>
+        <field name="Supplier Part">C21190</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C21190</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="SW1">
+      <description>BOOT momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed</description>
+      <docs>https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf</docs>
+      <fields>
+        <field name="Reference">SW1</field>
+        <field name="Value">TS-1187A-B-A-B</field>
+        <field name="Footprint">FD21C-RevC4:SW_Push_1P1T_XKB_TS-1187A</field>
+        <field name="Datasheet">https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf</field>
+        <field name="Description">BOOT momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed</field>
+        <field name="Manufacturer Part">TS-1187A-B-A-B</field>
+        <field name="Manufacturer">XKB / 星坤</field>
+        <field name="Supplier Part">C318884</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C318884</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A_B" type="passive"/>
+        <pin num="2" name="C_D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="SW2">
+      <description>RESET momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed</description>
+      <docs>https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf</docs>
+      <fields>
+        <field name="Reference">SW2</field>
+        <field name="Value">TS-1187A-B-A-B</field>
+        <field name="Footprint">FD21C-RevC4:SW_Push_1P1T_XKB_TS-1187A</field>
+        <field name="Datasheet">https://www.helloxkb.com/public/images/pdf/TS-1187A-X-X-X.pdf</field>
+        <field name="Description">RESET momentary NO; XKB 160gf, H1.5mm; A/B internally common terminal1, C/D terminal2; no electrical contact until pressed</field>
+        <field name="Manufacturer Part">TS-1187A-B-A-B</field>
+        <field name="Manufacturer">XKB / 星坤</field>
+        <field name="Supplier Part">C318884</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C318884</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A_B" type="passive"/>
+        <pin num="2" name="C_D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="TP1">
+      <description>Bare copper test pad, no fitted component</description>
+      <fields>
+        <field name="Reference">TP1</field>
+        <field name="Value">VCC_3V45</field>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare copper test pad, no fitted component</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="TP2">
+      <description>Bare copper test pad, no fitted component</description>
+      <fields>
+        <field name="Reference">TP2</field>
+        <field name="Value">GND</field>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare copper test pad, no fitted component</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="TP3">
+      <description>Bare copper test pad, no fitted component</description>
+      <fields>
+        <field name="Reference">TP3</field>
+        <field name="Value">USB_5V</field>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare copper test pad, no fitted component</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="TP4">
+      <description>Bare 1.5mm VCC_3V45 measurement/VTREF pad; no component or paste; leave WCH-LinkE power outputs open.</description>
+      <fields>
+        <field name="Reference">TP4</field>
+        <field name="Value">VTREF_3V45</field>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm VCC_3V45 measurement/VTREF pad; no component or paste; leave WCH-LinkE power outputs open.</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="TP5">
+      <description>Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</description>
+      <fields>
+        <field name="Reference">TP5</field>
+        <field name="Value">SWDIO</field>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="TP6">
+      <description>Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</description>
+      <fields>
+        <field name="Reference">TP6</field>
+        <field name="Value">GND</field>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="TP7">
+      <description>Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</description>
+      <fields>
+        <field name="Reference">TP7</field>
+        <field name="Value">SWCLK</field>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="TP8">
+      <description>Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</description>
+      <fields>
+        <field name="Reference">TP8</field>
+        <field name="Value">NRST</field>
+        <field name="Footprint">FD21C-RevC4:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Bare 1.5mm debug copper pad; no fitted component; WCH-LinkE RISC-V two-wire debug</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="U1">
+      <description>WCH CH32V305RBT6; PC0 active-low TARGET sense; PA9/PA10 unused; native TARGET USB ISP and WCH two-wire debug</description>
+      <docs>https://file.wch.cn/download/file?id=416</docs>
+      <fields>
+        <field name="Reference">U1</field>
+        <field name="Value">CH32V305RBT6</field>
+        <field name="Footprint">FD21C-RevC4:LQFP-64_10x10mm_P0.5mm</field>
+        <field name="Datasheet">https://file.wch.cn/download/file?id=416</field>
+        <field name="Description">WCH CH32V305RBT6; PC0 active-low TARGET sense; PA9/PA10 unused; native TARGET USB ISP and WCH two-wire debug</field>
+        <field name="Manufacturer Part">CH32V305RBT6</field>
+        <field name="Manufacturer">WCH / 沁恒</field>
+        <field name="Supplier Part">C5187529</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C5187529</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VBAT" type="power_in"/>
+        <pin num="2" name="PC13" type="bidirectional"/>
+        <pin num="3" name="PC14/OSC32_IN" type="bidirectional"/>
+        <pin num="4" name="PC15/OSC32_OUT" type="bidirectional"/>
+        <pin num="5" name="OSC_IN/PD0" type="input"/>
+        <pin num="6" name="OSC_OUT/PD1" type="output"/>
+        <pin num="7" name="NRST" type="input"/>
+        <pin num="8" name="PC0" type="bidirectional"/>
+        <pin num="9" name="PC1" type="bidirectional"/>
+        <pin num="10" name="PC2" type="bidirectional"/>
+        <pin num="11" name="PC3" type="bidirectional"/>
+        <pin num="12" name="VSSA" type="power_in"/>
+        <pin num="13" name="VDDA" type="power_in"/>
+        <pin num="14" name="PA0" type="bidirectional"/>
+        <pin num="15" name="PA1" type="bidirectional"/>
+        <pin num="16" name="PA2" type="bidirectional"/>
+        <pin num="17" name="PA3" type="bidirectional"/>
+        <pin num="18" name="VSS_4" type="power_in"/>
+        <pin num="19" name="VDD_4" type="power_in"/>
+        <pin num="20" name="PA4" type="bidirectional"/>
+        <pin num="21" name="PA5" type="bidirectional"/>
+        <pin num="22" name="PA6" type="bidirectional"/>
+        <pin num="23" name="PA7" type="bidirectional"/>
+        <pin num="24" name="PC4" type="bidirectional"/>
+        <pin num="25" name="PC5" type="bidirectional"/>
+        <pin num="26" name="PB0" type="bidirectional"/>
+        <pin num="27" name="PB1" type="bidirectional"/>
+        <pin num="28" name="PB2/BOOT1" type="bidirectional"/>
+        <pin num="29" name="PB10/USART3_TX" type="bidirectional"/>
+        <pin num="30" name="PB11/USART3_RX" type="bidirectional"/>
+        <pin num="31" name="VSS_1" type="power_in"/>
+        <pin num="32" name="VIO_1" type="power_in"/>
+        <pin num="33" name="PB12" type="bidirectional"/>
+        <pin num="34" name="PB13/USART3_CTS" type="bidirectional"/>
+        <pin num="35" name="PB14/USART3_RTS" type="bidirectional"/>
+        <pin num="36" name="PB15" type="bidirectional"/>
+        <pin num="37" name="PC6" type="bidirectional"/>
+        <pin num="38" name="PC7" type="bidirectional"/>
+        <pin num="39" name="PC8" type="bidirectional"/>
+        <pin num="40" name="PC9" type="bidirectional"/>
+        <pin num="41" name="PA8" type="bidirectional"/>
+        <pin num="42" name="PA9/USART1_TX/OTG_FS_VBUS" type="bidirectional"/>
+        <pin num="43" name="PA10/USART1_RX/OTG_FS_ID" type="bidirectional"/>
+        <pin num="44" name="PA11/OTG_FS_DM" type="bidirectional"/>
+        <pin num="45" name="PA12/OTG_FS_DP" type="bidirectional"/>
+        <pin num="46" name="PA13/SWDIO" type="bidirectional"/>
+        <pin num="47" name="VSS_2" type="power_in"/>
+        <pin num="48" name="VDD_2" type="power_in"/>
+        <pin num="49" name="PA14/SWCLK" type="bidirectional"/>
+        <pin num="50" name="PA15" type="bidirectional"/>
+        <pin num="51" name="PC10" type="bidirectional"/>
+        <pin num="52" name="PC11" type="bidirectional"/>
+        <pin num="53" name="PC12" type="bidirectional"/>
+        <pin num="54" name="PD2" type="bidirectional"/>
+        <pin num="55" name="PB3" type="bidirectional"/>
+        <pin num="56" name="PB4" type="bidirectional"/>
+        <pin num="57" name="PB5" type="bidirectional"/>
+        <pin num="58" name="PB6/USBHS_DM" type="bidirectional"/>
+        <pin num="59" name="PB7/USBHS_DP" type="bidirectional"/>
+        <pin num="60" name="BOOT0" type="input"/>
+        <pin num="61" name="PB8" type="bidirectional"/>
+        <pin num="62" name="PB9" type="bidirectional"/>
+        <pin num="63" name="VSS_3" type="power_in"/>
+        <pin num="64" name="VIO_3" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="U2">
+      <description>3.3V supply class, nominal3.45V: VCC/V3 tied; TEN#=MCU RTS, RDY#=MCU CTS; SDA/SCL NC selects UART.</description>
+      <docs>https://www.wch.cn/downloads/CH341DS1_PDF.html</docs>
+      <fields>
+        <field name="Reference">U2</field>
+        <field name="Value">CH341A</field>
+        <field name="Footprint">FD21C-RevC4:SOIC-28W_7.5x17.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.wch.cn/downloads/CH341DS1_PDF.html</field>
+        <field name="Description">3.3V supply class, nominal3.45V: VCC/V3 tied; TEN#=MCU RTS, RDY#=MCU CTS; SDA/SCL NC selects UART.</field>
+        <field name="Manufacturer Part">CH341A</field>
+        <field name="Manufacturer">WCH / 沁恒</field>
+        <field name="Supplier Part">C13517</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C13517</field>
+      </fields>
+      <pins>
+        <pin num="1" name="ACT#" type="output"/>
+        <pin num="2" name="RSTI" type="input"/>
+        <pin num="3" name="IN7" type="input"/>
+        <pin num="4" name="ROV#" type="output"/>
+        <pin num="5" name="TXD" type="output"/>
+        <pin num="6" name="RXD" type="input"/>
+        <pin num="7" name="INT#" type="input"/>
+        <pin num="8" name="IN3" type="input"/>
+        <pin num="9" name="V3" type="power_in"/>
+        <pin num="10" name="UD+" type="bidirectional"/>
+        <pin num="11" name="UD-" type="bidirectional"/>
+        <pin num="12" name="GND" type="power_in"/>
+        <pin num="13" name="XI" type="input"/>
+        <pin num="14" name="XO" type="output"/>
+        <pin num="15" name="CTS#" type="input"/>
+        <pin num="16" name="DSR#" type="input"/>
+        <pin num="17" name="RI#" type="input"/>
+        <pin num="18" name="DCD#" type="input"/>
+        <pin num="19" name="OUT#" type="output"/>
+        <pin num="20" name="DTR#" type="output"/>
+        <pin num="21" name="RTS#" type="output"/>
+        <pin num="22" name="SLP#" type="output"/>
+        <pin num="23" name="SDA" type="bidirectional"/>
+        <pin num="24" name="SCL" type="open_collector"/>
+        <pin num="25" name="RDY#" type="output"/>
+        <pin num="26" name="TNOW" type="output"/>
+        <pin num="27" name="TEN#" type="input"/>
+        <pin num="28" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="U4">
+      <description>EP9=VOUT, NOT GND; pin1 GND,2/3/4 IN,5/6/7 OUT,8 ADJ. R31=16k/R32=9.09k sets nominal3.45022V; default board budget100mA; verify transient/thermal response.</description>
+      <docs>https://www.sg-micro.com/product/SGM2212</docs>
+      <fields>
+        <field name="Reference">U4</field>
+        <field name="Value">SGM2212-ADJXTDB8G/TR</field>
+        <field name="Footprint">FD21C-RevC4:SGM2212_TDFN-3x3-8L_EP9_VOUT</field>
+        <field name="Datasheet">https://www.sg-micro.com/product/SGM2212</field>
+        <field name="Description">EP9=VOUT, NOT GND; pin1 GND,2/3/4 IN,5/6/7 OUT,8 ADJ. R31=16k/R32=9.09k sets nominal3.45022V; default board budget100mA; verify transient/thermal response.</field>
+        <field name="Manufacturer Part">SGM2212-ADJXTDB8G/TR</field>
+        <field name="Manufacturer">SGMICRO / 圣邦微</field>
+        <field name="Supplier Part">C5139782</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C5139782</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="IN" type="power_in"/>
+        <pin num="3" name="IN" type="power_in"/>
+        <pin num="4" name="IN" type="power_in"/>
+        <pin num="5" name="OUT" type="power_out"/>
+        <pin num="6" name="OUT" type="passive"/>
+        <pin num="7" name="OUT" type="passive"/>
+        <pin num="8" name="ADJ" type="input"/>
+        <pin num="9" name="EP_OUT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="U5">
+      <description>ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.</description>
+      <docs>https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf</docs>
+      <fields>
+        <field name="Reference">U5</field>
+        <field name="Value">ESD5305F-6/TR</field>
+        <field name="Footprint">FD21C-RevC4:SOT-23-6</field>
+        <field name="Datasheet">https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf</field>
+        <field name="Description">ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.</field>
+        <field name="Manufacturer Part">ESD5305F-6/TR</field>
+        <field name="Manufacturer">WILLSEMI / 韦尔（现 OMNIVISION）</field>
+        <field name="Supplier Part">C136137</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C136137</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="IO2" type="passive"/>
+        <pin num="4" name="IO3" type="passive"/>
+        <pin num="5" name="VCC_FLOAT" type="passive"/>
+        <pin num="6" name="IO4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="U6">
+      <description>ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.</description>
+      <docs>https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf</docs>
+      <fields>
+        <field name="Reference">U6</field>
+        <field name="Value">ESD5305F-6/TR</field>
+        <field name="Footprint">FD21C-RevC4:SOT-23-6</field>
+        <field name="Datasheet">https://www.omnivision-group.com/files/product/files/ESD5305F_-_Rev_1.9.pdf</field>
+        <field name="Description">ESD5305F-6/TR; pins1/3 data,2 GND,4/5/6 NC; pin5 floating per reference circuit; not power-off isolation.</field>
+        <field name="Manufacturer Part">ESD5305F-6/TR</field>
+        <field name="Manufacturer">WILLSEMI / 韦尔（现 OMNIVISION）</field>
+        <field name="Supplier Part">C136137</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C136137</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="IO2" type="passive"/>
+        <pin num="4" name="IO3" type="passive"/>
+        <pin num="5" name="VCC_FLOAT" type="passive"/>
+        <pin num="6" name="IO4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="U7">
+      <description>TI RSE0010A; no EP. 1/2 MCU D+/D-,3/4 NC,5 GND,6 OE=TARGET_PRESENT_N,7/8 connector D-/D+,9 S=GND,10 VCC_3V45. Normal analog range0-5.5V; IOFF at VCC=0. Shared GND.</description>
+      <docs>https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf</docs>
+      <fields>
+        <field name="Reference">U7</field>
+        <field name="Value">TS3USB221ARSER</field>
+        <field name="Footprint">FD21C-RevC4:TS3USB221A_UQFN-10_1.5x2mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf</field>
+        <field name="Description">TI RSE0010A; no EP. 1/2 MCU D+/D-,3/4 NC,5 GND,6 OE=TARGET_PRESENT_N,7/8 connector D-/D+,9 S=GND,10 VCC_3V45. Normal analog range0-5.5V; IOFF at VCC=0. Shared GND.</field>
+        <field name="Manufacturer Part">TS3USB221ARSER</field>
+        <field name="Manufacturer">Texas Instruments / 德州仪器</field>
+        <field name="Supplier Part">C128396</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C128396</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1D+" type="passive"/>
+        <pin num="2" name="1D-" type="passive"/>
+        <pin num="3" name="2D+" type="passive"/>
+        <pin num="4" name="2D-" type="passive"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="~{OE}" type="input"/>
+        <pin num="7" name="D-" type="passive"/>
+        <pin num="8" name="D+" type="passive"/>
+        <pin num="9" name="S" type="input"/>
+        <pin num="10" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="Y1">
+      <description>CH341A requires external crystal; CL12pF and 18pF loads with estimated3pF stray</description>
+      <fields>
+        <field name="Reference">Y1</field>
+        <field name="Value">12MHz CL12pF ±10ppm</field>
+        <field name="Footprint">FD21C-RevC4:Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">CH341A requires external crystal; CL12pF and 18pF loads with estimated3pF stray</field>
+        <field name="Manufacturer Part">CJ13-120001210B20</field>
+        <field name="Manufacturer">JSCJ / 江苏长晶</field>
+        <field name="Supplier Part">C2875246</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C2875246</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+        <pin num="4" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="FD21C-RevC4" part="Y2">
+      <description>YXC X50328MSB2GI; 8MHz 5032-2P, CL20pF, ESR&lt;=80ohm; C14/C15=33pF with assumed3.5pF stray; verify startup/drive.</description>
+      <docs>https://www.lcsc.com/product-detail/C115962.html</docs>
+      <fields>
+        <field name="Reference">Y2</field>
+        <field name="Value">8MHz CL20pF ESR&lt;=80ohm</field>
+        <field name="Footprint">FD21C-RevC4:Crystal_SMD_5032-2Pin_5.0x3.2mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C115962.html</field>
+        <field name="Description">YXC X50328MSB2GI; 8MHz 5032-2P, CL20pF, ESR&lt;=80ohm; C14/C15=33pF with assumed3.5pF stray; verify startup/drive.</field>
+        <field name="Manufacturer Part">X50328MSB2GI</field>
+        <field name="Manufacturer">YXC</field>
+        <field name="Supplier Part">C115962</field>
+        <field name="Supplier">LCSC</field>
+        <field name="嘉立创元件编号">C115962</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="FD21C-RevC4">
+      <uri>${KIPRJMOD}/FD21C-RevC4.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="BOOT0" class="Default">
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="C_D_2" pintype="passive"/>
+      <node ref="U1" pin="60" pinfunction="BOOT0_60" pintype="input"/>
+    </net>
+    <net code="2" name="BOOT1" class="Default">
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="U1" pin="28" pinfunction="PB2/BOOT1_28" pintype="bidirectional"/>
+    </net>
+    <net code="3" name="CC1_CTRL" class="Default">
+      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
+      <node ref="R29" pin="1" pintype="passive"/>
+    </net>
+    <net code="4" name="CC1_TARGET" class="Default">
+      <node ref="J2" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+    </net>
+    <net code="5" name="CC2_CTRL" class="Default">
+      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
+      <node ref="R30" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="CC2_TARGET" class="Default">
+      <node ref="J2" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="CTRL_CONFIGURED_N" class="Default">
+      <node ref="U1" pin="25" pinfunction="PC5_25" pintype="bidirectional"/>
+      <node ref="U2" pin="1" pinfunction="ACT#_1" pintype="output"/>
+    </net>
+    <net code="8" name="CTRL_RST_N" class="Default">
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="C_3" pintype="open_collector"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="A_B_1" pintype="passive"/>
+      <node ref="TP8" pin="1" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="NRST_7" pintype="input"/>
+    </net>
+    <net code="9" name="CTRL_SLEEP_N" class="Default">
+      <node ref="U1" pin="37" pinfunction="PC6_37" pintype="bidirectional"/>
+      <node ref="U2" pin="22" pinfunction="SLP#_22" pintype="output"/>
+    </net>
+    <net code="10" name="CTRL_UART_RX" class="Default">
+      <node ref="U1" pin="29" pinfunction="PB10/USART3_TX_29" pintype="bidirectional"/>
+      <node ref="U2" pin="6" pinfunction="RXD_6" pintype="input"/>
+    </net>
+    <net code="11" name="CTRL_UART_TX" class="Default">
+      <node ref="U1" pin="30" pinfunction="PB11/USART3_RX_30" pintype="bidirectional"/>
+      <node ref="U2" pin="5" pinfunction="TXD_5" pintype="output"/>
+    </net>
+    <net code="12" name="CTRL_USB_DM" class="USB">
+      <node ref="J1" pin="A7" pinfunction="D-_A7" pintype="passive"/>
+      <node ref="J1" pin="B7" pinfunction="D-_B7" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="UD-_11" pintype="bidirectional"/>
+      <node ref="U5" pin="3" pinfunction="IO2_3" pintype="passive"/>
+    </net>
+    <net code="13" name="CTRL_USB_DP" class="USB">
+      <node ref="J1" pin="A6" pinfunction="D+_A6" pintype="passive"/>
+      <node ref="J1" pin="B6" pinfunction="D+_B6" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="UD+_10" pintype="bidirectional"/>
+      <node ref="U5" pin="1" pinfunction="IO1_1" pintype="passive"/>
+    </net>
+    <net code="14" name="DTR_N" class="Default">
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="U2" pin="20" pinfunction="DTR#_20" pintype="output"/>
+    </net>
+    <net code="15" name="GND" class="Power">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="C25" pin="2" pintype="passive"/>
+      <node ref="C26" pin="2" pintype="passive"/>
+      <node ref="C27" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J1" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J1" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J1" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J1" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="J2" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="J2" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="J2" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="J2" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="J2" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="E_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+      <node ref="R29" pin="2" pintype="passive"/>
+      <node ref="R30" pin="2" pintype="passive"/>
+      <node ref="R32" pin="2" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="C_D_2" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+      <node ref="TP6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="VSSA_12" pintype="power_in"/>
+      <node ref="U1" pin="18" pinfunction="VSS_4_18" pintype="power_in"/>
+      <node ref="U1" pin="31" pinfunction="VSS_1_31" pintype="power_in"/>
+      <node ref="U1" pin="47" pinfunction="VSS_2_47" pintype="power_in"/>
+      <node ref="U1" pin="63" pinfunction="VSS_3_63" pintype="power_in"/>
+      <node ref="U2" pin="12" pinfunction="GND_12" pintype="power_in"/>
+      <node ref="U2" pin="15" pinfunction="CTS#_15" pintype="input"/>
+      <node ref="U4" pin="1" pinfunction="GND_1" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U6" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U7" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U7" pin="9" pinfunction="S_9" pintype="input"/>
+      <node ref="Y1" pin="2" pintype="passive"/>
+      <node ref="Y1" pin="4" pintype="passive"/>
+    </net>
+    <net code="16" name="LED_ACT" class="Default">
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="PA1_15" pintype="bidirectional"/>
+    </net>
+    <net code="17" name="LED_ACT_A" class="Default">
+      <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R10" pin="2" pintype="passive"/>
+    </net>
+    <net code="18" name="LED_PWR" class="Default">
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="PA0_14" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="LED_PWR_A" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="20" name="MCU_HSE_IN" class="Clock">
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="OSC_IN/PD0_5" pintype="input"/>
+      <node ref="Y2" pin="1" pintype="passive"/>
+    </net>
+    <net code="21" name="MCU_HSE_OUT" class="Clock">
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="OSC_OUT/PD1_6" pintype="output"/>
+      <node ref="Y2" pin="2" pintype="passive"/>
+    </net>
+    <net code="22" name="RESET_BASE" class="Default">
+      <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="Q2" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+    </net>
+    <net code="23" name="RESET_EDGE" class="Default">
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="R14" pin="1" pintype="passive"/>
+    </net>
+    <net code="24" name="SWCLK" class="Default">
+      <node ref="TP7" pin="1" pintype="passive"/>
+      <node ref="U1" pin="49" pinfunction="PA14/SWCLK_49" pintype="bidirectional"/>
+    </net>
+    <net code="25" name="SWDIO" class="Default">
+      <node ref="TP5" pin="1" pintype="passive"/>
+      <node ref="U1" pin="46" pinfunction="PA13/SWDIO_46" pintype="bidirectional"/>
+    </net>
+    <net code="26" name="TARGET_PRESENT_N" class="Default">
+      <node ref="Q3" pin="3" pinfunction="C_3" pintype="open_collector"/>
+      <node ref="R20" pin="2" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="PC0_8" pintype="bidirectional"/>
+      <node ref="U7" pin="6" pinfunction="~{OE}_6" pintype="input"/>
+    </net>
+    <net code="27" name="TARGET_SENSE_B" class="Default">
+      <node ref="Q3" pin="1" pinfunction="B_1" pintype="input"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
+    </net>
+    <net code="28" name="TARGET_USB_DM" class="USB">
+      <node ref="J2" pin="A7" pinfunction="D-_A7" pintype="passive"/>
+      <node ref="J2" pin="B7" pinfunction="D-_B7" pintype="passive"/>
+      <node ref="U6" pin="3" pinfunction="IO2_3" pintype="passive"/>
+      <node ref="U7" pin="7" pinfunction="D-_7" pintype="passive"/>
+    </net>
+    <net code="29" name="TARGET_USB_DM_MCU" class="USB">
+      <node ref="U1" pin="44" pinfunction="PA11/OTG_FS_DM_44" pintype="bidirectional"/>
+      <node ref="U7" pin="2" pinfunction="1D-_2" pintype="passive"/>
+    </net>
+    <net code="30" name="TARGET_USB_DP" class="USB">
+      <node ref="J2" pin="A6" pinfunction="D+_A6" pintype="passive"/>
+      <node ref="J2" pin="B6" pinfunction="D+_B6" pintype="passive"/>
+      <node ref="U6" pin="1" pinfunction="IO1_1" pintype="passive"/>
+      <node ref="U7" pin="8" pinfunction="D+_8" pintype="passive"/>
+    </net>
+    <net code="31" name="TARGET_USB_DP_MCU" class="USB">
+      <node ref="U1" pin="45" pinfunction="PA12/OTG_FS_DP_45" pintype="bidirectional"/>
+      <node ref="U7" pin="1" pinfunction="1D+_1" pintype="passive"/>
+    </net>
+    <net code="32" name="U4_FB" class="Default">
+      <node ref="R31" pin="2" pintype="passive"/>
+      <node ref="R32" pin="1" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="ADJ_8" pintype="input"/>
+    </net>
+    <net code="33" name="UART_BRIDGE_READY_N" class="Default">
+      <node ref="U1" pin="34" pinfunction="PB13/USART3_CTS_34" pintype="bidirectional"/>
+      <node ref="U2" pin="25" pinfunction="RDY#_25" pintype="output"/>
+    </net>
+    <net code="34" name="UART_MCU_READY_N" class="Default">
+      <node ref="U1" pin="35" pinfunction="PB14/USART3_RTS_35" pintype="bidirectional"/>
+      <node ref="U2" pin="27" pinfunction="TEN#_27" pintype="input"/>
+    </net>
+    <net code="35" name="UART_RSTI" class="Default">
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="RSTI_2" pintype="input"/>
+    </net>
+    <net code="36" name="UART_XI" class="Clock">
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="XI_13" pintype="input"/>
+      <node ref="Y1" pin="1" pintype="passive"/>
+    </net>
+    <net code="37" name="UART_XO" class="Clock">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="XO_14" pintype="output"/>
+      <node ref="Y1" pin="3" pintype="passive"/>
+    </net>
+    <net code="38" name="USB_5V" class="Power">
+      <node ref="C22" pin="1" pintype="passive"/>
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="TP3" pin="1" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="IN_2" pintype="power_in"/>
+      <node ref="U4" pin="3" pinfunction="IN_3" pintype="power_in"/>
+      <node ref="U4" pin="4" pinfunction="IN_4" pintype="power_in"/>
+    </net>
+    <net code="39" name="VBUS_CTRL" class="Power">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
+      <node ref="J1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J1" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+    </net>
+    <net code="40" name="VBUS_TARGET" class="Power">
+      <node ref="J2" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
+      <node ref="J2" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="J2" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="J2" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="R18" pin="1" pintype="passive"/>
+    </net>
+    <net code="41" name="VCC_3V45" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="C25" pin="1" pintype="passive"/>
+      <node ref="C26" pin="1" pintype="passive"/>
+      <node ref="C27" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R20" pin="1" pintype="passive"/>
+      <node ref="R31" pin="1" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="A_B_1" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+      <node ref="TP4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VBAT_1" pintype="power_in"/>
+      <node ref="U1" pin="13" pinfunction="VDDA_13" pintype="power_in"/>
+      <node ref="U1" pin="19" pinfunction="VDD_4_19" pintype="power_in"/>
+      <node ref="U1" pin="32" pinfunction="VIO_1_32" pintype="power_in"/>
+      <node ref="U1" pin="48" pinfunction="VDD_2_48" pintype="power_in"/>
+      <node ref="U1" pin="64" pinfunction="VIO_3_64" pintype="power_in"/>
+      <node ref="U2" pin="28" pinfunction="VCC_28" pintype="power_in"/>
+      <node ref="U2" pin="9" pinfunction="V3_9" pintype="power_in"/>
+      <node ref="U4" pin="5" pinfunction="OUT_5" pintype="power_out"/>
+      <node ref="U4" pin="6" pinfunction="OUT_6" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="OUT_7" pintype="passive"/>
+      <node ref="U4" pin="9" pinfunction="EP_OUT_9" pintype="passive"/>
+      <node ref="U7" pin="10" pinfunction="VCC_10" pintype="power_in"/>
+    </net>
+    <net code="42" name="unconnected-(J1-SBU-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU_A8" pintype="passive+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(J1-SBU-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU_B8" pintype="passive+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(J2-SBU-PadA8)" class="Default">
+      <node ref="J2" pin="A8" pinfunction="SBU_A8" pintype="passive+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(J2-SBU-PadB8)" class="Default">
+      <node ref="J2" pin="B8" pinfunction="SBU_B8" pintype="passive+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(U1-PA2-Pad16)" class="Default">
+      <node ref="U1" pin="16" pinfunction="PA2_16" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U1-PA3-Pad17)" class="Default">
+      <node ref="U1" pin="17" pinfunction="PA3_17" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U1-PA4-Pad20)" class="Default">
+      <node ref="U1" pin="20" pinfunction="PA4_20" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U1-PA5-Pad21)" class="Default">
+      <node ref="U1" pin="21" pinfunction="PA5_21" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(U1-PA6-Pad22)" class="Default">
+      <node ref="U1" pin="22" pinfunction="PA6_22" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(U1-PA7-Pad23)" class="Default">
+      <node ref="U1" pin="23" pinfunction="PA7_23" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(U1-PA8-Pad41)" class="Default">
+      <node ref="U1" pin="41" pinfunction="PA8_41" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(U1-PA9/USART1_TX/OTG_FS_VBUS-Pad42)" class="Default">
+      <node ref="U1" pin="42" pinfunction="PA9/USART1_TX/OTG_FS_VBUS_42" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(U1-PA10/USART1_RX/OTG_FS_ID-Pad43)" class="Default">
+      <node ref="U1" pin="43" pinfunction="PA10/USART1_RX/OTG_FS_ID_43" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(U1-PA15-Pad50)" class="Default">
+      <node ref="U1" pin="50" pinfunction="PA15_50" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(U1-PB0-Pad26)" class="Default">
+      <node ref="U1" pin="26" pinfunction="PB0_26" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U1-PB1-Pad27)" class="Default">
+      <node ref="U1" pin="27" pinfunction="PB1_27" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U1-PB3-Pad55)" class="Default">
+      <node ref="U1" pin="55" pinfunction="PB3_55" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U1-PB4-Pad56)" class="Default">
+      <node ref="U1" pin="56" pinfunction="PB4_56" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(U1-PB5-Pad57)" class="Default">
+      <node ref="U1" pin="57" pinfunction="PB5_57" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U1-PB6/USBHS_DM-Pad58)" class="Default">
+      <node ref="U1" pin="58" pinfunction="PB6/USBHS_DM_58" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U1-PB7/USBHS_DP-Pad59)" class="Default">
+      <node ref="U1" pin="59" pinfunction="PB7/USBHS_DP_59" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U1-PB8-Pad61)" class="Default">
+      <node ref="U1" pin="61" pinfunction="PB8_61" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U1-PB9-Pad62)" class="Default">
+      <node ref="U1" pin="62" pinfunction="PB9_62" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U1-PB12-Pad33)" class="Default">
+      <node ref="U1" pin="33" pinfunction="PB12_33" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U1-PB15-Pad36)" class="Default">
+      <node ref="U1" pin="36" pinfunction="PB15_36" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U1-PC1-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="PC1_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U1-PC2-Pad10)" class="Default">
+      <node ref="U1" pin="10" pinfunction="PC2_10" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U1-PC3-Pad11)" class="Default">
+      <node ref="U1" pin="11" pinfunction="PC3_11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U1-PC4-Pad24)" class="Default">
+      <node ref="U1" pin="24" pinfunction="PC4_24" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U1-PC7-Pad38)" class="Default">
+      <node ref="U1" pin="38" pinfunction="PC7_38" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U1-PC8-Pad39)" class="Default">
+      <node ref="U1" pin="39" pinfunction="PC8_39" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U1-PC9-Pad40)" class="Default">
+      <node ref="U1" pin="40" pinfunction="PC9_40" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U1-PC10-Pad51)" class="Default">
+      <node ref="U1" pin="51" pinfunction="PC10_51" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U1-PC11-Pad52)" class="Default">
+      <node ref="U1" pin="52" pinfunction="PC11_52" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U1-PC12-Pad53)" class="Default">
+      <node ref="U1" pin="53" pinfunction="PC12_53" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U1-PC13-Pad2)" class="Default">
+      <node ref="U1" pin="2" pinfunction="PC13_2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U1-PC14/OSC32_IN-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="PC14/OSC32_IN_3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U1-PC15/OSC32_OUT-Pad4)" class="Default">
+      <node ref="U1" pin="4" pinfunction="PC15/OSC32_OUT_4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U1-PD2-Pad54)" class="Default">
+      <node ref="U1" pin="54" pinfunction="PD2_54" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U2-DCD#-Pad18)" class="Default">
+      <node ref="U2" pin="18" pinfunction="DCD#_18" pintype="input+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U2-DSR#-Pad16)" class="Default">
+      <node ref="U2" pin="16" pinfunction="DSR#_16" pintype="input+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U2-IN3-Pad8)" class="Default">
+      <node ref="U2" pin="8" pinfunction="IN3_8" pintype="input+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U2-IN7-Pad3)" class="Default">
+      <node ref="U2" pin="3" pinfunction="IN7_3" pintype="input+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U2-INT#-Pad7)" class="Default">
+      <node ref="U2" pin="7" pinfunction="INT#_7" pintype="input+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U2-OUT#-Pad19)" class="Default">
+      <node ref="U2" pin="19" pinfunction="OUT#_19" pintype="output+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U2-RI#-Pad17)" class="Default">
+      <node ref="U2" pin="17" pinfunction="RI#_17" pintype="input+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U2-ROV#-Pad4)" class="Default">
+      <node ref="U2" pin="4" pinfunction="ROV#_4" pintype="output+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U2-RTS#-Pad21)" class="Default">
+      <node ref="U2" pin="21" pinfunction="RTS#_21" pintype="output+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U2-SCL-Pad24)" class="Default">
+      <node ref="U2" pin="24" pinfunction="SCL_24" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(U2-SDA-Pad23)" class="Default">
+      <node ref="U2" pin="23" pinfunction="SDA_23" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(U2-TNOW-Pad26)" class="Default">
+      <node ref="U2" pin="26" pinfunction="TNOW_26" pintype="output+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(U5-IO3-Pad4)" class="Default">
+      <node ref="U5" pin="4" pinfunction="IO3_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(U5-IO4-Pad6)" class="Default">
+      <node ref="U5" pin="6" pinfunction="IO4_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(U5-VCC_FLOAT-Pad5)" class="Default">
+      <node ref="U5" pin="5" pinfunction="VCC_FLOAT_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(U6-IO3-Pad4)" class="Default">
+      <node ref="U6" pin="4" pinfunction="IO3_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(U6-IO4-Pad6)" class="Default">
+      <node ref="U6" pin="6" pinfunction="IO4_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(U6-VCC_FLOAT-Pad5)" class="Default">
+      <node ref="U6" pin="5" pinfunction="VCC_FLOAT_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(U7-2D+-Pad3)" class="Default">
+      <node ref="U7" pin="3" pinfunction="2D+_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(U7-2D--Pad4)" class="Default">
+      <node ref="U7" pin="4" pinfunction="2D-_4" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

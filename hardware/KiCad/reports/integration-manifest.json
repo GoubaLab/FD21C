@@ -1,0 +1,17 @@
+{
+  "status": "MERGED_REQUIRES_FRESH_VALIDATION",
+  "source_PCB_sha256": "46b124a4b34da571acc58619979c4c2250e129fd99661b530521bc8ec32812fd",
+  "integrated_PCB_sha256": "4083af803eab9299999a296ace548c12566ab204868380cfd0a5ae24d8e02ce0",
+  "physical_geometry_unchanged_from_frozen_candidate": true,
+  "only_board_changes": "All actual schematic Value/Description/Datasheet/procurement properties synchronized",
+  "model_note": "Added generic TDFN STEP/UQFN WRL are preview only; exact copper land follows manufacturer drawings.",
+  "electrical_refs": 64,
+  "assembly_refs": 56,
+  "source_schematic_hashes": {
+    "FD21C-RevC4.kicad_sch": "3d2ae0a8d499dc28d4f96fb4ee5099ce87e3aa7a19f510b3f39151adcf2e1c59",
+    "01_power.kicad_sch": "29854758ea378d54c48a4932599f57d5527ce03046b1443dee601f2e301b79ef",
+    "03_mcu.kicad_sch": "32c47dbd9ab9317a30648731735c10c85d67839a673ba84ee9ce7d723f334560",
+    "02_control.kicad_sch": "9306fbfb91bdf2030cf4756225d86d530d0e84bc299d17f551f1da6395fc99e2",
+    "04_target_debug.kicad_sch": "4639238cc5e72f53bee2f9db96243054df8d5cda0ee9d6885a901b2c96751d18"
+  }
+}

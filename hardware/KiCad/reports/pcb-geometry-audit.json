@@ -1,0 +1,109 @@
+{
+  "thermal_vout_area_mm2": {
+    "F.Cu": 117.484,
+    "B.Cu": 121.576
+  },
+  "thermal_vias": [
+    {
+      "at": [
+        88,
+        52.5
+      ],
+      "actual_net": "VCC_3V45",
+      "in_both_vout_fills": true,
+      "drill_intersects_smd_pad": []
+    },
+    {
+      "at": [
+        90.5,
+        52.5
+      ],
+      "actual_net": "VCC_3V45",
+      "in_both_vout_fills": true,
+      "drill_intersects_smd_pad": []
+    },
+    {
+      "at": [
+        93.5,
+        52.5
+      ],
+      "actual_net": "VCC_3V45",
+      "in_both_vout_fills": true,
+      "drill_intersects_smd_pad": []
+    },
+    {
+      "at": [
+        96.5,
+        52.5
+      ],
+      "actual_net": "VCC_3V45",
+      "in_both_vout_fills": true,
+      "drill_intersects_smd_pad": []
+    },
+    {
+      "at": [
+        98,
+        56.3
+      ],
+      "actual_net": "VCC_3V45",
+      "in_both_vout_fills": true,
+      "drill_intersects_smd_pad": []
+    },
+    {
+      "at": [
+        96.5,
+        57
+      ],
+      "actual_net": "VCC_3V45",
+      "in_both_vout_fills": true,
+      "drill_intersects_smd_pad": []
+    },
+    {
+      "at": [
+        96.5,
+        60
+      ],
+      "actual_net": "VCC_3V45",
+      "in_both_vout_fills": true,
+      "drill_intersects_smd_pad": []
+    },
+    {
+      "at": [
+        89.5,
+        60.5
+      ],
+      "actual_net": "VCC_3V45",
+      "in_both_vout_fills": true,
+      "drill_intersects_smd_pad": []
+    }
+  ],
+  "protected_copper_count": 55,
+  "target_length_mm": {
+    "TARGET_USB_DP_MCU": 3.25,
+    "TARGET_USB_DM_MCU": 3.25,
+    "TARGET_USB_DP": 12.1112,
+    "TARGET_USB_DM": 11.7112
+  },
+  "target_skew_mm": {
+    "MCU": 0.0,
+    "connector": 0.4
+  },
+  "new_usb_reference_gaps": [],
+  "capacitor_pad_center_distance_mm": {
+    "C22_to_IN3": 1.388,
+    "C25_to_OUT6": 1.688,
+    "C27_to_U7_10": 2.741
+  },
+  "checks": {
+    "two_voltage_zones": true,
+    "all_eight_thermal_vias_vout": true,
+    "control_usb_crystal_copper_exact": true,
+    "protected_placement_and_pad_geometry": true,
+    "corner_keepout_count_8": true,
+    "ten_teardrops_retained": true,
+    "new_usb_top_no_via": true,
+    "all_new_usb_back_ground_continuous": true,
+    "ldo_EP9_VOUT": true
+  },
+  "board_sha256": "46b124a4b34da571acc58619979c4c2250e129fd99661b530521bc8ec32812fd"
+}

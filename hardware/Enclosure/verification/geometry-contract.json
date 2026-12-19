@@ -1,0 +1,1015 @@
+{
+  "status": "READ_ONLY_FINAL_PCB_MECHANICAL_CONTRACT",
+  "units": "mm",
+  "source": {
+    "file": "deliverables/FD21C-RevC4.6/KiCad/FD21C-RevC4.kicad_pcb",
+    "sha256": "67b7a477dea88115087dde0e5a1e0b3d23e6d8579b8551e075d82268bbda7e75",
+    "description": "Frozen final RevC4.6 PCB; read only"
+  },
+  "coordinate_system": {
+    "origin": "PCB lower-left outline corner, PCB bottom surface",
+    "x": "+right",
+    "y": "+up in top view",
+    "z": "+up",
+    "conversion": "x = KiCad X - 50; y = 100 - KiCad Y; board bottom z=0, nominal top z=1.6",
+    "case_frame_conversion_for_E1_compatible_mount": "z_case = z_board + 5.0"
+  },
+  "board": {
+    "size_xyz_mm": [
+      80,
+      50,
+      1.6
+    ],
+    "corner_radius_mm": 2,
+    "copper_layers": 2,
+    "Edge_Cuts": [
+      {
+        "shape": "2",
+        "start": [
+          0.0,
+          48.0
+        ],
+        "end": [
+          2.0,
+          50.0
+        ],
+        "center": [
+          2.0,
+          48.0
+        ],
+        "radius": 2.0
+      },
+      {
+        "shape": "0",
+        "start": [
+          0.0,
+          2.0
+        ],
+        "end": [
+          0.0,
+          48.0
+        ]
+      },
+      {
+        "shape": "0",
+        "start": [
+          2.0,
+          50.0
+        ],
+        "end": [
+          78.0,
+          50.0
+        ]
+      },
+      {
+        "shape": "2",
+        "start": [
+          2.0,
+          0.0
+        ],
+        "end": [
+          0.0,
+          2.0
+        ],
+        "center": [
+          2.0,
+          2.0
+        ],
+        "radius": 2.0
+      },
+      {
+        "shape": "2",
+        "start": [
+          78.0,
+          50.0
+        ],
+        "end": [
+          80.0,
+          48.0
+        ],
+        "center": [
+          78.0,
+          48.0
+        ],
+        "radius": 2.0
+      },
+      {
+        "shape": "0",
+        "start": [
+          78.0,
+          0.0
+        ],
+        "end": [
+          2.0,
+          0.0
+        ]
+      },
+      {
+        "shape": "0",
+        "start": [
+          80.0,
+          48.0
+        ],
+        "end": [
+          80.0,
+          2.0
+        ]
+      },
+      {
+        "shape": "2",
+        "start": [
+          80.0,
+          2.0
+        ],
+        "end": [
+          78.0,
+          0.0
+        ],
+        "center": [
+          78.0,
+          2.0
+        ],
+        "radius": 2.0
+      }
+    ],
+    "all_components_on_top": true,
+    "nominal_board_Z_is_not_STEP_dielectric_height": true
+  },
+  "mounting_holes": [
+    {
+      "ref": "H1",
+      "center_xy_mm": [
+        4.0,
+        46.0
+      ],
+      "diameter_mm": 2.7,
+      "plated": false,
+      "mechanical_hole_pad_has_no_copper": true
+    },
+    {
+      "ref": "H2",
+      "center_xy_mm": [
+        76.0,
+        46.0
+      ],
+      "diameter_mm": 2.7,
+      "plated": false,
+      "mechanical_hole_pad_has_no_copper": true
+    },
+    {
+      "ref": "H3",
+      "center_xy_mm": [
+        4.0,
+        4.0
+      ],
+      "diameter_mm": 2.7,
+      "plated": false,
+      "mechanical_hole_pad_has_no_copper": true
+    },
+    {
+      "ref": "H4",
+      "center_xy_mm": [
+        76.0,
+        4.0
+      ],
+      "diameter_mm": 2.7,
+      "plated": false,
+      "mechanical_hole_pad_has_no_copper": true
+    }
+  ],
+  "corner_isolation": {
+    "scope": "Actual saved filled zones + tracks + pads + vias on F.Cu and B.Cu; excludes NPTH as no copper. Polygon area intersections at 0.0001 mm approximation.",
+    "all_areas_zero": true,
+    "per_corner": [
+      {
+        "ref": "H1",
+        "position": [
+          4,
+          46
+        ],
+        "clear_corner_rect_KiCad": [
+          50,
+          50,
+          57.5,
+          57.5
+        ],
+        "blank_disk_diameter": 7.0,
+        "layers": {
+          "F.Cu": {
+            "copper_in_corner_mm2": 0.0,
+            "copper_in_disk_mm2": 0.0
+          },
+          "B.Cu": {
+            "copper_in_corner_mm2": 0.0,
+            "copper_in_disk_mm2": 0.0
+          }
+        }
+      },
+      {
+        "ref": "H2",
+        "position": [
+          76,
+          46
+        ],
+        "clear_corner_rect_KiCad": [
+          122.5,
+          50,
+          130,
+          57.5
+        ],
+        "blank_disk_diameter": 7.0,
+        "layers": {
+          "F.Cu": {
+            "copper_in_corner_mm2": 0.0,
+            "copper_in_disk_mm2": 0.0
+          },
+          "B.Cu": {
+            "copper_in_corner_mm2": 0.0,
+            "copper_in_disk_mm2": 0.0
+          }
+        }
+      },
+      {
+        "ref": "H3",
+        "position": [
+          4,
+          4
+        ],
+        "clear_corner_rect_KiCad": [
+          50,
+          92.5,
+          57.5,
+          100
+        ],
+        "blank_disk_diameter": 7.0,
+        "layers": {
+          "F.Cu": {
+            "copper_in_corner_mm2": 0.0,
+            "copper_in_disk_mm2": 0.0
+          },
+          "B.Cu": {
+            "copper_in_corner_mm2": 0.0,
+            "copper_in_disk_mm2": 0.0
+          }
+        }
+      },
+      {
+        "ref": "H4",
+        "position": [
+          76,
+          4
+        ],
+        "clear_corner_rect_KiCad": [
+          122.5,
+          92.5,
+          130,
+          100
+        ],
+        "blank_disk_diameter": 7.0,
+        "layers": {
+          "F.Cu": {
+            "copper_in_corner_mm2": 0.0,
+            "copper_in_disk_mm2": 0.0
+          },
+          "B.Cu": {
+            "copper_in_corner_mm2": 0.0,
+            "copper_in_disk_mm2": 0.0
+          }
+        }
+      }
+    ],
+    "recommended_PCB_contact_diameter_mm": 6,
+    "minimum_radial_blank_margin_mm": 0.5,
+    "metal_washers": "No metal washer required or allowed under this design contract; do not install >6 mm hardware at board contact planes. Ø8 plastic root lies away from PCB planes."
+  },
+  "USB_ports": [
+    {
+      "ref": "J1",
+      "role": "CONTROL",
+      "part": "USB4105-GF-A",
+      "side": "left",
+      "footprint_origin_xy_mm": [
+        3.2,
+        25.0
+      ],
+      "outward_normal_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "shell_body_bounds_xyz_mm": {
+        "x": [
+          -0.475,
+          6.875
+        ],
+        "y": [
+          20.53,
+          29.47
+        ],
+        "z": [
+          1.6,
+          4.91
+        ]
+      },
+      "shell_width_y_mm": 8.94,
+      "shell_depth_x_mm": 7.35,
+      "shell_height_above_PCB_top_mm": 3.31,
+      "shell_generic_dimension_tolerance_mm": 0.15,
+      "mating_face_x_mm": -0.475,
+      "overhang_beyond_board_edge_mm": 0.475,
+      "mating_opening_center_xyz_mm": [
+        -0.475,
+        25,
+        3.33
+      ],
+      "mating_opening_center_above_PCB_top_mm": 1.73,
+      "mating_opening_width_y_mm": 8.34,
+      "mating_opening_width_tolerance_mm": [
+        -0.02,
+        0.06
+      ],
+      "mating_opening_height_z_mm": 2.56,
+      "mating_opening_height_tolerance_mm": 0.04,
+      "shell_stake_length_below_PCB_top_mm": 0.95,
+      "shell_stake_length_tolerance_mm": 0.15,
+      "port_cutout_note": "Case opening must allow the cable plug/overmold and printer clearance, not merely the8.34×2.56 mating opening. Mating face protrudes0.475 beyond PCB edge.",
+      "source": "GCT manufacturer drawing USB4105 B4 sheet1 + actual footprint F.Fab position",
+      "CPL_pick_center_xy_in_board_frame_mm": [
+        4.503,
+        25.0
+      ],
+      "CPL_not_port_origin_note": "CPL is an assembly pickup center; use footprint and manufacturer mouth geometry for enclosure cutout.",
+      "nominal_mating_center_above_case_bottom_if_PCB_bottom_5_mm": 8.33,
+      "same_XY_as_E1": true
+    },
+    {
+      "ref": "J2",
+      "role": "TARGET",
+      "part": "USB4105-GF-A",
+      "side": "right",
+      "footprint_origin_xy_mm": [
+        76.8,
+        25.0
+      ],
+      "outward_normal_xyz": [
+        1,
+        0,
+        0
+      ],
+      "shell_body_bounds_xyz_mm": {
+        "x": [
+          73.125,
+          80.475
+        ],
+        "y": [
+          20.53,
+          29.47
+        ],
+        "z": [
+          1.6,
+          4.91
+        ]
+      },
+      "shell_width_y_mm": 8.94,
+      "shell_depth_x_mm": 7.35,
+      "shell_height_above_PCB_top_mm": 3.31,
+      "shell_generic_dimension_tolerance_mm": 0.15,
+      "mating_face_x_mm": 80.475,
+      "overhang_beyond_board_edge_mm": 0.475,
+      "mating_opening_center_xyz_mm": [
+        80.475,
+        25,
+        3.33
+      ],
+      "mating_opening_center_above_PCB_top_mm": 1.73,
+      "mating_opening_width_y_mm": 8.34,
+      "mating_opening_width_tolerance_mm": [
+        -0.02,
+        0.06
+      ],
+      "mating_opening_height_z_mm": 2.56,
+      "mating_opening_height_tolerance_mm": 0.04,
+      "shell_stake_length_below_PCB_top_mm": 0.95,
+      "shell_stake_length_tolerance_mm": 0.15,
+      "port_cutout_note": "Case opening must allow the cable plug/overmold and printer clearance, not merely the8.34×2.56 mating opening. Mating face protrudes0.475 beyond PCB edge.",
+      "source": "GCT manufacturer drawing USB4105 B4 sheet1 + actual footprint F.Fab position",
+      "CPL_pick_center_xy_in_board_frame_mm": [
+        75.497,
+        25.0
+      ],
+      "CPL_not_port_origin_note": "CPL is an assembly pickup center; use footprint and manufacturer mouth geometry for enclosure cutout.",
+      "nominal_mating_center_above_case_bottom_if_PCB_bottom_5_mm": 8.33,
+      "same_XY_as_E1": true
+    }
+  ],
+  "buttons": [
+    {
+      "ref": "SW1",
+      "role": "BOOT",
+      "part": "TS-1187A-B-A-B",
+      "center_xy_mm": [
+        53.0,
+        40.0
+      ],
+      "height_above_PCB_top_mm": 1.5,
+      "height_tolerance_mm": 0.05,
+      "unpressed_actuator_top_xyz_mm": [
+        53.0,
+        40.0,
+        3.1
+      ],
+      "actuator_diameter_mm": 2.0,
+      "body_xy_size_mm": [
+        5.1,
+        5.1
+      ],
+      "body_xy_tolerance_mm": 0.05,
+      "lead_span_x_mm": 6.5,
+      "lead_span_tolerance_mm": 0.25,
+      "drawing_travel_mm": 0.2,
+      "drawing_travel_tolerance_mm": 0.1,
+      "specification_nominal_travel_mm": 0.25,
+      "orientation_KiCad_deg": 0.0,
+      "mechanical_source": "XKB manufacturer TS-1187A-X-X-X drawing A0; illustrative PCB3D model not used to infer height",
+      "actuation_note": "Lid plungers require free play and mechanical stop; do not preload the1.5mm switch at rest.",
+      "case_z_if_PCB_bottom_5_mm": 8.1,
+      "case_unpressed_actuator_top_range_due_switch_tolerance_only_mm": [
+        8.05,
+        8.15
+      ],
+      "body_conservative_xy_mm": [
+        5.35,
+        5.35
+      ],
+      "body_z_mm": [
+        1.6,
+        2.85
+      ],
+      "actuator_envelope_diameter_mm": 2.2,
+      "actuator_envelope_max_z_mm": 3.15,
+      "same_XY_as_E1": true,
+      "body_plus_leads_conservative_xy_mm": [
+        6.95,
+        5.35
+      ],
+      "body_plus_leads_conservative_height_above_PCB_top_mm": 1.25
+    },
+    {
+      "ref": "SW2",
+      "role": "RESET",
+      "part": "TS-1187A-B-A-B",
+      "center_xy_mm": [
+        64.0,
+        40.0
+      ],
+      "height_above_PCB_top_mm": 1.5,
+      "height_tolerance_mm": 0.05,
+      "unpressed_actuator_top_xyz_mm": [
+        64.0,
+        40.0,
+        3.1
+      ],
+      "actuator_diameter_mm": 2.0,
+      "body_xy_size_mm": [
+        5.1,
+        5.1
+      ],
+      "body_xy_tolerance_mm": 0.05,
+      "lead_span_x_mm": 6.5,
+      "lead_span_tolerance_mm": 0.25,
+      "drawing_travel_mm": 0.2,
+      "drawing_travel_tolerance_mm": 0.1,
+      "specification_nominal_travel_mm": 0.25,
+      "orientation_KiCad_deg": 180.0,
+      "mechanical_source": "XKB manufacturer TS-1187A-X-X-X drawing A0; illustrative PCB3D model not used to infer height",
+      "actuation_note": "Lid plungers require free play and mechanical stop; do not preload the1.5mm switch at rest.",
+      "case_z_if_PCB_bottom_5_mm": 8.1,
+      "case_unpressed_actuator_top_range_due_switch_tolerance_only_mm": [
+        8.05,
+        8.15
+      ],
+      "body_conservative_xy_mm": [
+        5.35,
+        5.35
+      ],
+      "body_z_mm": [
+        1.6,
+        2.85
+      ],
+      "actuator_envelope_diameter_mm": 2.2,
+      "actuator_envelope_max_z_mm": 3.15,
+      "same_XY_as_E1": true,
+      "body_plus_leads_conservative_xy_mm": [
+        6.95,
+        5.35
+      ],
+      "body_plus_leads_conservative_height_above_PCB_top_mm": 1.25
+    }
+  ],
+  "LED_windows": {
+    "centers_xy_mm": [
+      [
+        11.5,
+        10.0
+      ],
+      [
+        73.5,
+        10.0
+      ]
+    ],
+    "roles": [
+      "PWR green",
+      "ACT yellow"
+    ],
+    "recommended_direct_observation_hole_d_mm": 4,
+    "same_XY_as_E1": true,
+    "design": "Air opening only, no rigid light pipe or contact with LED packages. Generic LED STEP cannot certify exact purchased LED height."
+  },
+  "testpoints": [
+    {
+      "ref": "TP1",
+      "center_xy_mm": [
+        39.5,
+        34.5
+      ],
+      "height_mm": 0,
+      "access": "remove lid; do not add metal header"
+    },
+    {
+      "ref": "TP2",
+      "center_xy_mm": [
+        42.0,
+        34.5
+      ],
+      "height_mm": 0,
+      "access": "remove lid; do not add metal header"
+    },
+    {
+      "ref": "TP3",
+      "center_xy_mm": [
+        16.5,
+        42.2
+      ],
+      "height_mm": 0,
+      "access": "remove lid; do not add metal header"
+    },
+    {
+      "ref": "TP4",
+      "center_xy_mm": [
+        55.0,
+        34.0
+      ],
+      "height_mm": 0,
+      "access": "remove lid; do not add metal header"
+    },
+    {
+      "ref": "TP5",
+      "center_xy_mm": [
+        57.5,
+        34.0
+      ],
+      "height_mm": 0,
+      "access": "remove lid; do not add metal header"
+    },
+    {
+      "ref": "TP6",
+      "center_xy_mm": [
+        60.0,
+        34.0
+      ],
+      "height_mm": 0,
+      "access": "remove lid; do not add metal header"
+    },
+    {
+      "ref": "TP7",
+      "center_xy_mm": [
+        62.5,
+        34.0
+      ],
+      "height_mm": 0,
+      "access": "remove lid; do not add metal header"
+    },
+    {
+      "ref": "TP8",
+      "center_xy_mm": [
+        65.0,
+        34.0
+      ],
+      "height_mm": 0,
+      "access": "remove lid; do not add metal header"
+    }
+  ],
+  "mechanical_changes_from_E1": {
+    "Y2": {
+      "old_center_xy_mm": [
+        44.5,
+        25.4
+      ],
+      "new_center_xy_mm": [
+        44.0,
+        25.4
+      ],
+      "old_package": "3225 4 pin",
+      "new_package": "5032 2 pin",
+      "XY_shift_mm": [
+        -0.5,
+        0
+      ]
+    },
+    "U4": {
+      "center_xy_unchanged": true,
+      "old_package": "SOT-223",
+      "new_package": "TDFN 3x3-8",
+      "old_rotation_deg": 90,
+      "new_rotation_deg": 0
+    },
+    "U7": {
+      "new_component": true,
+      "center_xy_mm": [
+        64.6,
+        24.5
+      ],
+      "package": "UQFN 1.5x2-10"
+    }
+  },
+  "supplemental_clearance_envelopes": [
+    {
+      "ref": "F1",
+      "center_xy_mm": [
+        11.5,
+        44.3
+      ],
+      "size_xyz_mm": [
+        4.93,
+        3.61,
+        1.2
+      ],
+      "from_PCB_top_z_mm": 0,
+      "manufacturer_max_xyz_mm": [
+        4.73,
+        3.41,
+        1.0
+      ],
+      "rationale": "Actual BSMD1812-050-30V row: max body 4.73 x 3.41 x 1.0; add 0.2 total XY and 0.2 Z design allowance. WRL omitted by STEP."
+    },
+    {
+      "ref": "U4",
+      "center_xy_mm": [
+        38.0,
+        42.0
+      ],
+      "size_xyz_mm": [
+        3.3,
+        3.3,
+        1.0
+      ],
+      "from_PCB_top_z_mm": 0,
+      "manufacturer_max_xyz_mm": [
+        3.1,
+        3.1,
+        0.8
+      ],
+      "rationale": "TDFN generic STEP is only 3.0 x 2.98 x 0.6 and does not cover actual maximum. Add 0.2 total XY and 0.2 Z design allowance."
+    },
+    {
+      "ref": "U7",
+      "center_xy_mm": [
+        64.6,
+        24.5
+      ],
+      "size_xyz_mm": [
+        2.0,
+        2.5,
+        0.8
+      ],
+      "from_PCB_top_z_mm": 0,
+      "manufacturer_max_xyz_mm": [
+        1.55,
+        2.05,
+        0.6
+      ],
+      "rationale": "TI RSE0010A maximum package 1.55 x 2.05 x 0.6; envelope includes SMT-pad/placement margin. WRL omitted by STEP."
+    },
+    {
+      "ref": "Y2",
+      "center_xy_mm": [
+        44.0,
+        25.4
+      ],
+      "size_xyz_mm": [
+        5.35,
+        3.55,
+        1.55
+      ],
+      "from_PCB_top_z_mm": 0,
+      "manufacturer_max_xyz_mm": [
+        5.15,
+        3.35,
+        1.35
+      ],
+      "rationale": "Exact X50328MSB2GI manufacturer drawing 5.0 +/-0.15 x 3.2 +/-0.15 x 1.2 +/-0.15; generic STEP is only 5.0 x 3.2 x 1.13. Add 0.2 total XY and 0.2 Z design allowance."
+    }
+  ],
+  "model_audit": {
+    "step": {
+      "file": "build/enclosure-c46/FD21C-RevC4.6-board.step",
+      "sha256": "bd6580be46883a728f8e7d5a59e1ff31e6964410001f991a4b89c7a28049d5eb",
+      "description": "Final KiCad STEP exported --subst-models --user-origin 50x100mm"
+    },
+    "solid_count": 123,
+    "whole_bounds_xyz_mm": [
+      -0.475,
+      0.0,
+      0.0,
+      80.475,
+      50.0,
+      4.905
+    ],
+    "PCB_dielectric_model_height_mm": 1.51,
+    "component_model_seating_z_mm": 1.595,
+    "missing_from_STEP": [
+      "F1",
+      "SW1",
+      "SW2",
+      "U7"
+    ],
+    "U4_generic_model_bounds_xyz_mm": [
+      36.5,
+      40.51,
+      1.595,
+      39.5,
+      43.49,
+      2.195
+    ],
+    "Y2_generic_model_bounds_xyz_mm": [
+      41.5,
+      23.8,
+      1.595,
+      46.5,
+      27.0,
+      2.725
+    ],
+    "nominal_highest_component": "J1/J2 USB shell",
+    "highest_nominal_Z_above_PCB_bottom_mm": 4.91,
+    "highest_nominal_Z_above_case_bottom_if_PCB_bottom_5_mm": 9.91,
+    "nominal_roof_clearance_if_roof_bottom_12p6_mm": 2.69,
+    "roof_clearance_with_USB_shell_plus_0p15_height_only_mm": 2.54,
+    "note": "Do not infer manufactured max dimensions from generic STEP. Use nominal 1.6 mm board and supplemental manufacturer maxima."
+  },
+  "underside_clearance": {
+    "bottom_mounted_components": 0,
+    "USB_stake_length_below_PCB_top_nominal_mm": 0.95,
+    "USB_stake_tolerance_mm": 0.15,
+    "stake_end_z_board_nominal_mm": 0.65,
+    "stake_min_z_board_with_max_stake_length_mm": 0.5,
+    "inference": "Connector stakes remain inside a nominal 1.6 mm board; no nominal hardware sticks below board. Real solder fillets/protrusions are not represented and need clearance.",
+    "recommended_solder_keepout_below_board_mm": 1.0,
+    "E1_board_bottom_to_floor_gap_mm": 2.2,
+    "comment": "Retain lower cavity free except four insulating supports; no underside reinforcement through electrical areas."
+  },
+  "E1_baseline_for_updated_shell": {
+    "outer_xyz_mm": [
+      86,
+      56,
+      15
+    ],
+    "PCB_bottom_z_mm": 5,
+    "floor_z_mm": 2.8,
+    "roof_bottom_z_mm": 12.6,
+    "PCB_top_z_mm": 6.6,
+    "capture_bottom_z_mm": 6.8,
+    "nominal_PCB_capture_gap_mm": 0.2,
+    "USB_cutout_width_height_mm": [
+      14.8,
+      8.4
+    ],
+    "USB_cutout_center_z_mm": 8.33,
+    "cable_overmold_test_envelope_width_height_mm": [
+      14,
+      7.4
+    ],
+    "cable_mating_face_recess_from_case_side_mm": 2.525,
+    "button_caveat": "E1 floating plungers have no independent overtravel stop. Design update or explicit same limitation is required; nominal rest gap and actuation travel are not tolerance guarantees."
+  },
+  "hardware_baseline": {
+    "screw": "M2.5 x 12, DIN 912 / ISO 4762 socket cap head",
+    "quantity_each_screw_and_nut": 4,
+    "pitch_mm": 0.45,
+    "head_max_diameter_height_mm": [
+      4.5,
+      2.5
+    ],
+    "hex_key_mm": 2,
+    "nut": "M2.5 ordinary hex, ISO4032, no nylon insert or thick nut",
+    "nut_AF_max_mm": 5,
+    "nut_max_thickness_mm": 2,
+    "printed_clearance_d_mm": 3,
+    "printed_nut_pocket_AF_depth_mm": [
+      5.35,
+      2.4
+    ],
+    "printed_head_pocket_d_mm": 5.3,
+    "review_note": "Screw length is measured under head. Confirm final root CAD bearing Z and positive bottom-tip recess before ordering; this is the old E1 baseline, not approval for new geometry."
+  },
+  "evidence": [
+    {
+      "file": "research/revC-datasheets/USB4105.pdf",
+      "sha256": "fb331fbabee8392ed2937ed757c1610cb0f174b84625147c0b580a18eea8c0e5",
+      "description": "GCT USB4105 official drawing, cached primary source"
+    },
+    {
+      "file": "research/revC3-datasheets/XKB-TS-1187A.pdf",
+      "sha256": "f9ef76be11afa83808e70ae745cc104d2a4853626c21f4a1e77c7242084661e7",
+      "description": "XKB TS1187A mechanical drawing, cached primary source"
+    },
+    {
+      "file": "deliverables/FD21C-RevC4.6/KiCad/datasheets/C115962-exact-old.pdf",
+      "sha256": "8e0a01660c446c7d5d6df78f099ed5b36a3f4bc1900c0458e9b00b38137a69cf",
+      "description": "Exact YXC X50328MSB2GI specification; page4 visually inspected dimensions"
+    },
+    {
+      "file": "deliverables/FD21C-RevC4.6/Audit/datasheets/SGM2212.pdf",
+      "sha256": "9dbdd68baf96fe58ca011183b0c2bfba09a9ea9cce0b15755ab258cfda78d71b",
+      "description": "SGMICRO TDFN max3.1x3.1x0.8 primary datasheet"
+    },
+    {
+      "file": "deliverables/FD21C-RevC4.6/Audit/datasheets/TS3USB221A.pdf",
+      "sha256": "cccebf8c10df605133d24bd3ab3abeb97a19dbf539d3465b53562fc19f7a242e",
+      "description": "TI RSE0010A max1.55x2.05x0.6 package drawing"
+    },
+    {
+      "file": "deliverables/FD21C-RevC4.6/Audit/datasheets/BHFUSE-BSMD1812.pdf",
+      "sha256": "a7f7e8936d26d547302e2920acc580c907da40b475082b3ba077d570dd14c5e2",
+      "description": "BHFUSE BSMD1812-050-30V max4.73x3.41x1.0"
+    },
+    {
+      "file": "deliverables/FD21C-RevC4-Enclosure-E1/parameters-and-validation.json",
+      "sha256": "01db5bbbd0a11fd5eb1888d2886d61737447b7a423936adfc74f89e02db3ef60",
+      "description": "Original E1 dimensions and assembly baseline"
+    },
+    {
+      "file": "deliverables/FD21C-RevC4.6/Documentation/ENCLOSURE_COMPATIBILITY.md",
+      "sha256": "2c40f00c3476b0e2aa72f3435acc82cedcf6ed9537d1632030c7cf90152fca9c",
+      "description": "RevC4.6 requires final enclosure audit; old E1 not already validated for final board"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Final PCB board thickness",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Two copper layers",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "All saved zones filled",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H1 NPTH 2.7 at expected center",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H2 NPTH 2.7 at expected center",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H3 NPTH 2.7 at expected center",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H4 NPTH 2.7 at expected center",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "J1 original XY retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "J2 original XY retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "SW1 original XY retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "SW2 original XY retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "D1 original XY retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "D2 original XY retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Y1 original XY retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "F1 original XY retained",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "H1 F.Cu saved copper empty in corner and disk",
+      "pass": true,
+      "detail": {
+        "copper_in_corner_mm2": 0.0,
+        "copper_in_disk_mm2": 0.0
+      }
+    },
+    {
+      "name": "H1 B.Cu saved copper empty in corner and disk",
+      "pass": true,
+      "detail": {
+        "copper_in_corner_mm2": 0.0,
+        "copper_in_disk_mm2": 0.0
+      }
+    },
+    {
+      "name": "H2 F.Cu saved copper empty in corner and disk",
+      "pass": true,
+      "detail": {
+        "copper_in_corner_mm2": 0.0,
+        "copper_in_disk_mm2": 0.0
+      }
+    },
+    {
+      "name": "H2 B.Cu saved copper empty in corner and disk",
+      "pass": true,
+      "detail": {
+        "copper_in_corner_mm2": 0.0,
+        "copper_in_disk_mm2": 0.0
+      }
+    },
+    {
+      "name": "H3 F.Cu saved copper empty in corner and disk",
+      "pass": true,
+      "detail": {
+        "copper_in_corner_mm2": 0.0,
+        "copper_in_disk_mm2": 0.0
+      }
+    },
+    {
+      "name": "H3 B.Cu saved copper empty in corner and disk",
+      "pass": true,
+      "detail": {
+        "copper_in_corner_mm2": 0.0,
+        "copper_in_disk_mm2": 0.0
+      }
+    },
+    {
+      "name": "H4 F.Cu saved copper empty in corner and disk",
+      "pass": true,
+      "detail": {
+        "copper_in_corner_mm2": 0.0,
+        "copper_in_disk_mm2": 0.0
+      }
+    },
+    {
+      "name": "H4 B.Cu saved copper empty in corner and disk",
+      "pass": true,
+      "detail": {
+        "copper_in_corner_mm2": 0.0,
+        "copper_in_disk_mm2": 0.0
+      }
+    },
+    {
+      "name": "No B.Cu footprint components",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Final STEP in board lower-left-bottom frame",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "checks_passed": 25,
+  "checks_total": 25,
+  "limitations": [
+    "This contract alone does not check the regenerated enclosure BRep; root CAD must test final STEP plus supplemental envelopes against each plastic piece.",
+    "Nominal CAD and saved copper checks do not establish physical print fit, solder height, connector cable compatibility or thermal performance.",
+    "Switch mechanical tolerance 0.05 mm, PCB thickness, case Z and FDM shrink all affect button function; do not state the model is physically tested.",
+    "No modification to PCB, source Gerbers or original E1 artifacts was made."
+  ]
+}
