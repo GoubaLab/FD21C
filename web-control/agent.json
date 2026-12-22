@@ -1,0 +1,11 @@
+{
+  "base_url": "",
+  "model": "",
+  "api_key": "",
+  "write_dirs": [
+    "examples",
+    "scripts",
+    "web-control",
+    "docs"
+  ]
+}

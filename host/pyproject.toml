@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fd21c"
+version = "0.6.0"
+description = "FD21C RevC4.6 serial transport and Facedancer backend"
+requires-python = ">=3.10"
+dependencies = ["pyserial==3.5"]
+
+[project.optional-dependencies]
+facedancer = ["facedancer @ git+https://github.com/greatscottgadgets/facedancer.git@98790aa1b70785b235bfb2a39344c128a7c24ba9"]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+fd21c = "fd21c.cli:main"
+fd21c-run = "fd21c.runner:main"
+fd21c-gui = "fd21c.gui:main"
+fd21c-proxy = "fd21c.proxy:main"
+fd21c-benchmark = "fd21c.benchmark:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fd21c*"]

@@ -1,0 +1,12 @@
+[
+  {"_warning": "OPT-IN: executes real host actions (opens Notepad and types). Test hosts only."},
+  {"key": "gui+r"},
+  {"delay": 0.8},
+  {"type": "notepad"},
+  {"key": "enter"},
+  {"delay": 1.0},
+  {"type": "FD21C BadUSB payload demo\n"},
+  {"delay": 0.3},
+  {"move": [0.5, 0.5]},
+  {"click": 1}
+]

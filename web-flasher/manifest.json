@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "board": "FD21C RevC4.6",
+  "chip": "CH32V305RBT6",
+  "version": "0.6.0",
+  "filename": "firmware/fd21c-revc4.6-v0.6.0.bin",
+  "size": 19372,
+  "sha256": "83c49ba60513a1885c2f6ca755ed9c4b7ac86deb67e4f1c2196b0f1e912371af",
+  "flashAddress": 0,
+  "flashCapacity": 131072,
+  "hardwareValidated": false,
+  "sourceRelease": "FD21C-RevC4.6-Firmware-v0.6.0"
+}

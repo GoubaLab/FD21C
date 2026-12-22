@@ -1,0 +1,37 @@
+{
+  "version": "0.1.1",
+  "date": "2026-11-15",
+  "change": "Replace generic CSS PCB drawing with frozen RevC4.6 E2 enclosure render",
+  "asset": "assets/fd21c-revc4.6-e2-preview.png",
+  "assetSHA256": "50b9804c41cd06df891896881bf8e3dd63f244e7c01a5017c9f24cc2346e6edd",
+  "sourceAsset": "deliverables/FD21C-RevC4.6-Enclosure-E2/FD21C-RevC4.6-E2-preview.png",
+  "originalImagePreserved": true,
+  "CSSViewportSourcePixels": {
+    "x": 1080,
+    "y": 180,
+    "width": 840,
+    "height": 600
+  },
+  "localResourcesExist": true,
+  "duplicateIDs": 0,
+  "uiTestsPassed": 13,
+  "firmwareProtocolReleaseLogicUnchanged": true,
+  "browserVisualInspection": false,
+  "filesSHA256": {
+    "LICENSE": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "README.md": "ca999acc042a5b987d47341d06ce9d0d83c990756608e7e190b22df8a51fc706",
+    "SOURCES.md": "eaf1043c95a0094a204cbf2d51bf8baeef01bd55a57fd73afded499e5507c4d1",
+    "app.js": "31a098e500260a1ab8da24b2aa28658346f037e0318551e166b8e537094f0637",
+    "assets/fd21c-revc4.6-e2-preview.png": "50b9804c41cd06df891896881bf8e3dd63f244e7c01a5017c9f24cc2346e6edd",
+    "firmware/fd21c-revc4.6-v0.6.0.bin": "83c49ba60513a1885c2f6ca755ed9c4b7ac86deb67e4f1c2196b0f1e912371af",
+    "index.html": "96f9f89e7aa7383753e18417a50fe3ab2821fb987b438b89fbe83befcb3ce640",
+    "isp.js": "1b4a2bcf30afcbc8d3b67739c99c3df3edc378df403c9b3f735cd7665e67886a",
+    "manifest.json": "4735443fbe1c5714ace96215f9ad6372ae5c1f63833a623e81e8721d590a04cc",
+    "package.json": "4d6c42d7347a5f65bad3988b920ed167c1e2688ec5924558f3482825f91d72b4",
+    "release.js": "15187d68270d28003ee813d6571c15096ac0c187f5479b4190fa1d36c84d056f",
+    "style.css": "6f7e7432182dac6ae5f6fcfcc85e67110dc072682df8a467ce9e0ab318f3efb4",
+    "tests/app.test.mjs": "8839ec58e56ed5d4b300d24fdf05db095318ea78d20a053f2cc743d31f719542",
+    "tests/isp.test.mjs": "344d1b11f53773ba6f99bd0ca0507ca60aee910218f5d1307794ce44e7652d78",
+    "tests/release.test.mjs": "749f7c6eb9c94f4079613e4bb4aa1dd15ec915325eaafe653bcdf099ee203a51"
+  }
+}

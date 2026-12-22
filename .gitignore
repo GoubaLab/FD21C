@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 build/
 web-control-runs/
-fuzz-results/
+fuzz-results/*
+!fuzz-results/.gitkeep
 disk-images/
 acceptance-reports/

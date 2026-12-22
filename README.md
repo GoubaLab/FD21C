@@ -23,11 +23,26 @@
 | 开箱、脱敏报告、闪灯、基础枚举 | start.py、host/、web/ |
 | 出货恢复镜像 | web/flash/firmware/ 下的 factory-install 和 factory-app。批次标识为完整镜像 SHA-256 前八位 8f2aa03c |
 | 二次开发 | [开发指南](dev/开发指南.md)、[项目规则](AGENTS.md)、[AI 任务](dev/PROMPTS.md) |
+| 完整 Web Control（8713） | [web-control/](web-control/)、[examples/](examples/)、[scripts/](scripts/)、[docs/](docs/) |
 | MCU 工程 | [固件构建与测试](firmware/revc4.6/README.md) |
 | 设计原件与无字上盖 | [硬件目录](hardware/README.md) |
 | 第三方说明和范围 | [许可与来源](licenses/README.md) |
 
-本版本提供开箱工具、固件恢复、开发源码及标准实验示例。旧版综合控制台中的自动化、代理和专项安全实验不在本版中。无需在线 AI 账户。外壳识别图为工程视图。开发测试及实机限制见手册末页。
+## Web Control（8713，完整控制台）
+
+仓库带完整 Web Control：`web-control/`、`examples/`、`scripts/`、`docs/`、`web-flasher/`、`automation-scripts/`、`base-images/`、`Binaries/`。视图包括诊断与身份、设备仿真、键鼠编排、Fuzz 工作台、报告与 Crash、日志与请求、AI Agent、固件升级。设备仿真含 usb2shell（CVE-2026-98232）、Tesla ISW REMOVE_CMD、usb2shell 完整链等专项安全实验，只在自有或明确授权的测试目标上使用。
+
+首次使用（macOS / Linux）：
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e './host[facedancer,test]'
+.venv/bin/python web-control/server.py --port 8713
+```
+
+或者先 `./setup.sh` 再 `./serve-control.sh`。浏览器打开 http://127.0.0.1:8713/ 。需要 Python 3.10+；不在 AI Agent 里配置模型和 API Key 时，其余功能照常使用。
+
+本版本提供开箱工具、固件恢复、开发源码、标准实验示例和完整 Web Control（含自动化、AI Agent 与专项安全实验）。无需在线 AI 账户。外壳识别图为工程视图。开发测试及实机限制见手册末页。
 
 ## 核对包
 

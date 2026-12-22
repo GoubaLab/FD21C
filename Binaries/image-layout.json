@@ -1,0 +1,49 @@
+{
+  "version": "0.8.0",
+  "bootBytes": 7920,
+  "appBytes": 19476,
+  "installationBytes": 127008,
+  "bootSHA256": "57b0aca714e47d155990960a60ed75d05e06e1cba38b8f4ff1e3d37ee5fcf273",
+  "metadataHex": "4644415001000000144c0000de71289f503006c400400008d002e500434d4954",
+  "elfChecked": true,
+  "layout": {
+    "bootOffset": 0,
+    "appOffset": 16384,
+    "appAddress": 134234112,
+    "appCapacity": 110592,
+    "metadataOffset": 126976
+  },
+  "install": {
+    "schemaVersion": 2,
+    "board": "FD21C RevC4.6",
+    "chip": "CH32V305RBT6",
+    "version": "0.8.0",
+    "role": "install",
+    "filename": "firmware/fd21c-revc4.6-v0.8.0-install.bin",
+    "flashAddress": 0,
+    "flashCapacity": 131072,
+    "size": 127008,
+    "sha256": "04a1519b4960abef9fa2f65f63ec1c1c9fa864b882d7e7099e367ecc1b47b12c",
+    "crc32": 3480991156,
+    "minBootloaderProtocol": 1,
+    "hardwareValidated": false,
+    "sourceRelease": "FD21C-RevC4.6-Firmware-v0.8.0"
+  },
+  "update": {
+    "schemaVersion": 2,
+    "board": "FD21C RevC4.6",
+    "chip": "CH32V305RBT6",
+    "version": "0.8.0",
+    "role": "update",
+    "filename": "firmware/fd21c-revc4.6-v0.8.0-app.bin",
+    "flashAddress": 134234112,
+    "flashCapacity": 110592,
+    "size": 19476,
+    "sha256": "ff94a6eba13dab8de1fc90a0480b4527a011d764818f157445b07f1c745c59a8",
+    "crc32": 2670227934,
+    "minBootloaderProtocol": 1,
+    "hardwareValidated": false,
+    "sourceRelease": "FD21C-RevC4.6-Firmware-v0.8.0"
+  },
+  "hardwareValidated": false
+}

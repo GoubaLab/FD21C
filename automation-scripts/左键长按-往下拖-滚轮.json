@@ -1,0 +1,47 @@
+{
+  "name": "左键长按+往下拖+滚轮",
+  "mode": "rel",
+  "width": 1440,
+  "height": 3200,
+  "loops": 1,
+  "steps": [
+    {
+      "op": "hold_click",
+      "button": "left",
+      "duration": 2
+    },
+    {
+      "op": "wait",
+      "seconds": 1
+    },
+    {
+      "op": "drag_rel",
+      "button": "left",
+      "dx": 0,
+      "dy": 260,
+      "duration": 0.6,
+      "hold_before": 0.15,
+      "hold_after": 0.15
+    },
+    {
+      "op": "wait",
+      "seconds": 0.8
+    },
+    {
+      "op": "scroll",
+      "delta": -5,
+      "steps": 5,
+      "interval": 0.08
+    },
+    {
+      "op": "wait",
+      "seconds": 0.8
+    },
+    {
+      "op": "scroll",
+      "delta": 5,
+      "steps": 5,
+      "interval": 0.08
+    }
+  ]
+}

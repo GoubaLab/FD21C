@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-19",
+  "version": "0.2.1",
+  "firmwareVersion": "0.7.1",
+  "counts": {
+    "tests": 86,
+    "pass": 86,
+    "fail": 0
+  },
+  "scope": "Node DOM/serial/ROM 模型与实际发布镜像完整性；未执行真实浏览器与实板网页流程",
+  "browserPreview": "not performed: browser origin authorization denied",
+  "hardwareValidated": false,
+  "hardwareNote": "首板枚举由命令行 ISP 工具完成，网页路径未实机运行",
+  "images": {
+    "installSHA256": "49047392f7946fddd28c239ad9572852d5aacc06e8ad16cbb10187603a09dbdc",
+    "appSHA256": "0e75317476ef675be68a7d8a0e97fa3d45e4b3f177964b8d87e23de62797f11e"
+  }
+}

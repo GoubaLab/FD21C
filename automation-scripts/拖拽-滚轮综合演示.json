@@ -1,0 +1,72 @@
+{
+  "name": "拖拽 + 滚轮综合演示",
+  "mode": "abs",
+  "width": 1080,
+  "height": 1920,
+  "loops": 1,
+  "steps": [
+    {
+      "op": "move",
+      "x": 960,
+      "y": 360,
+      "duration": 0.3,
+      "note": "移到起始点"
+    },
+    {
+      "op": "wait",
+      "seconds": 0.5
+    },
+    {
+      "op": "drag",
+      "button": "left",
+      "x1": 960,
+      "y1": 360,
+      "x2": 960,
+      "y2": 760,
+      "duration": 0.8,
+      "hold_before": 0.2,
+      "hold_after": 0.2,
+      "note": "左键按住向下拖动"
+    },
+    {
+      "op": "wait",
+      "seconds": 1
+    },
+    {
+      "op": "scroll",
+      "delta": -5,
+      "steps": 5,
+      "interval": 0.1,
+      "note": "滚轮向下 5 格"
+    },
+    {
+      "op": "wait",
+      "seconds": 0.8
+    },
+    {
+      "op": "scroll",
+      "delta": 5,
+      "steps": 5,
+      "interval": 0.1,
+      "note": "滚轮向上 5 格"
+    },
+    {
+      "op": "drag",
+      "button": "left",
+      "x1": 785,
+      "y1": 981,
+      "x2": 962,
+      "y2": 1005,
+      "duration": 0.6,
+      "hold_before": 0.15,
+      "hold_after": 0.15
+    },
+    {
+      "op": "click",
+      "button": "left",
+      "x": 1012,
+      "y": 1007,
+      "hold": 0.06
+    }
+  ]
+}

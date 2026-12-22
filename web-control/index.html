@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FD21C RevC4.6 控制台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">FD</div>
+    <div>
+      <h1>FD21C <span>RevC4.6</span></h1>
+      <p>USB 设备仿真与模糊测试台架</p>
+    </div>
+  </div>
+  <div class="topbar-status">
+    <span id="sseStatus" class="badge" role="status">连接中…</span>
+    <span id="jobBadge" class="badge" role="status">空闲</span>
+  </div>
+  <div class="port-bar">
+    <label for="portSelect">CONTROL</label>
+    <select id="portSelect" aria-label="CONTROL 串口"></select>
+    <button id="refreshPorts" class="small" type="button">刷新</button>
+    <span id="portHint" class="hint">未检测</span>
+    <button id="stopJob" class="danger small" type="button" disabled>停止任务</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <nav id="nav" aria-label="主导航">
+      <div class="nav-group">
+        <span class="nav-label">工作台</span>
+        <button data-view="overview" class="active" type="button"><span class="nav-icon">01</span>台架概览</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">设备</span>
+        <button data-view="diag" type="button"><span class="nav-icon">02</span>诊断与身份</button>
+        <button data-view="devices" type="button"><span class="nav-icon">03</span>设备仿真</button>
+        <button data-view="automation" type="button"><span class="nav-icon">03+</span>键鼠编排</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">测试</span>
+        <button data-view="fuzz" type="button"><span class="nav-icon">04</span>Fuzz 工作台</button>
+        <button data-view="reports" type="button"><span class="nav-icon">05</span>报告与 Crash</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">数据</span>
+        <button data-view="logs" type="button"><span class="nav-icon">06</span>日志与请求</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">智能</span>
+        <button data-view="agent" type="button"><span class="nav-icon">07</span>AI Agent</button>
+      </div>
+      <div class="nav-group">
+        <span class="nav-label">维护</span>
+        <button data-view="flasher" type="button"><span class="nav-icon">08</span>固件升级</button>
+      </div>
+    </nav>
+    <div class="sidebar-foot">
+      <span class="local-dot"></span>
+      <div><strong>本机服务</strong><span>仅监听 127.0.0.1</span></div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div id="crumb" class="crumb">控制台 / 台架概览</div>
+
+    <section class="view" id="view-overview">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">BENCH OVERVIEW</span>
+          <h2>把设备、测试和证据放在同一条工作流里</h2>
+          <p>先确认 CONTROL 与目标主机，再选择仿真或 Fuzz。所有运行都会保留 trace、结果和重放信息。</p>
+        </div>
+        <div class="hero-actions">
+          <button id="overviewInfo" class="primary" type="button">读取设备身份</button>
+          <button id="overviewVerify" class="ghost" type="button">一键开箱验收</button>
+          <button id="overviewFuzz" class="ghost" type="button">开始 Fuzz</button>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card">
+          <span class="metric-label">CONTROL</span>
+          <strong id="overviewPort">未选择</strong>
+          <span id="overviewPortHint" class="hint">刷新串口后选择 CONTROL</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">当前任务</span>
+          <strong id="overviewJob">空闲</strong>
+          <span id="overviewJobDetail" class="hint">没有正在运行的仿真或 Fuzz</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">最近运行</span>
+          <strong id="overviewRun">暂无</strong>
+          <span id="overviewRunDetail" class="hint">完成一次 Fuzz 后显示</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">AI Agent</span>
+          <strong id="overviewAgent">未配置</strong>
+          <span id="overviewAgentDetail" class="hint">可在 AI Agent 视图配置模型</span>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="panel">
+          <div class="panel-head"><div><h3>快速开始</h3><p>常用操作，不再层层翻找。</p></div></div>
+          <div class="quick-grid">
+            <button id="quickDiag" class="quick-card" type="button"><span>01</span><strong>诊断与自检</strong><small>INFO / STATE / selftest</small></button>
+            <button id="quickHello" class="quick-card" type="button"><span>02</span><strong>HID 键盘演示</strong><small>枚举并输入 hello world</small></button>
+            <button id="quickProject" class="quick-card" type="button"><span>03</span><strong>新建 Fuzz 项目</strong><small>项目 → 基线 → 策略 → 运行</small></button>
+            <button id="quickLogs" class="quick-card" type="button"><span>04</span><strong>查看 USB 请求</strong><small>实时 trace 与过滤</small></button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><div><h3>最近 Fuzz 运行</h3><p>按项目隔离，直接进入结果。</p></div><button id="overviewRuns" class="small ghost" type="button">查看全部</button></div>
+          <div id="overviewRunsList" class="run-list"><div class="empty">还没有运行记录。</div></div>
+        </article>
+      </div>
+
+      <article class="panel notice-panel">
+        <div class="notice-icon">!</div>
+        <div><strong>测试前确认 TARGET 接的是可牺牲的测试对象</strong><p>畸形描述符、MSC 和 GPS fuzz 可能让目标 USB 栈卡死；当前产品按你的要求不增加确认门禁，但每次运行都会记录端口、项目和时间。</p></div>
+      </article>
+    </section>
+
+    <section class="view hidden" id="view-diag">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>诊断与身份</h2><p>确认板子、时钟、UID 与链路状态，或一键生成企业开箱验收单。</p></div>
+          <div class="row">
+            <button id="diagVerifyBtn" class="primary small" type="button">一键开箱验收（生成 UID 验收单）</button>
+            <button id="diagDownloadReport" class="small ghost hidden" type="button">下载验收单 (.md)</button>
+          </div>
+        </div>
+        <div id="diagCards" class="diag-cards">
+          <div class="diag-card-item"><span class="metric-label">固件版本</span><strong id="cardFirmware">—</strong></div>
+          <div class="diag-card-item"><span class="metric-label">硬件板卡</span><strong id="cardBoard">—</strong></div>
+          <div class="diag-card-item"><span class="metric-label">96 位芯片 UID</span><div class="copy-row"><strong id="cardUid">—</strong><button id="copyCardUid" class="small ghost" type="button">复制</button></div></div>
+          <div class="diag-card-item"><span class="metric-label">派生唯一序列号</span><div class="copy-row"><strong id="cardSerial">—</strong><button id="copyCardSerial" class="small ghost" type="button">复制</button></div></div>
+        </div>
+        <div id="diagButtons" class="button-grid">
+          <button data-cmd="info" type="button">INFO</button>
+          <button data-cmd="status" type="button">STATE</button>
+          <button data-cmd="uid" type="button">UID</button>
+          <button data-cmd="selftest" type="button">SELFTEST</button>
+          <button data-cmd="recover" type="button">恢复链路</button>
+        </div>
+        <div class="row section-row">
+          <span class="field-label">LED</span>
+          <button data-cmd="leds" data-mask="0" type="button">全灭</button>
+          <button data-cmd="leds" data-mask="1" type="button">PWR</button>
+          <button data-cmd="leds" data-mask="2" type="button">ACT</button>
+          <button data-cmd="leds" data-mask="3" type="button">双亮</button>
+          <span class="field-label">PING</span>
+          <input type="text" id="pingPayload" placeholder="可留空" aria-label="PING 载荷">
+          <button data-cmd="ping" type="button">发送</button>
+        </div>
+        <div id="diagMeta" class="hint section-row">选择串口后执行命令。</div>
+        <pre id="diagOut" class="out">等待诊断命令。</pre>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-devices">
+      <div class="panel">
+        <div class="panel-head"><div><h2>设备仿真</h2><p>把 TARGET 枚举成键盘、鼠标、存储或复合设备。</p></div><span class="tag">单任务互斥</span></div>
+        <div id="deviceList" class="device-list"></div>
+        <p class="hint">同一时刻只能有一个任务占用 CONTROL。停止后固件看门狗约 5 秒摘掉 TARGET，必要时点“恢复链路”。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h3>运行状态</h3><p>当前任务、退出码和日志路径。</p></div></div>
+        <pre id="jobState" class="out">无任务。</pre>
+      </div>
+      <div class="panel" id="usb2shellPanel" hidden>
+        <div class="panel-head">
+          <div><h3>usb2shell · 内核栈泄露</h3><p>CVE-2026-98232：目标内核在自动扫描时通过 MODE SELECT 回传的 64 字节栈。</p></div>
+          <span class="tag" id="usb2shellBadge">未捕获</span>
+        </div>
+        <div class="row">
+          <span class="hint grow" id="usb2shellSummary">启动 usb2shell 设备后，等待目标 Linux 自动扫描。</span>
+          <button id="usb2shellCopy" class="small ghost" type="button" disabled>复制 hex</button>
+        </div>
+        <pre id="usb2shellLeak" class="out">尚未捕获。</pre>
+      </div>
+      <div class="panel" id="usb2shellChainPanel" hidden>
+        <div class="panel-head">
+          <div><h3>usb2shell · 完整链（实验）</h3><p>CVE-2026-98232 全链阶段：KASLR → 指针重定向 → 伪造结构 → 拔盘回调 → root 命令。</p></div>
+          <span class="tag" id="usb2shellChainBadge">未运行</span>
+        </div>
+        <p class="hint">需要按目标内核校准 <code>calib.json</code>；阶段 3-5 为概率性，失败可重插重试。方案见 <code>docs/usb2shell-root-chain.md</code>。</p>
+        <pre id="usb2shellChainStages" class="out">启动「usb2shell · 完整链（实验）」后显示阶段进度。</pre>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-automation">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>硬件级键鼠自动化编排</h2>
+            <p>点一下积木或直接在画板划一下，立刻加入右侧流程；每一步参数都可直接行内修改，默认使用对手机/电脑最稳的相对鼠标模式 (rel)。</p>
+          </div>
+          <div class="row">
+            <span id="autoLiveBadge" class="badge">就绪</span>
+            <button id="autoSaveBtn" class="small ghost" type="button">保存方案</button>
+            <button id="autoRunBtn" class="primary" type="button">运行编排</button>
+          </div>
+        </div>
+
+        <div class="auto-toolbar">
+          <label>方案名称<input type="text" id="autoName" value="手机自动化流程" placeholder="输入方案名称"></label>
+          <label>已保存方案<select id="autoSavedSelect"><option value="">— 选择已保存方案 —</option></select></label>
+          <label>鼠标模式<select id="autoMode"><option value="rel" selected>rel · 相对鼠标+滚轮（推荐/手机最稳）</option><option value="abs">abs · 绝对坐标+滚轮（桌面定点）</option></select></label>
+          <label>全局循环(0=无限)<input type="number" id="autoLoops" value="1" min="0" max="10000"></label>
+          <label>屏幕宽(px)<input type="number" id="autoWidth" value="1440" min="100" max="10000"></label>
+          <label>屏幕高(px)<input type="number" id="autoHeight" value="3200" min="100" max="10000"></label>
+        </div>
+
+        <div class="row section-row">
+          <span class="hint">分辨率：</span>
+          <button type="button" class="small ghost auto-res" data-w="1440" data-h="3200">手机竖屏 1440×3200</button>
+          <button type="button" class="small ghost auto-res" data-w="3200" data-h="1440">手机横屏 3200×1440</button>
+          <button type="button" class="small ghost auto-res" data-w="1920" data-h="1080">桌面 1920×1080</button>
+          <span class="hint" style="margin-left:8px;">一键模板：</span>
+          <button type="button" class="small ghost auto-tpl" data-tpl="phone_scroll">刷信息流(下滑+停顿+循环)</button>
+          <button type="button" class="small ghost auto-tpl" data-tpl="hold_drag">左键长按+往下拖+滚轮</button>
+          <button type="button" class="small ghost auto-tpl" data-tpl="right_kb">右击+快捷键+打字</button>
+          <button id="autoClearSteps" type="button" class="small ghost" style="margin-left:auto;">清空步骤</button>
+        </div>
+
+        <div class="auto-studio section-row">
+          <div class="auto-left">
+            <div class="auto-palette">
+              <div class="palette-group">
+                <span class="palette-label">点击与长按</span>
+                <div class="palette-btns">
+                  <button type="button" class="chip-btn" data-quick="lclick">左键单击</button>
+                  <button type="button" class="chip-btn" data-quick="ldbl">左键双击</button>
+                  <button type="button" class="chip-btn warn" data-quick="lhold">左键按住 2s</button>
+                  <button type="button" class="chip-btn warn" data-quick="ldown">左键按下不放</button>
+                  <button type="button" class="chip-btn" data-quick="up">松开全部按键</button>
+                  <button type="button" class="chip-btn" data-quick="rclick">右键单击</button>
+                  <button type="button" class="chip-btn warn" data-quick="rhold">右键按住 1s</button>
+                </div>
+              </div>
+              <div class="palette-group">
+                <span class="palette-label">移动与拖拽（点一下即添加）</span>
+                <div class="palette-btns">
+                  <button type="button" class="chip-btn ok" data-quick="m_up">↑ 向上移</button>
+                  <button type="button" class="chip-btn ok" data-quick="m_down">↓ 向下移</button>
+                  <button type="button" class="chip-btn ok" data-quick="m_left">← 向左移</button>
+                  <button type="button" class="chip-btn ok" data-quick="m_right">→ 向右移</button>
+                  <button type="button" class="chip-btn purple" data-quick="d_down">↓ 左键往下拖</button>
+                  <button type="button" class="chip-btn purple" data-quick="d_up">↑ 左键往上拖</button>
+                  <button type="button" class="chip-btn purple" data-quick="d_left">← 左键往左拖</button>
+                  <button type="button" class="chip-btn purple" data-quick="d_right">→ 左键往右拖</button>
+                </div>
+              </div>
+              <div class="palette-group">
+                <span class="palette-label">滚轮与键盘</span>
+                <div class="palette-btns">
+                  <button type="button" class="chip-btn cyan" data-quick="w_down">滚轮向下 5 格</button>
+                  <button type="button" class="chip-btn cyan" data-quick="w_up">滚轮向上 5 格</button>
+                  <button type="button" class="chip-btn pink" data-quick="type">输入文本</button>
+                  <button type="button" class="chip-btn pink" data-quick="k_enter">回车 Enter</button>
+                  <button type="button" class="chip-btn pink" data-quick="k_esc">返回 ESC</button>
+                  <button type="button" class="chip-btn pink" data-quick="k_home">快捷键/自定义键</button>
+                </div>
+              </div>
+              <div class="palette-group">
+                <span class="palette-label">计时器与循环</span>
+                <div class="palette-btns">
+                  <button type="button" class="chip-btn" data-quick="wait_05">停 0.5 秒</button>
+                  <button type="button" class="chip-btn" data-quick="wait_1">停 1 秒</button>
+                  <button type="button" class="chip-btn" data-quick="wait_3">停 3 秒</button>
+                  <button type="button" class="chip-btn" data-quick="wait_rand">随机停 1~3 秒</button>
+                  <button type="button" class="chip-btn orange" data-quick="loop_2">循环打包最近 2 步</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-head section-row" style="margin-bottom:8px;">
+              <div>
+                <h3>手势画板（一划即加步骤）</h3>
+                <p id="autoCanvasHint">在画板上按住划一条线，松手直接加入「左键拖拽」或「移动」步骤。</p>
+              </div>
+              <div class="row">
+                <select id="autoDrawAction" class="small" aria-label="画板手势模式" style="min-height:28px;padding:2px 8px;font-size:11px;">
+                  <option value="drag" selected>划动 = 左键按住拖拽</option>
+                  <option value="move">划动 = 鼠标移动</option>
+                </select>
+                <span id="autoCoordReadout" class="tag">就绪</span>
+              </div>
+            </div>
+            <div id="autoCanvasWrap" class="auto-canvas-wrap">
+              <svg id="autoCanvas" viewBox="0 0 640 360" preserveAspectRatio="none" role="img" aria-label="手势画板"></svg>
+            </div>
+          </div>
+
+          <div class="auto-right">
+            <div class="panel-head" style="margin-bottom:8px;">
+              <div><h3>编排步骤流（行内直接改参数）</h3><p id="autoStepCount">共 0 步</p></div>
+              <div class="row">
+                <button id="autoToggleJson" class="small ghost" type="button">JSON 源码</button>
+              </div>
+            </div>
+            <div id="autoStepList" class="auto-step-list"></div>
+            <textarea id="autoJsonArea" class="stage-json hidden" rows="18" aria-label="编排 JSON 源码"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>我的方案库（方案管理）</h3>
+            <p>所有保存的键鼠自动化模板存放在本机 <code>automation-scripts/</code>，支持搜索、单个/批量删除、一键载入、直接运行、复制与导入导出。</p>
+          </div>
+          <div class="row">
+            <input id="autoLibSearch" type="text" placeholder="搜索方案名…" aria-label="搜索方案" style="width:160px;min-height:30px;padding:4px 9px;font-size:12px;">
+            <button id="autoSelectAll" class="small ghost" type="button">全选</button>
+            <button id="autoBatchDel" class="small danger" type="button" disabled>删除选中 (0)</button>
+            <button id="autoNewBlank" class="small ghost" type="button">+ 新建空白</button>
+            <button id="autoImportBtn" class="small ghost" type="button">导入 .json</button>
+            <input id="autoImportInput" type="file" accept=".json" hidden>
+            <button id="autoRefreshLib" class="small ghost" type="button">刷新</button>
+          </div>
+        </div>
+        <div id="autoLibraryGrid" class="auto-lib-grid"><div class="empty">还没有保存的方案；在上方编排好步骤后点击「保存方案」即可加入方案库。</div></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-fuzz">
+      <div class="panel fuzz-panel">
+        <div class="panel-head">
+          <div><h2>Fuzz 工作台</h2><p>选目标、选强度即可开跑；高级用户可查看/编辑交互 Stage 并展开专家参数。</p></div>
+          <div class="row">
+            <button id="toggleFuzzSetup" class="small ghost" type="button">折叠配置</button>
+            <span id="fuzzStepBadge" class="tag">步骤 1 / 4</span>
+          </div>
+        </div>
+        <ol id="fuzzStepper" class="stepper stepper-4" aria-label="Fuzz 步骤">
+          <li class="active" data-step="1" role="button" tabindex="0"><span>1</span><strong>目标与项目</strong></li>
+          <li data-step="2" role="button" tabindex="0"><span>2</span><strong>基线与 Stage</strong></li>
+          <li data-step="3" role="button" tabindex="0"><span>3</span><strong>档位与运行</strong></li>
+          <li data-step="4" role="button" tabindex="0"><span>4</span><strong>图谱与分析</strong></li>
+        </ol>
+
+        <div id="fuzzSetupBody">
+        <div class="workflow-section" data-workflow="1">
+          <div class="section-title"><span>01</span><div><h3>选择测试目标与项目</h3><p>点选下方目标自动匹配或新建对应项目；不熟悉目标主机时可先点“一键探测主机支持类”。</p></div></div>
+          <div class="preset-grid" aria-label="Fuzz 测试目标">
+            <button class="preset active" data-preset="hid" type="button"><strong>HID 键盘</strong><small>测试键盘描述符与报告解析</small></button>
+            <button class="preset" data-preset="msc" type="button"><strong>MSC U 盘</strong><small>测试大容量存储与 SCSI 协议</small></button>
+            <button class="preset" data-preset="cdc" type="button"><strong>CDC 串口</strong><small>测试虚拟串口枚举与类请求</small></button>
+            <button class="preset" data-preset="vendor" type="button"><strong>Vendor 通用</strong><small>测试 USB 核心枚举与 Bulk 边界</small></button>
+            <button class="preset" data-preset="uas" type="button"><strong>UAS + CDL</strong><small>测试 SCSI CDL 长度越界（CVE-2026-98232）</small></button>
+          </div>
+          <div class="row section-row">
+            <label for="projectSelect">当前项目</label>
+            <select id="projectSelect" class="grow"></select>
+            <button id="hostScanBtn" class="small" type="button">一键探测主机支持类</button>
+            <button id="projectNew" class="small ghost" type="button">新建项目</button>
+          </div>
+          <div id="hostScanResult" class="scan-strip hidden"></div>
+          <div id="projectForm" class="row hidden inset-form">
+            <input type="text" id="projectName" class="grow" placeholder="项目名，如 MacBook-MSC-Test" aria-label="项目名">
+            <select id="projectBase" aria-label="项目基设备">
+              <option value="vendor">vendor bulk</option>
+              <option value="hid">HID 键盘</option>
+              <option value="msc">MSC 大容量存储</option>
+              <option value="cdc">CDC-ACM 串口</option>
+              <option value="uas">UAS + CDL（实验）</option>
+            </select>
+            <select id="projectMode" aria-label="项目默认模式">
+              <option value="stage">stage（推荐）</option>
+              <option value="model">字段模型</option>
+              <option value="legacy">legacy</option>
+            </select>
+            <button id="projectCreate" class="primary" type="button">创建</button>
+          </div>
+          <div id="projectHealth" class="health-strip"><span class="status-dot neutral"></span><span>选择或创建一个项目。</span></div>
+        </div>
+
+        <div class="workflow-section" data-workflow="2">
+          <div class="section-title"><span>02</span><div><h3>基线录制与交互 Stage 序列</h3><p>先让主机正常枚举一次自动提取 Stage；高级用户可查看、勾选、排序或直接编辑 JSON。</p></div></div>
+          <div class="baseline-card">
+            <div><strong id="baselineTitle">尚未初始化</strong><span id="baselineDetail" class="hint">先让目标主机正常枚举一次，再开始变异。</span></div>
+            <div class="row">
+              <button id="toggleStageEditor" class="small ghost" type="button">查看 / 编辑 Stage</button>
+              <button id="baselineInit" class="small primary" type="button">录制基线</button>
+            </div>
+          </div>
+          <div id="stageEditorPanel" class="stage-editor hidden">
+            <div class="row stage-editor-bar">
+              <span id="stageSourceBadge" class="tag">来源：未加载</span>
+              <span id="stageCountHint" class="hint grow">共 0 条 Stage</span>
+              <button id="stageClassOnlyBtn" class="small ghost" type="button">仅保留类/业务层</button>
+              <button id="stageAddBtn" class="small ghost" type="button">+ 添加 Stage</button>
+              <button id="stageModeToggle" class="small ghost" type="button">切换 JSON 源码</button>
+              <button id="stageResetBtn" class="small ghost" type="button">从基线重置</button>
+              <button id="stageSaveBtn" class="small primary" type="button">保存 Stage</button>
+            </div>
+            <div id="stageTableWrap" class="tablewrap">
+              <table class="stage-table">
+                <thead><tr><th>启用</th><th>#</th><th>Stage 名称</th><th>次序(occ)</th><th>字段过滤（留空=全部）</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="stageTableBody"></tbody>
+              </table>
+            </div>
+            <textarea id="stageJsonArea" class="stage-json hidden" rows="10" aria-label="Stage JSON 编辑器"></textarea>
+            <p class="hint">说明：勾选启用并保存后，下次运行 stage 模式将直接按此顺序与字段过滤执行（保存为项目内 stages.json）。</p>
+          </div>
+        </div>
+
+        <div class="workflow-section" data-workflow="3">
+          <div class="section-title"><span>03</span><div><h3>选择测试强度</h3><p>默认已开启跨阶段轮询调度，即使快速冒烟也能覆盖全部描述符节点。</p></div></div>
+          <div class="tier-grid" aria-label="测试强度档位">
+            <button class="tier active" data-tier="smoke" type="button"><strong>快速冒烟 · 30 例</strong><small>约 2 分钟 · 扫遍全部描述符核心字段</small></button>
+            <button class="tier" data-tier="standard" type="button"><strong>标准深度 · 120 例</strong><small>约 8 分钟 · 全面覆盖描述符与类协议</small></button>
+            <button class="tier" data-tier="deep" type="button"><strong>极限压测 · 400 例</strong><small>深度边界值、结构畸形与协议异常</small></button>
+          </div>
+          <details class="advanced">
+            <summary>高级参数（专家模式 · 平时无需修改）</summary>
+            <div class="form-grid">
+              <label>变异模式<select id="fuzzModel">
+                <option value="stage">stage · 按交互阶段精准变异（推荐）</option>
+                <option value="model">model · 全字段+结构/语法/协议模型</option>
+                <option value="legacy">legacy · 经典 15 例</option>
+              </select></label>
+              <label>基设备（随项目同步）<select id="fuzzBase">
+                <option value="vendor">vendor bulk</option>
+                <option value="hid">HID 键盘</option>
+                <option value="msc">MSC 大容量存储</option>
+                <option value="cdc">CDC-ACM 串口</option>
+                <option value="uas">UAS + CDL（实验）</option>
+              </select></label>
+              <label>用例数<input type="number" id="fuzzCases" value="30" min="1" max="5000"></label>
+              <label>随机种子 (seed)<input type="number" id="fuzzSeed" value="0" min="0"></label>
+              <label>单例超时(s)<input type="number" id="fuzzTimeout" value="40" min="5" max="120"></label>
+              <label>每 stage 次数上限<input type="number" id="fuzzCountCap" value="2" min="1" max="10"></label>
+              <label>存活探针间隔<input type="number" id="fuzzProbe" value="1" min="0" max="100"></label>
+            </div>
+            <p class="hint">探针间隔 1 表示每例后重放正常基线检测主机是否存活；0 表示关闭逐例探针以加速。</p>
+          </details>
+        </div>
+
+        </div>
+
+        <div class="workflow-section" data-workflow="4">
+          <div class="section-title"><span>04</span><div><h3>运行测试与实时结果</h3><p>运行期间表格、进度条与下方覆盖图谱将逐例实时刷新；支持断点续跑与单条一键重放。</p></div></div>
+          <div class="run-toolbar run-toolbar-5">
+            <div class="grow" style="min-width:240px;"><label for="runSelect">历史运行（选空白即可准备新一轮）</label><select id="runSelect" style="width:100%;"></select></div>
+            <button id="runRefresh" class="small ghost" type="button">刷新</button>
+            <button id="deleteRun" class="small danger" type="button" disabled title="删除选中的历史运行目录">删除此记录</button>
+            <button id="resumeFuzz" class="small ghost" type="button" disabled title="从选中历史运行的中断处继续执行剩余用例">断点续跑</button>
+            <button id="openRunReport" class="small ghost" type="button">查看项目报告 →</button>
+            <button id="runFuzz" class="primary" type="button">开始新一轮 Fuzz</button>
+          </div>
+          <div class="run-progress"><div id="fuzzProgressBar"></div></div>
+          <div class="row"><span id="fuzzLive" class="badge">未运行</span><span id="fuzzStatus" class="hint">选择目标并录制基线后即可运行。</span></div>
+          <p class="warning-line">畸形描述符可能让目标 USB 栈卡死；运行后请关注目标是否需要重新插拔。</p>
+
+          <div class="filter-bar section-row">
+            <div id="fuzzFilters" class="filter-pills">
+              <button class="filter-pill active" data-filter="all" type="button">全部</button>
+              <button class="filter-pill" data-filter="anomaly" type="button">仅异常与失活</button>
+              <button class="filter-pill" data-filter="rejected" type="button">仅未配置</button>
+              <button class="filter-pill" data-filter="configured" type="button">仅已配置</button>
+            </div>
+            <button id="graphNodeFilter" class="filter-pill node-pill hidden" type="button"></button>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>例</th><th>变异</th><th>configured</th><th class="num">setups</th><th class="num">setcfg</th><th class="num">reset</th><th class="num">stall</th><th class="num">err</th><th class="num">cfg_ms</th><th class="num">rc</th><th>alive</th></tr></thead>
+              <tbody id="fuzzTable"></tbody>
+            </table>
+          </div>
+          <pre id="caseDetail" class="out hidden"></pre>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>实时动态覆盖图谱</h3><p>每执行 1 例自动生长字段叶子节点并实时点亮；蓝框脉冲=正在执行，点击节点筛选表格，点击色块直达数据包。</p></div>
+          <div class="row">
+            <select id="graphBase" aria-label="图谱基设备"><option value="vendor">vendor</option><option value="hid">HID</option><option value="msc">MSC</option><option value="cdc">CDC</option><option value="uas">UAS</option></select>
+            <button id="graphRefresh" class="small ghost" type="button">刷新</button>
+          </div>
+        </div>
+        <div id="graphKpis" class="graph-kpis">
+          <div class="graph-kpi"><span>已执行用例</span><strong id="kpiCases">0</strong></div>
+          <div class="graph-kpi"><span>覆盖协议节点</span><strong id="kpiNodes">0</strong></div>
+          <div class="graph-kpi"><span>覆盖字段数</span><strong id="kpiFields">0</strong></div>
+          <div class="graph-kpi"><span>当前焦点</span><strong id="kpiActive">空闲</strong></div>
+        </div>
+        <p class="hint graph-legend"><span class="legend active"></span>执行中 <span class="legend ok"></span>configured <span class="legend warn"></span>拒绝/重试 <span class="legend bad"></span>判死/掉电 <span class="legend neutral"></span>未覆盖</p>
+        <div id="graphTree" class="graph-tree"></div>
+        <div id="graphBars" class="graph-bars"></div>
+        <div id="graphTimeline" class="graph-timeline"></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-logs">
+      <div class="panel">
+        <div class="panel-head"><div><h2>日志与 USB 请求</h2><p>脚本输出和固件观察到的请求/端点事件。</p></div><span id="streamCount" class="tag">0 条</span></div>
+        <div class="stream-toolbar">
+          <div class="tabs"><button data-tab="log" class="active" type="button">脚本输出</button><button data-tab="trace" type="button">USB 请求事件</button></div>
+          <input type="text" id="streamFilter" class="grow" placeholder="过滤子串" aria-label="日志过滤">
+          <button id="pauseStream" class="small" type="button">暂停</button>
+          <button id="clearStream" class="small ghost" type="button">清空</button>
+          <button id="downloadStream" class="small ghost" type="button">下载</button>
+        </div>
+        <div id="logStream" class="stream" aria-live="polite"></div>
+        <div id="traceStream" class="stream hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-reports">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>项目报告与 Crash（Kitty 风格）</h2><p>无论是否触发 Crash，每次运行均自动生成完整执行摘要、覆盖率矩阵与逐例证据。</p></div>
+          <div class="row">
+            <button id="genReport" class="primary small" type="button">重新生成报告</button>
+            <button id="downloadReportMd" class="small ghost" type="button" disabled>导出 Markdown</button>
+            <button id="downloadReportJson" class="small ghost" type="button" disabled>导出 JSON</button>
+            <button id="toggleRawReport" class="small ghost" type="button">源码视图</button>
+          </div>
+        </div>
+        <div id="reportContext" class="hint section-row">当前运行：尚未选择（可在 Fuzz 工作台切换历史运行）</div>
+        <div id="reportVerdict" class="report-verdict hidden"></div>
+        <div id="reportKpis" class="diag-cards hidden">
+          <div class="diag-card-item"><span class="metric-label">总用例 / 正常枚举率</span><strong id="repKpiTotal">—</strong></div>
+          <div class="diag-card-item"><span class="metric-label">覆盖目标 / 字段数</span><strong id="repKpiCov">—</strong></div>
+          <div class="diag-card-item"><span class="metric-label">Crash / 停摆</span><strong id="repKpiCrash">—</strong></div>
+          <div class="diag-card-item"><span class="metric-label">枚举耗时 (min / avg / max)</span><strong id="repKpiLat">—</strong></div>
+        </div>
+        <div id="reportCovWrap" class="tablewrap section-row hidden">
+          <table>
+            <thead><tr><th>协议目标 / Stage</th><th class="num">用例数</th><th class="num">字段数</th><th class="num">正常枚举</th><th class="num">拒绝</th><th class="num">Crash</th><th>覆盖字段</th></tr></thead>
+            <tbody id="reportCovBody"></tbody>
+          </table>
+        </div>
+        <div id="crashList" class="crash-list section-row"></div>
+        <div id="reportRendered" class="md-body report-rendered hidden"></div>
+        <pre id="reportView" class="out hidden"></pre>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-agent">
+      <div class="agent-offline" id="agentOffline"><strong>当前未配置真实模型</strong><span>Agent 的知识检索、工具参数和执行流程已可离线测试；配置 OpenAI 兼容接口或本机 Ollama 后即可真实对话。</span></div>
+      <div class="agent-layout">
+        <aside class="panel agent-side">
+          <details class="agent-config" open>
+            <summary>模型与权限</summary>
+            <label>Base URL<input type="text" id="agentBaseUrl" placeholder="http://127.0.0.1:11434/v1"></label>
+            <label>Model<input type="text" id="agentModel" placeholder="model name"></label>
+            <label>API Key<input type="password" id="agentKey" placeholder="仅存本机 agent.json"></label>
+            <div class="row"><button id="agentSave" class="primary small" type="button">保存配置</button><span id="agentStatus" class="hint">未配置</span></div>
+          </details>
+          <div class="agent-capabilities">
+            <h3>Agent 能做什么</h3>
+            <ul><li>读取产品文档、示例和 trace</li><li>运行诊断与设备仿真</li><li>创建项目、运行 Fuzz、分析结果</li><li>在允许目录内修改代码</li></ul>
+            <p class="hint">写权限默认限 examples / scripts / web-control / docs；不碰 .venv、Binaries 或固件二进制。</p>
+          </div>
+        </aside>
+
+        <section class="panel agent-main">
+          <div class="panel-head"><div><h2>产品工程 Agent</h2><p>先查事实，再执行；每个工具调用和结果都可见。</p></div><div class="row"><button id="agentReset" class="small ghost" type="button">新开对话</button><button id="agentClear" class="small ghost" type="button">清空显示</button></div></div>
+          <div class="prompt-chips" aria-label="建议提示">
+            <button data-prompt="先读取板子身份和状态，告诉我当前台架是否ready。" type="button">检查台架</button>
+            <button data-prompt="解释当前 Fuzz 项目的结果，并指出最值得重放的3个用例。" type="button">分析 Fuzz</button>
+            <button data-prompt="帮我生成一个 HID 键盘示例，并说明如何在目标主机验证。" type="button">生成示例</button>
+          </div>
+          <div id="agentChat" class="stream agent-chat" aria-live="polite"><div class="chat-empty"><strong>从一个明确目标开始</strong><span>例如：读取 INFO，检查 HID 示例，或解释最近一次 Fuzz 报告。</span></div></div>
+          <div class="agent-composer">
+            <textarea id="agentInput" rows="3" placeholder="描述目标和约束；Ctrl+Enter 发送"></textarea>
+            <div class="row"><span class="hint">Ctrl+Enter 发送 · 支持 Markdown 展示 · 工具调用全程可见</span><button id="agentStop" class="danger small" type="button" disabled>停止</button><button id="agentSend" class="primary" type="button">发送</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-flasher">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>固件升级与免驱体检</h2>
+            <p id="setup-title">已直接融合进控制台单页工作流：支持 CONTROL 单线升级、TARGET USB ISP 救援、自动扫描最新编译固件与本地任意 .bin 导入（无 v0.8.0 锁定）。</p>
+          </div>
+          <div id="connection-badge" class="badge"><span id="connection-state">未连接</span></div>
+        </div>
+
+        <div id="environment-notice" class="agent-offline" hidden></div>
+
+        <div class="fl-mode-bar">
+          <button id="mode-update" class="primary" type="button" aria-pressed="true">CONTROL 单线升级 (Web Serial · 0x08004000)</button>
+          <button id="mode-install" class="ghost" type="button" aria-pressed="false">TARGET 首次安装 / 救援 (WebUSB ISP · 0x08000000)</button>
+          <span id="header-mode-tag" class="tag">CONTROL 单线升级</span>
+          <span id="hero-firmware-version" class="tag">动态扫描</span>
+        </div>
+
+        <div class="tabs" role="tablist" style="margin-bottom: 14px;">
+          <button id="tab-flash" class="active" role="tab" aria-selected="true" type="button">固件烧录</button>
+          <button id="tab-health" role="tab" aria-selected="false" type="button">WebUSB 免驱体检</button>
+          <button id="tab-tools" role="tab" aria-selected="false" type="button">烧录日志与环境</button>
+        </div>
+
+        <div id="panel-flash">
+          <div class="fl-grid">
+            <div class="fl-card">
+              <div class="panel-head">
+                <div><h3>1. 固件选择 / 本地导入 (.bin)</h3><p id="firmware-summary" class="hint">正在扫描可用固件…</p></div>
+                <span id="firmware-check" class="tag">···</span>
+              </div>
+              <div class="row">
+                <select id="firmware-select" class="grow" aria-label="选择固件"></select>
+                <button id="local-firmware-button" class="small" type="button">导入本地 .bin</button>
+                <button id="restore-bundled-button" class="small ghost" type="button" hidden>恢复列表</button>
+                <button id="reload-button" class="small ghost" type="button" hidden>重试</button>
+                <input id="local-firmware-input" type="file" accept=".bin" hidden>
+              </div>
+              <div class="diag-cards">
+                <div class="diag-card-item"><span class="metric-label">固件版本</span><strong id="firmware-version">加载中</strong></div>
+                <div class="diag-card-item"><span class="metric-label">文件名</span><strong id="firmware-filename">—</strong></div>
+                <div class="diag-card-item"><span class="metric-label">目标板卡</span><strong id="firmware-board">—</strong></div>
+                <div class="diag-card-item"><span class="metric-label">SHA-256</span><strong id="firmware-sha">—</strong></div>
+              </div>
+              <p id="connection-note-copy" class="hint"></p>
+            </div>
+
+            <div class="fl-card">
+              <div class="panel-head">
+                <div><h3 id="step-two-title">2. 连接设备并烧录</h3><p id="step-two-copy" class="hint"></p></div>
+                <span id="download-interface" class="tag">CONTROL / Web Serial</span>
+              </div>
+              <div class="row">
+                <button id="connect-button" type="button">连接设备 ↗</button>
+                <button id="flash-button" class="primary" type="button" disabled><span id="flash-button-label">烧录并校验</span></button>
+              </div>
+              <p id="reset-callout" class="hint section-row">提示：烧录前请先确保上方控制台任务为“空闲”，避免串口被占用。</p>
+              <label class="fl-confirm-row">
+                <input id="board-confirmation" type="checkbox">
+                <span id="confirmation-note">我已确认目标为 FD21C RevC4.6 (CH32V305RBT6)。</span>
+              </label>
+              <p id="device-summary" class="hint section-row">选择 CONTROL 串口；连接时将自动复位进入升级模式。</p>
+              <div id="device-details" class="diag-cards" hidden>
+                <div class="diag-card-item"><span class="metric-label">芯片</span><strong id="chip-name">—</strong></div>
+                <div class="diag-card-item"><span class="metric-label">引导版本</span><strong id="boot-version">—</strong></div>
+                <div class="diag-card-item"><span class="metric-label" id="device-id-label">板卡标识</span><strong id="device-uid">—</strong></div>
+              </div>
+              <div id="progress-area" class="section-row" hidden>
+                <div class="row"><span id="progress-phase" class="hint">准备中</span><span id="progress-value" class="hint">0%</span></div>
+                <progress id="flash-progress" max="100" value="0" style="width:100%;height:8px;"></progress>
+              </div>
+              <div id="operation-status" class="health-strip section-row" hidden>
+                <div><strong id="operation-title"></strong> <span id="operation-message"></span></div>
+              </div>
+              <div id="post-flash-actions" class="row section-row" hidden>
+                <button id="post-flash-verify" class="small" type="button">前往 WebUSB 免驱体检 →</button>
+              </div>
+              <p id="action-hint" class="hint section-row"></p>
+            </div>
+          </div>
+          <div hidden>
+            <span id="step-one-title"></span><span id="step-one-copy"></span>
+            <span id="step-three-title"></span><span id="step-three-copy"></span>
+          </div>
+        </div>
+
+        <div id="panel-health" hidden>
+          <div class="fl-card">
+            <div class="panel-head">
+              <div><h3>WebUSB 免驱体检与闪灯定位</h3><p class="hint">无需安装串口驱动，直接通过 WebUSB 访问 CH341 读取硬件 UID、144/48 MHz 时钟与链路健康度。</p></div>
+              <div class="row">
+                <button id="identity-connect" class="small" type="button">WebUSB 身份与自检</button>
+                <button id="identity-locate" class="small ghost" type="button">闪灯找板 (ACT)</button>
+              </div>
+            </div>
+            <div class="row">
+              <span id="identity-state" class="badge">未连接</span>
+              <span id="identity-hint" class="hint">点击“WebUSB 身份与自检”并在浏览器弹窗中选择 CH341 (1A86:5523)。</span>
+            </div>
+            <div id="identity-facts" class="diag-cards" hidden>
+              <div class="diag-card-item"><span class="metric-label">固件版本</span><strong id="identity-firmware">—</strong></div>
+              <div class="diag-card-item"><span class="metric-label">硬件板卡</span><strong id="identity-board">—</strong></div>
+              <div class="diag-card-item"><span class="metric-label">96 位 UID</span><div class="copy-row"><strong id="identity-uid">—</strong><button id="copy-uid" class="small ghost" type="button">复制</button></div></div>
+              <div class="diag-card-item"><span class="metric-label">序列号</span><div class="copy-row"><strong id="identity-serial">—</strong><button id="copy-serial" class="small ghost" type="button">复制</button></div></div>
+            </div>
+            <div id="health-metrics" class="diag-cards" hidden>
+              <div class="diag-card-item"><span class="metric-label">SYS / USB 时钟</span><strong id="health-clock">—</strong></div>
+              <div class="diag-card-item"><span class="metric-label">PING 延迟</span><strong id="health-ping">—</strong></div>
+              <div class="diag-card-item"><span class="metric-label">TARGET VBUS</span><strong id="health-vbus">—</strong></div>
+              <div class="diag-card-item"><span class="metric-label">错误计数</span><strong id="health-errors">—</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-tools" hidden>
+          <div class="fl-card">
+            <div class="diag-cards">
+              <div class="diag-card-item"><span class="metric-label">安全上下文</span><strong id="env-secure">—</strong></div>
+              <div class="diag-card-item"><span class="metric-label">Web Serial</span><strong id="env-serial">—</strong></div>
+              <div class="diag-card-item"><span class="metric-label">WebUSB</span><strong id="env-usb">—</strong></div>
+            </div>
+            <div class="panel-head section-row">
+              <div><h3>烧录日志</h3></div>
+              <div class="row">
+                <button id="copy-log-button" class="small ghost" type="button" disabled>复制日志</button>
+                <button id="export-log-button" class="small ghost" type="button" disabled>导出日志</button>
+              </div>
+            </div>
+            <pre id="log-output" class="out">等待操作…</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+<script src="/app.js"></script>
+<script src="/automation.js"></script>
+<script type="module" src="/flasher/app.js"></script>
+</body>
+</html>
