@@ -50,6 +50,6 @@ python3 -m venv .venv
 
 ## 许可
 
-自有软件（`web/flash/` 除外）按 Apache-2.0 授权；`web/flash/` 按 GPL-2.0-only 授权；硬件设计按 CERN-OHL-P-2.0 授权；文档按 CC-BY-4.0 授权。第三方 WCH SDK、KiCad 官方库与随包 wheel 保留各自原许可。完整范围、许可文本与来源见 [licenses/README.md](licenses/README.md)。
+自有软件（`web/flash/`、`web-flasher/` 除外）按 Apache-2.0 授权；`web/flash/`、`web-flasher/` 按 GPL-2.0-only 授权；硬件设计按 CERN-OHL-P-2.0 授权；文档按 CC-BY-4.0 授权。第三方 WCH SDK、KiCad 官方库与随包 wheel 保留各自原许可。完整范围、许可文本与来源见 [licenses/README.md](licenses/README.md)。
 
-本开源发行版基于 2026-12-14 客户交付包整理：将测试中的实板 UID 替换为合成测试值，补充许可与来源说明，修正失效文档路径，并重算 SHA256SUMS.txt。随包的 app / install 出货 BIN 未改动。
+本开源发行版基于 2026-12-14 客户交付包整理，并补入 2026-12-17 的完整 Web Control：将测试中的实板 UID 替换为合成测试值，补充许可与来源说明，修正失效文档路径，并重算 SHA256SUMS.txt。随包的 app / install 出货 BIN 未改动。
