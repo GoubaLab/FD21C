@@ -30,7 +30,29 @@
 
 ## Web Control（8713，完整控制台）
 
-仓库带完整 Web Control：`web-control/`、`examples/`、`scripts/`、`docs/`、`web-flasher/`、`automation-scripts/`、`base-images/`、`Binaries/`。视图包括诊断与身份、设备仿真、键鼠编排、Fuzz 工作台、报告与 Crash、日志与请求、AI Agent、固件升级。设备仿真含 usb2shell（CVE-2026-98232）、Tesla ISW REMOVE_CMD、usb2shell 完整链等专项安全实验，只在自有或明确授权的测试目标上使用。
+Web Control 是 FD21C 的本机网页控制台。`web-control/server.py` 是一个只监听 `127.0.0.1` 的 Python 标准库 HTTP + SSE 服务：浏览器里的操作由它转成 `fd21c` CLI/runner 的 CONTROL 串口命令，浏览器自己不直接打开串口，也不上传数据。完整套件还包括 `examples/`、`scripts/`、`docs/`、`web-flasher/`、`automation-scripts/`、`base-images/`、`Binaries/`。设备仿真里的 usb2shell（CVE-2026-98232）、Tesla ISW REMOVE_CMD、usb2shell 完整链等专项安全实验，只在自有或明确授权的测试目标上使用。
+
+![Web Control 台架概览](docs/images/web-control-overview.png)
+
+| 视图 | 能做什么 |
+|---|---|
+| 01 台架概览 | CONTROL 状态、当前任务、最近 Fuzz 运行和快捷入口 |
+| 02 诊断与身份 | INFO / STATE / UID / SELFTEST / PING / LED / 恢复链路，一键开箱验收单 |
+| 03 设备仿真 | 14 个设备仿真：HID 键盘/鼠标、复合设备、Bulk 回环、大容量存储、CDC-ACM、FTDI、HackRF、GPS、BadUSB，以及 usb2shell、Tesla ISW REMOVE_CMD、usb2shell 完整链 |
+| 03+ 键鼠编排 | 积木式硬件键鼠自动化：相对/绝对鼠标、拖拽、滚轮、文本、快捷键、手势画板与方案库 |
+| 04 Fuzz 工作台 | 设备侧 Fuzz 四步流程：目标与探测 → 基线与 Stage → 档位与专家参数 → 图谱；覆盖描述符/结构变异、UAS+CDL |
+| 05 报告与 Crash | Crash 结论、覆盖矩阵、逐例证据、重放和 Markdown/JSON 导出 |
+| 06 日志与请求 | 脚本输出和 USB SETUP / IN / OUT / STALL / RESET 实时事件流，可过滤、可导出 |
+| 07 AI Agent | 可接 Ollama 或任意 OpenAI 兼容接口：查文档/trace、跑诊断/仿真/Fuzz、在允许目录内改代码 |
+| 08 固件升级 | Web Serial CONTROL 单线升级、WebUSB TARGET ISP 首次安装/救援、免驱体检与闪灯 |
+
+![Web Control 设备仿真](docs/images/web-control-devices.png)
+
+![Web Control 键鼠编排](docs/images/web-control-automation.png)
+
+![Web Control Fuzz 工作台](docs/images/web-control-fuzz.png)
+
+同一时刻只允许一个仿真、Fuzz 或诊断任务占用 CONTROL；服务端校验 `Host`/`Origin` 必须来自本机回环地址。完整视图说明见 [Web 控制台指南](docs-site/guides/web_console.md)。
 
 首次使用（macOS / Linux）：
 
