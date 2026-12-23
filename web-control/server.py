@@ -809,7 +809,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path in ("/", "/index.html"):
             return self._static("index.html")
-        if path in ("/app.js", "/style.css", "/flasher.js", "/automation.js"):
+        if path in ("/app.js", "/style.css", "/flasher.js", "/automation.js",
+                    "/i18n.js", "/i18n-strings.js"):
             return self._static(path.lstrip("/"))
         if path == "/api/flasher/firmwares":
             return self._json(200, {"firmwares": discover_firmwares()})
