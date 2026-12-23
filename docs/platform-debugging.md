@@ -1,5 +1,7 @@
 # 通用请求日志、未处理请求提示与恢复
 
+> **语言 / Language:** 中文 · [English](platform-debugging.en.md)
+
 这组能力用于编写和调试任意支持范围内的USB设备协议，不内置特定仪器的命令、EEPROM或认证逻辑。仍限当前PCB的全速设备模式、bulk/interrupt端点；日志不增加物理总线分析能力。
 
 ## 开启请求日志

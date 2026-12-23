@@ -1,5 +1,7 @@
 # HID 键鼠与自动化编排开发
 
+> **语言 / Language:** 中文 · [English](hid_and_automation.en.md)
+
 本节介绍如何编写复合 HID 键鼠设备，以及如何直接编写或扩展 **`examples/hid_automation.py`** 的 JSON 自动化编排协议。
 
 ## 1. 复合 HID 报告描述符要点

@@ -2,6 +2,7 @@
 import struct
 import time
 from fd21c.protocol import EventType
+from fd21c.messages import t as msg  # `t` is used locally for event type in handle()
 
 # Same development-only VID/PID as the bundled Facedancer loopback example.
 DEVICE = bytes.fromhex("12 01 00 02 00 00 00 40 09 12 01 00 00 01 01 02 00 01")
@@ -15,8 +16,9 @@ ITEMS = {0x0100: DEVICE, 0x0200: CONFIG, 0x0300: bytes.fromhex("04 03 09 04"),
          0x0301: string("FD21C Lab"), 0x0302: string("FD21C Enumeration")}
 
 class Lesson:
-    def __init__(self, client):
+    def __init__(self, client, lang="zh"):
         self.c = client
+        self.lang = lang
         self.trace = []
         self.configured = False
         self.pending = None
@@ -39,7 +41,7 @@ class Lesson:
                 self.configured |= config == 1
                 self.record("CONFIGURATION = "+str(config))
         elif t == EventType.ERROR or (t == EventType.VBUS_CHANGE and ev.data == b'\x00'):
-            raise RuntimeError("TARGET 连接中断或设备报错。请停止演示，检查接线。")
+            raise RuntimeError(msg("enum.target_lost", self.lang))
         elif t == EventType.SETUP:
             self.pending = None
             bm, req, value, index, length = struct.unpack("<BBHHH", ev.data)
@@ -70,7 +72,7 @@ class Lesson:
 
     def run(self, stop, duration=20):
         if not self.c.state().flags & 1:
-            raise RuntimeError("未检测到 TARGET 电压。保持 CONTROL 连接，用第二根数据线接上测试电脑。")
+            raise RuntimeError(msg("enum.no_vbus", self.lang))
         self.c.connect()
         try:
             deadline = time.monotonic()+duration

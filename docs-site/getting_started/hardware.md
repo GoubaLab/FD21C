@@ -1,4 +1,5 @@
 # 硬件概览与双口接线
+> **语言 / Language:** 中文 · [English](hardware.en.md)
 
 FD21C RevC4.6 采用双 USB Type-C 隔离架构，分别承担 **控制与供电（CONTROL）** 与 **目标设备仿真（TARGET）** 职责。
 

@@ -1,5 +1,7 @@
 # RevC4.6 上位机与现有 Facedancer
 
+> **语言 / Language:** 中文 · [English](host.en.md)
+
 这版使用独立 Python 包 `fd21c` 注册 Facedancer backend，不修改系统里的 Facedancer。接口与上游提交 `98790aa1b70785b235bfb2a39344c128a7c24ba9` 对齐；该提交安装后报告版本 `3.0.0`。上游来源：[Great Scott Gadgets / Facedancer](https://github.com/greatscottgadgets/facedancer/tree/98790aa1b70785b235bfb2a39344c128a7c24ba9)。
 
 当前交付完成了生产 C 协议/USB 状态机与 Python backend 的联合模拟测试，**没有连接 RevC4.6 实物做枚举、时序或吞吐验收**。这两种验证不能混为一谈。

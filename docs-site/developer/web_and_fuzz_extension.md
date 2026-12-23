@@ -1,5 +1,7 @@
 # 接入 Web 控制台与扩展 Fuzz 引擎
 
+> **语言 / Language:** 中文 · [English](web_and_fuzz_extension.en.md)
+
 本节说明如何将你新写的设备脚本无缝挂到 Web 控制台，以及如何扩展 Fuzz 工作台的新基设备或自定义 Stage 计划。
 
 ## 1. 把自定义脚本接入 `03 设备仿真`

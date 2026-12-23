@@ -1,4 +1,5 @@
 # USB 设备仿真与脚本开发指南
+> **语言 / Language:** 中文 · [English](device_emulation.en.md)
 
 FD21C 的设备脚本全部位于 `examples/` 目录，基于 Python **Facedancer** 声明式类模型编写，通过 `fd21c.runner` 直接在板卡硬件上运行。
 

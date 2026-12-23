@@ -1,5 +1,7 @@
 # 复合设备示例：同一TARGET同时提供Bulk与HID
 
+> **语言 / Language:** 中文 · [English](composite-device.en.md)
+
 `examples/composite_hid_bulk.py` 是可直接交给本板现代Facedancer后端运行的完整设备示例。它在同一个USB地址、同一个配置中提供两个独立接口，不需要改PCB或更换固件：
 
 |接口|端点|行为|

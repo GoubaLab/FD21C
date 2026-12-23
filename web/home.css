@@ -9,5 +9,10 @@ small{font-weight:700;color:#087566;letter-spacing:1.3px}button,select,.link{bac
 .result{background:#122f37;color:#faffff;padding:14px 22px;border-radius:11px;overflow-wrap:anywhere}
 .result .row{justify-content:space-between;margin-top:0}.result button{font-size:12px;min-height:34px;color:#e4f5ee;border-color:#557078;background:none}
 #result{font-size:18px;color:#9debd0}.result p,pre{font-size:14px;color:#dcecee}pre{white-space:pre-wrap;margin:4px 0;line-height:1.65;font-family:Consolas,monospace}
+#lang-switch{display:inline-flex;gap:0;border:1px solid #c7d9dc;border-radius:9px;overflow:hidden;margin-left:auto}
+#lang-switch button{min-height:32px;padding:5px 12px;border:0;border-radius:0;background:white;color:#4a636b;font-size:13px}
+#lang-switch button+button{border-left:1px solid #dbe5e6}
+#lang-switch button.is-active{background:#047663;color:white}
+#lang-switch button:hover:not(.is-active){border-color:#dbe5e6;background:#eaf3f1}
 input{accent-color:#047663}details{border-top:1px solid #dbe5e6;padding:10px 0}details p{font-size:14px;color:#3f5962;margin-bottom:4px}summary{cursor:pointer;font-weight:600}label{font-size:14px}footer{padding:5px 0}.locked{pointer-events:none;opacity:.45}
 @media(max-width:790px){.hero,.tool,.lower{display:block}section{padding:20px}.result,.hero img{margin-top:12px}main{padding:0 10px 20px}header{padding:16px 3px}.row{gap:7px}button{padding:8px 12px}}

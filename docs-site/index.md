@@ -1,4 +1,5 @@
 # FD21C RevC4.6 官方文档
+> **语言 / Language:** 中文 · [English](index.en.md)
 
 **FD21C RevC4.6** 是一套基于 **CH32V305RBT6 (144 MHz RISC-V)** 与 **CH341** 的桌面级 **USB 设备仿真、协议模糊测试（Fuzzing）与 USBProxy 工程台架**，完全兼容现代 Python Facedancer 生态与经典 GoodFET/MAXUSB 工作流，并内置本地单页 Web 控制台与免驱固件升级器。
 

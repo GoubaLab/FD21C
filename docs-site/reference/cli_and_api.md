@@ -1,5 +1,7 @@
 # CLI 命令与本地 HTTP/SSE API
 
+> **语言 / Language:** 中文 · [English](cli_and_api.en.md)
+
 ## 常用 CLI 命令
 
 | 命令 | 说明 |

@@ -1,5 +1,8 @@
 "use strict";
 
+// i18n: delegate to the runtime in the browser; in Node/tests fall back to the key's zh text.
+const t = (key, vars) => (typeof window !== "undefined" && window.FD21C_I18N) ? window.FD21C_I18N.t(key, vars) : key;
+
 const $ = (id) => document.getElementById(id);
 const MAX_LINES = 5000;
 const MAX_NODES = 1200;
@@ -22,7 +25,7 @@ const state = {
   fuzzResults: [],
   graphData: null,
   activeGraphNode: null,
-  activeGraphLabel: "空闲",
+  activeGraphLabel: t("top.job.idle"),
   stageList: [],
   stageSource: "empty",
   stageAvailable: [],
@@ -105,7 +108,7 @@ function renderUsb2ShellChain() {
   const failed = stages.some(([, item]) => /blocked|aborted|needs-calibration/.test(item.status));
   const planned = stages.some(([name, item]) => name === "trigger" && item.status === "planned");
   if (badge) {
-    badge.textContent = failed ? "需校准/受阻" : planned ? "已规划" : "运行中";
+    badge.textContent = failed ? t("dev.chain.badgeBlocked") : planned ? t("dev.chain.badgePlanned") : t("state.running");
     badge.className = `tag ${failed ? "" : "ok"}`;
   }
   if (output) {
@@ -180,20 +183,20 @@ function renderUsb2Shell() {
   const addresses = data.pointers.map((item) => `+${item.offset} ${item.value}`);
   const canaries = data.canaries.map((item) => `+${item.offset} ${item.value}`);
   if (badge) {
-    badge.textContent = data.hex ? `已捕获 ${data.count} 次` : "等待泄露";
+    badge.textContent = data.hex ? t("dev.usb2shell.captured", { count: data.count }) : t("dev.usb2shell.waiting");
     badge.className = `tag ${data.hex ? "ok" : ""}`;
   }
   if (summary) {
     const parts = [];
-    if (data.hex) parts.push(`${data.hex.length / 2} 字节`);
-    if (addresses.length) parts.push(`内核地址 ${addresses.join(" · ")}`);
-    if (canaries.length) parts.push(`canary 候选 ${canaries.join(" · ")}`);
-    summary.textContent = parts.length ? parts.join("；") : "等待 MODE SELECT 回传内核栈。";
+    if (data.hex) parts.push(t("dev.usb2shell.bytes", { n: data.hex.length / 2 }));
+    if (addresses.length) parts.push(t("dev.usb2shell.kernelAddr", { addrs: addresses.join(" · ") }));
+    if (canaries.length) parts.push(t("dev.usb2shell.canaryCand", { items: canaries.join(" · ") }));
+    summary.textContent = parts.length ? parts.join(t("common.listSep")) : t("dev.usb2shell.waitMode");
   }
   if (output) {
     output.textContent = data.hex
-      ? `${formatLeakHex(data.hex)}\n\n指针：\n${addresses.join("\n") || "无"}`
-      : "等待 MODE SELECT 回传内核栈。";
+      ? `${formatLeakHex(data.hex)}\n\n${t("dev.usb2shell.pointers")}\n${addresses.join("\n") || t("common.none")}`
+      : t("dev.usb2shell.waitMode");
   }
   if (copy) copy.disabled = !data.hex;
 }
@@ -335,7 +338,7 @@ function cloneTreeWithDynamicNodes(baseTree, cases) {
     if (!treeIds.has(nodeId)) {
       treeIds.add(nodeId);
       const isStringNode = /^string\d+$/.test(nodeId);
-      const label = nodeId.startsWith("dyn:") ? `${nodeId.slice(4)} (动态)` : nodeId;
+      const label = nodeId.startsWith("dyn:") ? `${nodeId.slice(4)} (${t("fuzz.dynamicTag")})` : nodeId;
       const targetParent = isStringNode ? tree : attachParent;
       targetParent.children = targetParent.children || [];
       targetParent.children.push({ id: nodeId, label, children: [] });
@@ -357,9 +360,13 @@ function cloneTreeWithDynamicNodes(baseTree, cases) {
 }
 
 async function api(path, body) {
-  const options = body === undefined ? {} : {
+  // 让后端消息（/api/devices 标签、错误文案等）跟随当前界面语言。
+  const lang = (typeof window !== "undefined" && window.FD21C_I18N) ? window.FD21C_I18N.lang : "zh";
+  const options = body === undefined ? {
+    headers: { "X-Lang": lang },
+  } : {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-Lang": lang },
     body: JSON.stringify(body),
   };
   const response = await fetch(path, options);
@@ -383,7 +390,7 @@ function setJobBadge(text, kind = "") {
 
 function syncBusyControls() {
   const busy = state.running || state.baselineBusy || state.verifyBusy;
-  const busyTitle = busy ? "当前有任务占用 CONTROL，请先等待或点击顶部“停止任务”" : "";
+  const busyTitle = busy ? t("msg.busyControl") : "";
   document.querySelectorAll("#deviceList button[data-device]").forEach((btn) => {
     btn.disabled = busy;
     btn.title = busyTitle;
@@ -404,21 +411,21 @@ function syncBusyControls() {
 function updatePortHint(portName) {
   const chosen = (state.ports || []).find((port) => port.port === portName);
   const hint = chosen
-    ? (chosen.looks_like_control ? "CH341 CONTROL 口" : "非 CH341，请确认端口")
-    : "未发现串口";
+    ? (chosen.looks_like_control ? t("top.port.ch341") : t("top.port.notCh341"))
+    : t("top.port.none");
   $("portHint").textContent = hint;
-  $("overviewPort").textContent = portName || "未选择";
+  $("overviewPort").textContent = portName || t("ov.metric.port.none");
   $("overviewPortHint").textContent = hint;
 }
 
 function updateReportContext() {
   const el = $("reportContext");
   if (!el) return;
-  const projLabel = state.project ? `${state.project.name} (${state.project.base})` : "未选项目";
+  const projLabel = state.project ? `${state.project.name} (${state.project.base})` : t("rep.noProject");
   if (state.currentRun) {
-    el.textContent = `当前项目：${projLabel} · 当前运行：${state.currentRun}`;
+    el.textContent = t("rep.ctxWithRun", { proj: projLabel, run: state.currentRun });
   } else {
-    el.textContent = `当前项目：${projLabel} · 尚未选择历史运行（可在 Fuzz 工作台切换）`;
+    el.textContent = t("rep.ctxNoRun", { proj: projLabel });
   }
 }
 
@@ -427,7 +434,7 @@ function setFuzzSetupCollapsed(collapsed) {
   const body = $("fuzzSetupBody");
   const btn = $("toggleFuzzSetup");
   if (body) body.classList.toggle("hidden", state.fuzzSetupCollapsed);
-  if (btn) btn.textContent = state.fuzzSetupCollapsed ? "展开配置" : "折叠配置";
+  if (btn) btn.textContent = state.fuzzSetupCollapsed ? t("fuzz.expandSetup") : t("fuzz.collapseSetup");
 }
 
 function switchView(name, { skipLoad = false } = {}) {
@@ -439,7 +446,7 @@ function switchView(name, { skipLoad = false } = {}) {
   document.querySelectorAll("#nav button").forEach((button) => {
     button.classList.toggle("active", button.dataset.view === name);
   });
-  $("crumb").textContent = `控制台 / ${VIEW_NAMES[name]}`;
+  $("crumb").textContent = `${t("crumb.console")} / ${t("nav.view." + name)}`;
   if (location.hash !== `#${name}`) history.replaceState(null, "", `#${name}`);
   if (skipLoad) return;
   if (name === "overview") loadOverview().catch((error) => toast(error.message, "bad"));
@@ -482,17 +489,17 @@ async function loadPorts() {
 }
 
 const DEVICE_CATS = {
-  hello: "HID", keyboard: "HID", mouse: "HID", badusb: "HID",
-  composite: "复合 / Bulk", loopback: "复合 / Bulk",
-  mass_storage: "存储", usb2shell: "UAS 协议", usb2shell_chain: "UAS 协议",
-  gps: "串口 / GPS", cdc_acm: "串口", ftdi: "串口", hackrf: "Vendor",
+  hello: "dev.cat.hid", keyboard: "dev.cat.hid", mouse: "dev.cat.hid", badusb: "dev.cat.hid",
+  composite: "dev.cat.compositeBulk", loopback: "dev.cat.compositeBulk",
+  mass_storage: "dev.cat.storage", usb2shell: "dev.cat.uas", usb2shell_chain: "dev.cat.uas",
+  gps: "dev.cat.serialGps", cdc_acm: "dev.cat.serial", ftdi: "dev.cat.serial", hackrf: "dev.cat.vendor",
 };
 
 const GPS_CITY_PRESETS = [
-  { label: "上海外滩", lat: 31.2397, lon: 121.4900 },
-  { label: "北京天安门", lat: 39.9087, lon: 116.3975 },
-  { label: "深圳湾", lat: 22.5170, lon: 113.9442 },
-  { label: "东京新宿", lat: 35.6895, lon: 139.6917 },
+  { labelKey: "dev.gps.bund", lat: 31.2397, lon: 121.4900 },
+  { labelKey: "dev.gps.tiananmen", lat: 39.9087, lon: 116.3975 },
+  { labelKey: "dev.gps.shenzhenBay", lat: 22.5170, lon: 113.9442 },
+  { labelKey: "dev.gps.shinjuku", lat: 35.6895, lon: 139.6917 },
 ];
 
 async function loadDevices() {
@@ -513,7 +520,7 @@ async function loadDevices() {
     title.textContent = device.title;
     const cat = document.createElement("span");
     cat.className = "tag";
-    cat.textContent = DEVICE_CATS[device.id] || "USB";
+    cat.textContent = t(DEVICE_CATS[device.id] || "dev.cat.usb");
     head.append(title, cat);
 
     const detail = document.createElement("div");
@@ -526,19 +533,19 @@ async function loadDevices() {
       presetsBar.className = "device-presets";
       const hint = document.createElement("span");
       hint.className = "hint";
-      hint.textContent = "快捷坐标：";
+      hint.textContent = t("dev.gps.presets");
       presetsBar.appendChild(hint);
       for (const city of GPS_CITY_PRESETS) {
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "small ghost";
-        chip.textContent = city.label;
+        chip.textContent = t(city.labelKey);
         chip.addEventListener("click", () => {
           const latEl = $("f-gps-lat");
           const lonEl = $("f-gps-lon");
           if (latEl) latEl.value = city.lat;
           if (lonEl) lonEl.value = city.lon;
-          toast(`已填入 ${city.label} (${city.lat}, ${city.lon})`, "ok");
+          toast(t("toast.gpsFilled", { city: t(city.labelKey), lat: city.lat, lon: city.lon }), "ok");
         });
         presetsBar.appendChild(chip);
       }
@@ -595,17 +602,17 @@ async function loadDevices() {
       input.type = "text";
       input.id = `image-${device.id}`;
       input.className = "grow";
-      input.placeholder = "磁盘镜像路径 (.img)";
+      input.placeholder = t("dev.imagePath");
       const generate = document.createElement("button");
       generate.className = "small ghost";
       generate.type = "button";
-      generate.textContent = "生成 1MiB 镜像";
+      generate.textContent = t("dev.genImage");
       generate.addEventListener("click", async () => {
         generate.disabled = true;
         try {
           const result = await api("/api/make_image", { size_mib: 1 });
           input.value = result.path;
-          toast("磁盘镜像已生成", "ok");
+          toast(t("toast.imageGenerated"), "ok");
         } catch (error) {
           toast(error.message, "bad");
         } finally {
@@ -617,14 +624,14 @@ async function loadDevices() {
       const spacer = document.createElement("span");
       spacer.className = "hint grow";
       spacer.textContent = device.id === "gps"
-        ? "验证：PC 串口打开 9600 8N1 可见 $GPRMC/$GPGGA；安卓需配模拟定位桥接 App"
+        ? t("dev.gpsVerifyHint")
         : "";
       footer.appendChild(spacer);
     }
     const button = document.createElement("button");
     button.className = "primary";
     button.type = "button";
-    button.textContent = "启动";
+    button.textContent = t("dev.start");
     button.dataset.device = device.id;
     button.addEventListener("click", () => runDevice(device.id, button));
     footer.appendChild(button);
@@ -636,7 +643,7 @@ async function loadDevices() {
 
 async function runDevice(id, button) {
   if (state.running || state.baselineBusy || state.verifyBusy) {
-    toast("当前有任务正在运行，请先点击顶部“停止任务”", "bad");
+    toast(t("toast.busyStop"), "bad");
     return;
   }
   const spec = state.devices.find((device) => device.id === id);
@@ -651,7 +658,7 @@ async function runDevice(id, button) {
   if (button) button.disabled = true;
   try {
     renderState(await api("/api/run", body));
-    toast(`${spec ? spec.title : id} 已启动`, "ok");
+    toast(t("toast.deviceStarted", { name: spec ? spec.title : id }), "ok");
   } catch (error) {
     toast(error.message, "bad");
   } finally {
@@ -661,7 +668,7 @@ async function runDevice(id, button) {
 
 function requirePort() {
   const port = $("portSelect").value;
-  if (!port) throw new Error("先选择 CONTROL 串口");
+  if (!port) throw new Error(t("msg.selectControl"));
   return port;
 }
 
@@ -684,22 +691,22 @@ function updateDiagCardsFromText(text) {
 
 async function runDiag(command, extra) {
   if (state.running || state.baselineBusy || state.verifyBusy) {
-    toast("当前有任务占用 CONTROL，请先停止任务再诊断", "bad");
+    toast(t("toast.busyDiag"), "bad");
     return;
   }
   const meta = $("diagMeta");
   const out = $("diagOut");
-  meta.textContent = `${command} 执行中…`;
+  meta.textContent = t("diag.running", { command });
   out.textContent = "";
   try {
     const result = await api("/api/diag", Object.assign({ port: requirePort(), command }, extra || {}));
-    meta.textContent = `${result.command} @ ${result.port} · 退出码 ${result.returncode}`;
+    meta.textContent = t("diag.resultMeta", { command: result.command, port: result.port, rc: result.returncode });
     const text = (result.stdout || "") + (result.stderr ? "\n[stderr]\n" + result.stderr : "");
     out.textContent = text;
     updateDiagCardsFromText(text);
     return result;
   } catch (error) {
-    meta.textContent = `${command} 失败`;
+    meta.textContent = t("diag.failed", { command });
     out.textContent = error.message;
     throw error;
   }
@@ -707,27 +714,29 @@ async function runDiag(command, extra) {
 
 async function runVerifyBoard() {
   if (state.running || state.baselineBusy || state.verifyBusy) {
-    toast("当前有任务占用 CONTROL，请先停止后再验收", "bad");
+    toast(t("toast.busyVerify"), "bad");
     return;
   }
   state.verifyBusy = true;
   syncBusyControls();
   const meta = $("diagMeta");
   const out = $("diagOut");
-  meta.textContent = "正在执行一键开箱验收（list / info / uid / status / selftest）…";
-  out.textContent = "请保持 CONTROL 连接，等待所有检查项完成…";
+  meta.textContent = t("diag.verifyRunning");
+  out.textContent = t("diag.verifyWait");
   try {
     const res = await api("/api/verify_board", { port: requirePort() });
     state.lastVerifyReport = res;
-    meta.textContent = `开箱验收${res.ok ? "通过（PASS）" : "存在异常（FAIL）"} · ${res.report_path || ""}`;
-    out.textContent = res.markdown || res.stdout || res.stderr || "(无输出)";
+    meta.textContent = res.ok
+      ? t("diag.verifyMetaPass", { path: res.report_path || "" })
+      : t("diag.verifyMetaFail", { path: res.report_path || "" });
+    out.textContent = res.markdown || res.stdout || res.stderr || t("common.noOutput");
     updateDiagCardsFromText(out.textContent);
     if (res.markdown && $("diagDownloadReport")) {
       $("diagDownloadReport").classList.remove("hidden");
     }
-    toast(res.ok ? "开箱验收通过，已生成 UID 验收单" : "开箱验收存在异常项，请查看输出", res.ok ? "ok" : "bad");
+    toast(res.ok ? t("toast.verifyOk") : t("toast.verifyFail"), res.ok ? "ok" : "bad");
   } catch (error) {
-    meta.textContent = "开箱验收失败";
+    meta.textContent = t("diag.verifyFailed");
     out.textContent = error.message;
     toast(error.message, "bad");
   } finally {
@@ -743,7 +752,7 @@ function setFuzzStep(step) {
     item.classList.toggle("active", value === clamped);
     item.classList.toggle("done", value < clamped);
   });
-  if ($("fuzzStepBadge")) $("fuzzStepBadge").textContent = `步骤 ${clamped} / 4`;
+  if ($("fuzzStepBadge")) $("fuzzStepBadge").textContent = t("fuzz.stepBadgeN", { n: clamped });
 }
 
 function updateProjectHealth(project) {
@@ -753,17 +762,17 @@ function updateProjectHealth(project) {
   const title = $("baselineTitle");
   const detail = $("baselineDetail");
   if (!project) {
-    strip.innerHTML = '<span class="status-dot neutral"></span><span>选择或创建一个项目。</span>';
-    title.textContent = "尚未初始化";
-    detail.textContent = "先让目标主机正常枚举一次，再开始变异。";
+    strip.innerHTML = `<span class="status-dot neutral"></span><span>${t("fuzz.projectHealth")}</span>`;
+    title.textContent = t("fuzz.baseline.title");
+    detail.textContent = t("fuzz.baseline.detail");
     setFuzzStep(1);
     return;
   }
   const ready = !!project.initialized;
-  const customTag = project.has_custom_stages ? " · 已自定义 Stage" : "";
-  strip.innerHTML = `<span class="status-dot ${ready ? "ok" : "warn"}"></span><span>${escapeHtml(project.name)} · ${escapeHtml(project.base)} · ${ready ? "基线已就绪" : "未初始化"}${customTag}</span>`;
-  title.textContent = ready ? (project.has_custom_stages ? "基线就绪（已使用自定义 Stage）" : "基线已就绪") : "尚未初始化";
-  detail.textContent = ready ? "点击“查看 / 编辑 Stage”可查看交互提取的阶段序列或按需定制。" : "先让目标主机正常枚举一次，再开始变异。";
+  const customTag = project.has_custom_stages ? t("fuzz.customStageTag") : "";
+  strip.innerHTML = `<span class="status-dot ${ready ? "ok" : "warn"}"></span><span>${escapeHtml(project.name)} · ${escapeHtml(project.base)} · ${ready ? t("fuzz.baselineReady") : t("fuzz.notInitialized")}${customTag}</span>`;
+  title.textContent = ready ? (project.has_custom_stages ? t("fuzz.baselineReadyCustom") : t("fuzz.baselineReady")) : t("fuzz.baseline.title");
+  detail.textContent = ready ? t("fuzz.baselineReadyDetail") : t("fuzz.baseline.detail");
   setFuzzStep(ready ? 3 : 2);
 }
 
@@ -774,7 +783,7 @@ async function loadProjects() {
   for (const project of data.projects) {
     const option = document.createElement("option");
     option.value = project.id;
-    option.textContent = `${project.name} · ${project.base} · ${project.runs || 0} 运行${project.initialized ? "" : " · 未初始化"}`;
+    option.textContent = `${project.name} · ${project.base} · ${t("fuzz.runsCount", { n: project.runs || 0 })}${project.initialized ? "" : t("fuzz.notInitSuffix")}`;
     select.appendChild(option);
   }
   if (!state.currentProject || !data.projects.some((project) => project.id === state.currentProject)) {
@@ -812,10 +821,11 @@ function renderStageEditor() {
   const jsonArea = $("stageJsonArea");
   const wrap = $("stageTableWrap");
   if (!badge || !tbody) return;
-  const sourceLabel = { custom: "自定义 stages.json", baseline: "基线自动提取", empty: "暂无（请先录制基线）" }[state.stageSource] || state.stageSource;
-  badge.textContent = `来源：${sourceLabel}`;
+  const srcMap = { custom: "fuzz.stageSrc.custom", baseline: "fuzz.stageSrc.baseline", empty: "fuzz.stageSrc.empty" };
+  const sourceLabel = srcMap[state.stageSource] ? t(srcMap[state.stageSource]) : state.stageSource;
+  badge.textContent = t("fuzz.stageSource", { src: sourceLabel });
   const enabledCount = state.stageList.filter((s) => s.enabled !== false && s.fuzzable !== false).length;
-  hint.textContent = `共 ${state.stageList.length} 条（已启用可变异 ${enabledCount} 条）`;
+  hint.textContent = t("fuzz.stageCount", { total: state.stageList.length, enabled: enabledCount });
 
   if (state.stageJsonMode) {
     wrap.classList.add("hidden");
@@ -830,7 +840,7 @@ function renderStageEditor() {
   jsonArea.classList.add("hidden");
   tbody.innerHTML = "";
   if (!state.stageList.length) {
-    tbody.innerHTML = '<tr><td colspan="7" class="hint">尚无 Stage 记录；点击“录制基线”自动提取，或点击“+ 添加 Stage”手工添加。</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="7" class="hint">${t("fuzz.stageEmpty")}</td></tr>`;
     return;
   }
   state.stageList.forEach((item, idx) => {
@@ -866,7 +876,7 @@ function renderStageEditor() {
     const tdFields = document.createElement("td");
     const fldInput = document.createElement("input");
     fldInput.type = "text";
-    fldInput.placeholder = "如 bcdUSB,bMaxPacketSize0";
+    fldInput.placeholder = t("fuzz.stageFieldsPlaceholder");
     fldInput.value = Array.isArray(item.fields) ? item.fields.join(",") : "";
     fldInput.addEventListener("input", () => {
       item.fields = fldInput.value.split(",").map((v) => v.trim()).filter(Boolean);
@@ -875,8 +885,8 @@ function renderStageEditor() {
 
     const tdStat = document.createElement("td");
     tdStat.innerHTML = item.fuzzable === false
-      ? '<span class="tag">控制阶段</span>'
-      : '<span class="badge ok">可变异</span>';
+      ? `<span class="tag">${t("fuzz.stageCtrl")}</span>`
+      : `<span class="badge ok">${t("fuzz.stageMutable")}</span>`;
 
     const tdOps = document.createElement("td");
     tdOps.className = "row";
@@ -905,13 +915,13 @@ function renderStageEditor() {
 }
 
 async function saveProjectStages() {
-  if (!state.currentProject) throw new Error("请先选择项目");
+  if (!state.currentProject) throw new Error(t("msg.selectProject"));
   let payload = state.stageList;
   if (state.stageJsonMode) {
     try {
       payload = JSON.parse($("stageJsonArea").value);
     } catch (e) {
-      throw new Error(`JSON 格式错误：${e.message}`);
+      throw new Error(t("msg.jsonError", { msg: e.message }));
     }
   }
   const saved = await api("/api/fuzz/projects/stages", { project: state.currentProject, stages: payload });
@@ -919,17 +929,17 @@ async function saveProjectStages() {
   state.stageSource = saved.source || "custom";
   renderStageEditor();
   await loadProjects();
-  toast("自定义 Stage 序列已保存，下次运行 stage 模式立即生效", "ok");
+  toast(t("toast.stageSaved"), "ok");
 }
 
 async function resetProjectStages() {
-  if (!state.currentProject) throw new Error("请先选择项目");
+  if (!state.currentProject) throw new Error(t("msg.selectProject"));
   const res = await api("/api/fuzz/projects/stages", { project: state.currentProject, reset: true });
   state.stageList = res.stages || [];
   state.stageSource = res.source || "baseline";
   renderStageEditor();
   await loadProjects();
-  toast("已重置为基线自动提取的 Stage 序列", "ok");
+  toast(t("toast.stageReset"), "ok");
 }
 
 function applyTier(tier) {
@@ -949,29 +959,29 @@ function applyTier(tier) {
 
 async function initializeBaseline() {
   if (state.baselineBusy || state.running || state.verifyBusy) return;
-  if (!state.currentProject) throw new Error("先选择或创建一个项目");
+  if (!state.currentProject) throw new Error(t("msg.selectOrCreateProject"));
   state.baselineBusy = true;
   syncBusyControls();
-  $("baselineTitle").textContent = "正在录制基线…";
-  $("baselineDetail").textContent = "等待目标主机完成枚举，MSC 通常需要约 20 秒。";
+  $("baselineTitle").textContent = t("fuzz.baselineRecording");
+  $("baselineDetail").textContent = t("fuzz.baselineRecordingDetail");
   setFuzzStep(2);
   try {
     await api("/api/fuzz/projects/init", { project: state.currentProject, port: requirePort() });
-    toast("基线录制已开始", "ok");
+    toast(t("toast.baselineStarted"), "ok");
     const deadline = Date.now() + 30000;
     while (Date.now() < deadline) {
       await new Promise((resolve) => setTimeout(resolve, 1000));
       await loadProjects();
       if (state.project && state.project.initialized) {
-        toast("基线已录制，Stage 序列已提取", "ok");
+        toast(t("toast.baselineDone"), "ok");
         await loadProjectStages().catch(() => {});
         setFuzzStep(3);
         return;
       }
     }
-    toast("基线录制超时：请检查目标主机是否正常枚举", "bad");
-    $("baselineTitle").textContent = "基线录制失败";
-    $("baselineDetail").textContent = "确认 TARGET、宿主驱动和线缆后重试。";
+    toast(t("toast.baselineTimeout"), "bad");
+    $("baselineTitle").textContent = t("fuzz.baselineFailed");
+    $("baselineDetail").textContent = t("fuzz.baselineFailedDetail");
   } finally {
     state.baselineBusy = false;
     syncBusyControls();
@@ -1018,7 +1028,7 @@ async function applyPreset(name) {
       $("projectName").value = `${preset.base}-${new Date().toISOString().slice(0, 10)}`;
       $("projectName").focus();
       setFuzzStep(1);
-      toast(`没有 ${preset.base} 项目，已打开新建项目表单`, "ok");
+      toast(t("toast.noPresetProject", { base: preset.base }), "ok");
     }
   } catch (error) {
     toast(error.message, "bad");
@@ -1027,15 +1037,15 @@ async function applyPreset(name) {
 
 async function runFuzz() {
   if (state.running || state.baselineBusy || state.verifyBusy) {
-    toast("当前有任务正在运行，请先点击顶部“停止任务”", "bad");
+    toast(t("toast.busyStop"), "bad");
     return;
   }
   const button = $("runFuzz");
   button.disabled = true;
-  button.textContent = "启动中…";
+  button.textContent = t("fuzz.starting");
   setFuzzStep(4);
   try {
-    if (!state.currentProject) throw new Error("先创建一个 Fuzz 项目");
+    if (!state.currentProject) throw new Error(t("msg.createFuzzProject"));
     const body = {
       port: requirePort(),
       cases: Number($("fuzzCases").value),
@@ -1055,7 +1065,7 @@ async function runFuzz() {
     state.graphData = null;
     state.graphNodeFilter = null;
     state.activeGraphNode = null;
-    state.activeGraphLabel = "预检中…";
+    state.activeGraphLabel = t("fuzz.graphPrecheck");
     renderState(started);
     updateReportContext();
     setFuzzSetupCollapsed(true);
@@ -1063,18 +1073,18 @@ async function runFuzz() {
     $("crashList").innerHTML = "";
     $("reportView").classList.add("hidden");
     $("caseDetail").classList.add("hidden");
-    $("fuzzLive").textContent = "预检中 · 等待目标主机枚举…";
+    $("fuzzLive").textContent = t("fuzz.livePrecheck");
     $("fuzzLive").className = "badge warn";
     $("fuzzProgressBar").style.width = "3%";
-    $("fuzzStatus").textContent = "Fuzz 已启动，正在逐例收集 USB 交互。";
+    $("fuzzStatus").textContent = t("fuzz.statusStarted");
     await loadRuns();
     await loadGraph().catch(() => {});
-    toast("Fuzz 已启动（配置区已自动折叠）", "ok");
+    toast(t("toast.fuzzStarted"), "ok");
   } catch (error) {
     toast(error.message, "bad");
     setFuzzStep(3);
   } finally {
-    button.textContent = "运行 Fuzz";
+    button.textContent = t("fuzz.runBtn");
     syncBusyControls();
   }
 }
@@ -1119,7 +1129,7 @@ function createFuzzTr(row) {
     if (color) td.style.color = color;
     tr.appendChild(td);
   });
-  tr.title = "点击查看该例数据包与 stderr";
+  tr.title = t("fuzz.rowTitle");
   tr.addEventListener("click", () => showCase(row.case));
   return tr;
 }
@@ -1133,14 +1143,14 @@ function renderFilteredFuzzTable() {
   if (nodePill) {
     if (state.graphNodeFilter) {
       nodePill.classList.remove("hidden");
-      nodePill.textContent = `节点筛选：${state.graphNodeFilter.replace(/^dyn:/, "")} ×`;
+      nodePill.textContent = t("fuzz.nodeFilter", { node: state.graphNodeFilter.replace(/^dyn:/, "") });
     } else {
       nodePill.classList.add("hidden");
     }
   }
   $("fuzzStatus").textContent = matched.length === state.fuzzResults.length
-    ? `共 ${state.fuzzResults.length} 例 · 点击行查看数据包与 stderr`
-    : `已筛选显示 ${matched.length} / ${state.fuzzResults.length} 例 · 点击行查看数据包`;
+    ? t("fuzz.statusAll", { n: state.fuzzResults.length })
+    : t("fuzz.statusFiltered", { m: matched.length, n: state.fuzzResults.length });
 }
 
 function addFuzzRow(row) {
@@ -1158,16 +1168,16 @@ function renderFuzz(results) {
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
-    toast("已复制", "ok");
+    toast(t("toast.copied"), "ok");
   } catch {
-    toast("复制失败，请手动选择文本", "bad");
+    toast(t("toast.copyFailed"), "bad");
   }
 }
 
 async function showCase(index) {
   const detail = $("caseDetail");
   detail.classList.remove("hidden");
-  detail.textContent = "读取中…";
+  detail.textContent = t("fuzz.caseLoading");
   try {
     const run = state.currentRun ? `?run=${encodeURIComponent(state.currentRun)}` : "";
     const [packets, stderr, trace] = await Promise.all([
@@ -1177,19 +1187,19 @@ async function showCase(index) {
     ]);
     const lines = (packets.packets || []).map((packet) =>
       `SETUP ${packet.setup}  ->  ${packet.response ? `ep${packet.endpoint} ${packet.response}` : "(no data)"}`);
-    const packetText = `== case ${index} 数据包 ==\n${lines.join("\n") || "(无控制传输)"}\n\n== stderr ==\n${stderr.text || "(空)"}`;
+    const packetText = `${t("fuzz.casePacketsHeader", { i: index })}\n${lines.join("\n") || t("fuzz.casePacketsEmpty")}\n\n== stderr ==\n${stderr.text || t("fuzz.caseStderrEmpty")}`;
     detail.textContent = packetText;
     const actions = document.createElement("div");
     actions.className = "case-actions";
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "small ghost";
-    copy.textContent = "复制数据包";
+    copy.textContent = t("fuzz.copyPackets");
     copy.addEventListener("click", () => copyText(packetText));
     const download = document.createElement("button");
     download.type = "button";
     download.className = "small ghost";
-    download.textContent = "下载 trace";
+    download.textContent = t("fuzz.downloadTrace");
     download.addEventListener("click", () => {
       const url = URL.createObjectURL(new Blob([trace.text || ""], { type: "application/jsonl" }));
       const link = document.createElement("a");
@@ -1201,7 +1211,7 @@ async function showCase(index) {
     const replayBtn = document.createElement("button");
     replayBtn.type = "button";
     replayBtn.className = "small";
-    replayBtn.textContent = "重放此例";
+    replayBtn.textContent = t("fuzz.replayCase");
     replayBtn.addEventListener("click", () => replayCase(index));
     actions.append(copy, download, replayBtn);
     detail.appendChild(actions);
@@ -1222,28 +1232,28 @@ function renderHostScan(items) {
   box.classList.remove("hidden");
   box.innerHTML = items.map((item) => {
     const cls = item.driver_active ? "active" : (item.supported ? "enum" : "none");
-    const tag = item.driver_active ? "驱动活跃" : (item.supported ? "已枚举" : "未响应");
+    const tag = item.driver_active ? t("fuzz.scan.active") : (item.supported ? t("fuzz.scan.enum") : t("fuzz.scan.none"));
     const clickable = ["hid", "msc", "cdc", "vendor"].includes(item.id);
     return clickable
-      ? `<button type="button" class="scan-chip ${cls}" data-scan-target="${escapeHtml(item.id)}" title="点击设为当前 Fuzz 目标">${escapeHtml(item.label)} · ${tag}</button>`
+      ? `<button type="button" class="scan-chip ${cls}" data-scan-target="${escapeHtml(item.id)}" title="${escapeHtml(t("fuzz.scanSetTarget"))}">${escapeHtml(item.label)} · ${tag}</button>`
       : `<span class="scan-chip ${cls}">${escapeHtml(item.label)} · ${tag}</span>`;
   }).join("");
 }
 
 async function runHostScan() {
   if (state.running || state.baselineBusy || state.verifyBusy) {
-    toast("当前有任务占用 CONTROL，请先停止任务再探测", "bad");
+    toast(t("toast.busyScan"), "bad");
     return;
   }
   const box = $("hostScanResult");
   if (box) {
     box.classList.remove("hidden");
-    box.innerHTML = '<span class="hint">正在依次探测 TARGET 主机支持的 USB 设备类（HID / MSC / CDC / Vendor）…</span>';
+    box.innerHTML = `<span class="hint">${t("fuzz.scanProbing")}</span>`;
   }
   try {
     const started = await api("/api/fuzz/scan", { port: requirePort() });
     renderState(started);
-    toast("主机 USB 类探测已启动（约 30 秒）", "ok");
+    toast(t("toast.scanStarted"), "ok");
   } catch (error) {
     toast(error.message, "bad");
   }
@@ -1251,18 +1261,18 @@ async function runHostScan() {
 
 async function resumeFuzz() {
   if (state.running || state.baselineBusy || state.verifyBusy) {
-    toast("当前有任务占用 CONTROL，请先停止任务", "bad");
+    toast(t("toast.busyResume"), "bad");
     return;
   }
   if (!state.currentRun) {
-    toast("请先在“历史运行”中选择要续跑的记录", "bad");
+    toast(t("toast.resumeSelect"), "bad");
     return;
   }
   try {
     const started = await api("/api/fuzz/resume", { port: requirePort(), run: state.currentRun });
     renderState(started);
     setFuzzSetupCollapsed(true);
-    toast(`已从 ${state.currentRun} 断点续跑`, "ok");
+    toast(t("toast.resumeFrom", { run: state.currentRun }), "ok");
   } catch (error) {
     toast(error.message, "bad");
   }
@@ -1270,7 +1280,7 @@ async function resumeFuzz() {
 
 async function replayCase(caseIdx) {
   if (state.running || state.baselineBusy || state.verifyBusy) {
-    toast("当前有任务占用 CONTROL，请先停止任务再重放", "bad");
+    toast(t("toast.busyReplay"), "bad");
     return;
   }
   try {
@@ -1280,7 +1290,7 @@ async function replayCase(caseIdx) {
       case: Number(caseIdx),
     });
     renderState(started);
-    toast(`已启动单条重放：case ${caseIdx}（可在“日志与请求”观察实时交互）`, "ok");
+    toast(t("toast.replayStarted", { case: caseIdx }), "ok");
   } catch (error) {
     toast(error.message, "bad");
   }
@@ -1296,7 +1306,7 @@ function syncRunActionButtons() {
 async function loadRuns() {
   const data = await api(`/api/fuzz/runs${state.currentProject ? "?project=" + encodeURIComponent(state.currentProject) : ""}`);
   const select = $("runSelect");
-  select.innerHTML = '<option value="">— 新一轮测试（空白待命）—</option>';
+  select.innerHTML = `<option value="">${t("fuzz.runNewOption")}</option>`;
   for (const run of data.runs || []) {
     const option = document.createElement("option");
     option.value = run.id;
@@ -1320,22 +1330,22 @@ function syncFuzzHistoricalBanner(results) {
   if (state.running && state.activeRunId && state.activeRunId === state.currentRun) return;
   const n = (results || []).length;
   if (!state.currentRun || !n) {
-    $("fuzzLive").textContent = "就绪 · 尚无运行记录";
+    $("fuzzLive").textContent = t("fuzz.liveReady");
     $("fuzzLive").className = "badge";
     $("fuzzProgressBar").style.width = "0%";
     state.activeGraphNode = null;
-    state.activeGraphLabel = "空闲";
+    state.activeGraphLabel = t("top.job.idle");
     return;
   }
   const hasDead = results.some((r) => r.host_alive === false && r.wedge !== "host-suspended");
   const hasSusp = results.some((r) => r.wedge === "host-suspended");
   $("fuzzLive").textContent = hasDead
-    ? `历史运行 · 共 ${n} 例（含异常）`
-    : (hasSusp ? `历史运行 · 共 ${n} 例（曾休眠暂停）` : `历史运行 · 共 ${n} 例`);
+    ? t("fuzz.liveHistoryAnomaly", { n })
+    : (hasSusp ? t("fuzz.liveHistorySusp", { n }) : t("fuzz.liveHistory", { n }));
   $("fuzzLive").className = `badge ${hasDead ? "bad" : (hasSusp ? "warn" : "")}`.trim();
   $("fuzzProgressBar").style.width = "100%";
   state.activeGraphNode = null;
-  state.activeGraphLabel = "历史查看";
+  state.activeGraphLabel = t("fuzz.graphHistory");
 }
 
 async function loadFuzz() {
@@ -1394,9 +1404,9 @@ function renderKittyReport(data) {
     verdictEl.classList.remove("hidden");
 
     const s = st.stats || {};
-    $("repKpiTotal").textContent = `${s.total_cases ?? 0} 例 (${s.pass_rate_pct ?? 0}% 枚举)`;
-    $("repKpiCov").textContent = `${s.targets_covered ?? 0} 目标 / ${s.fields_covered ?? 0} 字段`;
-    $("repKpiCrash").textContent = `${s.crashes ?? 0} Crash / ${s.wedged ?? 0} 异常签名`;
+    $("repKpiTotal").textContent = t("rep.kpiTotalVal", { n: s.total_cases ?? 0, pct: s.pass_rate_pct ?? 0 });
+    $("repKpiCov").textContent = t("rep.kpiCovVal", { t: s.targets_covered ?? 0, f: s.fields_covered ?? 0 });
+    $("repKpiCrash").textContent = t("rep.kpiCrashVal", { c: s.crashes ?? 0, w: s.wedged ?? 0 });
     $("repKpiLat").textContent = s.latency_avg_ms != null
       ? `${s.latency_min_ms} / ${s.latency_avg_ms} / ${s.latency_max_ms} ms`
       : "—";
@@ -1432,7 +1442,7 @@ async function loadReport(force = false) {
       ? await api("/api/fuzz/report", { run: state.currentRun })
       : await api(`/api/fuzz/report${runQuery()}`);
     renderKittyReport(data);
-    if (force) toast(`项目报告已生成：${data.path}`, "ok");
+    if (force) toast(t("msg.reportGenerated", { path: data.path }), "ok");
   } catch (error) {
     renderKittyReport(null);
     if (force) toast(error.message, "bad");
@@ -1450,26 +1460,26 @@ function renderState(snapshot) {
     card.classList.toggle("is-running", Boolean(snapshot.running && job && job.device === card.dataset.cardDevice));
   });
   if (!job) {
-    setJobBadge("空闲");
-    $("jobState").textContent = "无任务。";
+    setJobBadge(t("top.job.idle"));
+    $("jobState").textContent = t("dev.jobState.empty");
     updateOverviewJob(null, false);
     return;
   }
-  const label = job.kind === "fuzz" ? "Fuzz" : (job.device || "仿真");
+  const label = job.kind === "fuzz" ? "Fuzz" : (job.device || t("job.emulation"));
   if (snapshot.running) {
-    setJobBadge(`运行中 · ${label} @ ${job.port}`, "ok");
+    setJobBadge(t("job.runningAt", { label, port: job.port }), "ok");
   } else {
     const ok = job.returncode === 0;
-    setJobBadge(`已结束 · ${label} · rc=${job.returncode}`, ok ? "" : "bad");
+    setJobBadge(t("job.endedRc", { label, rc: job.returncode }), ok ? "" : "bad");
     if (job.kind === "fuzz" && wasRunningFuzz && (!job.run_id || job.run_id === state.currentRun)) {
       state.activeGraphNode = null;
-      state.activeGraphLabel = ok ? "已完成" : "已结束";
+      state.activeGraphLabel = ok ? t("fuzz.graphDone") : t("fuzz.graphEnded");
       if (ok) {
         $("fuzzProgressBar").style.width = "100%";
-        $("fuzzLive").textContent = `本轮已完成 · 共 ${(job.results || state.fuzzResults || []).length} 例`;
+        $("fuzzLive").textContent = t("fuzz.liveRoundDone", { n: (job.results || state.fuzzResults || []).length });
         $("fuzzLive").className = "badge ok";
-      } else if (!$("fuzzLive").textContent.startsWith("已中止")) {
-        $("fuzzLive").textContent = `已停止 (rc=${job.returncode})`;
+      } else if (!$("fuzzLive").textContent.startsWith(t("fuzz.liveAbortedPrefix"))) {
+        $("fuzzLive").textContent = t("fuzz.liveStopped", { rc: job.returncode });
         $("fuzzLive").className = "badge warn";
       }
       setFuzzSetupCollapsed(false);
@@ -1485,31 +1495,31 @@ function renderState(snapshot) {
 
 function updateOverviewJob(job, running) {
   if (!job) {
-    $("overviewJob").textContent = "空闲";
-    $("overviewJobDetail").textContent = "没有正在运行的仿真或 Fuzz";
+    $("overviewJob").textContent = t("top.job.idle");
+    $("overviewJobDetail").textContent = t("ov.metric.job.hint");
     return;
   }
-  const label = job.kind === "fuzz" ? "Fuzz" : (job.device || "设备仿真");
-  $("overviewJob").textContent = running ? `${label} 运行中` : `${label} 已结束`;
-  $("overviewJobDetail").textContent = `${job.port || "-"} · rc=${job.returncode ?? "运行中"}`;
+  const label = job.kind === "fuzz" ? "Fuzz" : (job.device || t("dev.title"));
+  $("overviewJob").textContent = running ? t("ov.jobRunning", { label }) : t("ov.jobEnded", { label });
+  $("overviewJobDetail").textContent = `${job.port || "-"} · rc=${job.returncode ?? t("state.running")}`;
 }
 
 function updateOverviewRun(runs) {
   state.overviewRuns = runs;
   const run = runs[0];
-  $("overviewRun").textContent = run ? run.id : "暂无";
-  $("overviewRunDetail").textContent = run ? `${run.mode || "legacy"}/${run.base || "-"} · crash ${run.crashes || 0}` : "完成一次 Fuzz 后显示";
+  $("overviewRun").textContent = run ? run.id : t("ov.metric.run.none");
+  $("overviewRunDetail").textContent = run ? `${run.mode || "legacy"}/${run.base || "-"} · crash ${run.crashes || 0}` : t("ov.metric.run.hint");
   const list = $("overviewRunsList");
   list.innerHTML = "";
   if (!runs.length) {
-    list.innerHTML = '<div class="empty">还没有运行记录。</div>';
+    list.innerHTML = `<div class="empty">${t("ov.recent.empty")}</div>`;
     return;
   }
   for (const item of runs.slice(0, 5)) {
     const node = document.createElement("button");
     node.type = "button";
     node.className = "run-item";
-    node.innerHTML = `<span><strong>${escapeHtml(item.id)}</strong><small>${escapeHtml(item.mode || "legacy")}/${escapeHtml(item.base || "-")} · ${item.crashes || 0} crash</small></span><span class="badge ${item.crashes ? "bad" : ""}">${item.crashes ? "有异常" : "已完成"}</span>`;
+    node.innerHTML = `<span><strong>${escapeHtml(item.id)}</strong><small>${escapeHtml(item.mode || "legacy")}/${escapeHtml(item.base || "-")} · ${item.crashes || 0} crash</small></span><span class="badge ${item.crashes ? "bad" : ""}">${item.crashes ? t("ov.runAnomaly") : t("fuzz.graphDone")}</span>`;
     node.addEventListener("click", () => {
       state.currentProject = item.project || state.currentProject;
       state.currentRun = item.id;
@@ -1526,8 +1536,8 @@ async function loadOverview() {
   renderState(snapshot);
   updateOverviewRun(runs.runs || []);
   const configured = !!(config.base_url && config.model);
-  $("overviewAgent").textContent = configured ? config.model : "未配置";
-  $("overviewAgentDetail").textContent = configured ? "OpenAI 兼容接口已配置" : "配置模型后启用真实对话";
+  $("overviewAgent").textContent = configured ? config.model : t("ov.metric.agent.none");
+  $("overviewAgentDetail").textContent = configured ? t("ov.agentConfigured") : t("ov.agentUnconfigured");
 }
 
 function streamArrays() {
@@ -1554,7 +1564,7 @@ function appendLine(kind, text, className) {
   node.appendChild(div);
   while (node.childElementCount > MAX_NODES) node.removeChild(node.firstChild);
   node.scrollTop = node.scrollHeight;
-  $("streamCount").textContent = `${array.length} 条`;
+  $("streamCount").textContent = t("logs.countN", { n: array.length });
 }
 
 function beginLogJob(jobId) {
@@ -1582,7 +1592,7 @@ function rebuildStream() {
     node.appendChild(div);
   }
   node.scrollTop = node.scrollHeight;
-  $("streamCount").textContent = `${array.length} 条`;
+  $("streamCount").textContent = t("logs.countN", { n: array.length });
 }
 
 function traceClass(event) {
@@ -1618,10 +1628,12 @@ function upsertLiveGraphCase(caseItem) {
 }
 
 function connectEvents() {
-  const source = new EventSource("/api/events");
+  // EventSource 无法设置请求头，改用查询参数传语言，供后端按语言返回事件文案。
+  const lang = (typeof window !== "undefined" && window.FD21C_I18N) ? window.FD21C_I18N.lang : "zh";
+  const source = new EventSource("/api/events?lang=" + encodeURIComponent(lang));
   const badge = $("sseStatus");
-  source.onopen = () => { badge.textContent = "事件流已连接"; badge.className = "badge ok"; };
-  source.onerror = () => { badge.textContent = "事件流断开，重连中…"; badge.className = "badge bad"; };
+  source.onopen = () => { badge.textContent = t("top.sse.connected"); badge.className = "badge ok"; };
+  source.onerror = () => { badge.textContent = t("top.sse.disconnected"); badge.className = "badge bad"; };
   source.addEventListener("state", (event) => renderState(JSON.parse(event.data)));
   source.addEventListener("log", (event) => {
     const data = JSON.parse(event.data);
@@ -1663,7 +1675,7 @@ function connectEvents() {
       if (!Array.from(select.options).some((option) => option.value === data.run)) {
         const option = document.createElement("option");
         option.value = data.run;
-        option.textContent = `${data.run} · 运行中`;
+        option.textContent = `${data.run} · ${t("state.running")}`;
         select.prepend(option);
       }
       select.value = data.run;
@@ -1674,7 +1686,7 @@ function connectEvents() {
     $("fuzzLive").textContent = `case ${data.case + 1}/${data.total} · ${data.mutation}${extra}`;
     $("fuzzLive").className = "badge ok";
     $("fuzzProgressBar").style.width = `${Math.max(3, (data.case + 1) / data.total * 100)}%`;
-    $("fuzzStatus").textContent = `正在运行第 ${data.case + 1}/${data.total} 例`;
+    $("fuzzStatus").textContent = t("fuzz.statusRunning", { cur: data.case + 1, total: data.total });
     const treeIds = collectTreeIds(state.graphData?.tree);
     const parentId = resolveGraphNode({ target: data.target, name: data.mutation }, treeIds);
     state.activeGraphNode = resolveGraphFieldNode({ target: data.target, field: data.field, name: data.mutation }, parentId);
@@ -1686,7 +1698,7 @@ function connectEvents() {
   });
   source.addEventListener("case_end", (event) => {
     const data = JSON.parse(event.data);
-    $("fuzzLive").textContent = `case ${data.case + 1} 结束 · configured=${data.configured} · wedge=${data.wedge || "无"}`;
+    $("fuzzLive").textContent = t("fuzz.liveCaseEnd", { case: data.case + 1, configured: data.configured, wedge: data.wedge || t("common.none") });
     $("fuzzLive").className = `badge ${data.wedge ? "bad" : ""}`;
     if (!data.run || data.run === state.currentRun) {
       state.activeGraphNode = null;
@@ -1710,10 +1722,10 @@ function connectEvents() {
   source.addEventListener("run_aborted", (event) => {
     const data = JSON.parse(event.data);
     if (data.run && data.run !== state.currentRun) return;
-    $("fuzzLive").textContent = `已中止：${data.reason}`;
+    $("fuzzLive").textContent = t("fuzz.liveAborted", { reason: data.reason });
     $("fuzzLive").className = "badge warn";
     state.activeGraphNode = null;
-    state.activeGraphLabel = "已中止";
+    state.activeGraphLabel = t("fuzz.graphAborted");
     setFuzzSetupCollapsed(false);
     if (state.graphData) renderGraph(state.graphData);
     toast(data.reason, "bad");
@@ -1726,7 +1738,7 @@ function connectEvents() {
       state.graphData.crashes = [...(state.graphData.crashes || []), data];
       renderGraph(state.graphData);
     }
-    toast("检测到 crash/停摆信号", "bad");
+    toast(t("toast.crashDetected"), "bad");
   });
   source.addEventListener("scan_start", () => {
     state.scanItems = [];
@@ -1741,7 +1753,7 @@ function connectEvents() {
     const data = JSON.parse(event.data);
     state.scanItems = data.results || state.scanItems || [];
     renderHostScan(state.scanItems);
-    toast("主机 USB 类探测完成，点击绿色芯片可直接设为测试目标", "ok");
+    toast(t("toast.scanDone"), "ok");
   });
   for (const evName of ["auto_start", "auto_loop", "auto_step", "auto_done"]) {
     source.addEventListener(evName, (event) => {
@@ -1750,9 +1762,9 @@ function connectEvents() {
   }
   source.addEventListener("report", (event) => {
     const payload = JSON.parse(event.data);
-    $("fuzzStatus").textContent = `项目报告已生成：${payload.path}`;
+    $("fuzzStatus").textContent = t("msg.reportGenerated", { path: payload.path });
     state.activeGraphNode = null;
-    state.activeGraphLabel = "已完成";
+    state.activeGraphLabel = t("fuzz.graphDone");
     if (state.graphData) renderGraph(state.graphData);
     loadOverview().catch(() => {});
     if (state.view === "reports") loadReport(false).catch(() => {});
@@ -1767,7 +1779,7 @@ function renderCrashes(list, prepend) {
   const box = $("crashList");
   if (!prepend) box.innerHTML = "";
   if (!list.length && !prepend) {
-    box.innerHTML = '<div class="empty">当前运行没有 Crash 登记（完整执行摘要与覆盖率见下方项目报告）。</div>';
+    box.innerHTML = `<div class="empty">${t("rep.crashEmpty")}</div>`;
     return;
   }
   for (const crash of list) {
@@ -1783,11 +1795,11 @@ function renderCrashes(list, prepend) {
     row.className = "row";
     const replay = document.createElement("div");
     replay.className = "hint grow";
-    replay.textContent = `重放：${crash.replay || "见 report.md"}`;
+    replay.textContent = t("rep.crashReplay", { cmd: crash.replay || t("rep.seeReport") });
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "small";
-    btn.textContent = "一键重放此例";
+    btn.textContent = t("rep.replayOneClick");
     btn.addEventListener("click", () => replayCase(crash.case));
     row.append(replay, btn);
     card.append(title, detail, row);
@@ -1840,10 +1852,10 @@ function renderGraph(data) {
   if ($("kpiCases")) $("kpiCases").textContent = String(cases.length);
   if ($("kpiNodes")) $("kpiNodes").textContent = String(coveredParents.size);
   if ($("kpiFields")) $("kpiFields").textContent = String(coveredFields.size);
-  if ($("kpiActive")) $("kpiActive").textContent = state.activeGraphLabel || (state.running ? "执行中" : "空闲");
+  if ($("kpiActive")) $("kpiActive").textContent = state.activeGraphLabel || (state.running ? t("fuzz.legend.running") : t("top.job.idle"));
 
   if (!data.tree && !cases.length) {
-    $("graphTree").innerHTML = '<div class="empty">尚无图谱数据。</div>';
+    $("graphTree").innerHTML = `<div class="empty">${t("fuzz.graphNoData")}</div>`;
     $("graphBars").innerHTML = "";
     $("graphTimeline").innerHTML = "";
     return;
@@ -1882,7 +1894,7 @@ function renderGraph(data) {
     const trimmedLabel = labelText.length > 25 ? `${labelText.slice(0, 24)}…` : labelText;
     const fill = isSelected ? "#243548" : (node.isField ? "#131b26" : "#1b2430");
     svg += `<g class="graph-node${isActive ? " active" : ""}" data-node="${escapeHtml(node.id)}">`
-      + `<title>${escapeHtml(labelText)} — 点击按该节点筛选结果表</title>`
+      + `<title>${escapeHtml(t("fuzz.graphNodeTitle", { label: labelText }))}</title>`
       + `<rect x="${x}" y="${y}" width="175" height="26" rx="6" fill="${fill}" stroke="${color}" stroke-width="${strokeWidth}"/>`
       + `<text x="${x + 8}" y="${y + 17}" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">${escapeHtml(trimmedLabel)}</text></g>`;
   };
@@ -1903,26 +1915,26 @@ function renderGraph(data) {
   $("graphBars").innerHTML = Object.entries(targets).map(([name, target]) => {
     const total = target.ok + target.reject + target.crash || 1;
     return `<div class="row"><span class="hint" style="width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(name)}">${escapeHtml(name)}</span><div style="flex:1;display:flex;height:12px;border-radius:4px;overflow:hidden"><div style="width:${target.ok / total * 100}%;background:#3fb950"></div><div style="width:${target.reject / total * 100}%;background:#d29922"></div><div style="width:${target.crash / total * 100}%;background:#f85149"></div></div><span class="hint">${target.ok}/${target.reject}/${target.crash}</span></div>`;
-  }).join("") || '<div class="hint">运行 Fuzz 后此处会随每例实时更新覆盖进度</div>';
+  }).join("") || `<div class="hint">${t("fuzz.graphBarsEmpty")}</div>`;
 
-  $("graphTimeline").innerHTML = '<div class="hint">逐例时间线（点击任意方块直达数据包）</div><div class="row" style="margin-top:6px;flex-wrap:wrap;gap:4px">'
+  $("graphTimeline").innerHTML = `<div class="hint">${t("fuzz.graphTimeline")}</div><div class="row" style="margin-top:6px;flex-wrap:wrap;gap:4px">`
     + cases.map((item) => {
       const color = (crashCases.has(item.case) || (item.alive === false && item.wedge !== "host-suspended")) ? "#f85149"
         : item.wedge ? "#d29922" : item.configured ? "#3fb950" : "#3a4553";
-      return `<button type="button" class="timeline-cell" data-case="${item.case}" title="case ${item.case} · ${escapeHtml(item.name || "")}（点击查看数据包）" style="background:${color}"></button>`;
+      return `<button type="button" class="timeline-cell" data-case="${item.case}" title="${escapeHtml(t("fuzz.timelineCellTitle", { case: item.case, name: item.name || "" }))}" style="background:${color}"></button>`;
     }).join("") + "</div>";
 }
 
 async function loadGraph() {
   if (!state.currentRun) {
     state.graphData = null;
-    $("graphTree").innerHTML = '<div class="empty">空白待命：点击「开始新一轮 Fuzz」实时生成图谱，或在上方选择一条历史运行回看。</div>';
+    $("graphTree").innerHTML = `<div class="empty">${t("fuzz.graphIdle")}</div>`;
     $("graphBars").innerHTML = "";
     $("graphTimeline").innerHTML = "";
     if ($("kpiCases")) $("kpiCases").textContent = "0";
     if ($("kpiNodes")) $("kpiNodes").textContent = "0";
     if ($("kpiFields")) $("kpiFields").textContent = "0";
-    if ($("kpiActive")) $("kpiActive").textContent = "空闲";
+    if ($("kpiActive")) $("kpiActive").textContent = t("top.job.idle");
     return;
   }
   const runParam = state.currentRun ? `&run=${encodeURIComponent(state.currentRun)}` : "";
@@ -1934,12 +1946,12 @@ async function loadAgentConfig() {
   const config = await api("/api/agent/config");
   $("agentBaseUrl").value = config.base_url || "";
   $("agentModel").value = config.model || "";
-  $("agentKey").placeholder = config.has_key ? "已保存（留空不改）" : "仅存本机 agent.json";
+  $("agentKey").placeholder = config.has_key ? t("agent.keySaved") : t("agent.config.keyPlaceholder");
   const configured = !!(config.base_url && config.model);
-  $("agentStatus").textContent = configured ? "provider 已配置" : "未配置 provider";
+  $("agentStatus").textContent = configured ? t("agent.providerConfigured") : t("agent.providerUnconfigured");
   $("agentOffline").classList.toggle("hidden", configured);
-  $("overviewAgent").textContent = configured ? config.model : "未配置";
-  $("overviewAgentDetail").textContent = configured ? "OpenAI 兼容接口已配置" : "配置模型后启用真实对话";
+  $("overviewAgent").textContent = configured ? config.model : t("ov.metric.agent.none");
+  $("overviewAgentDetail").textContent = configured ? t("ov.agentConfigured") : t("ov.agentUnconfigured");
 }
 
 function resetAgentBusy() {
@@ -1959,7 +1971,10 @@ function agentAppend(role, text) {
   item.className = `msg ${role}`;
   const who = document.createElement("span");
   who.className = "who";
-  who.textContent = { user: "你", assistant: "Agent", tool: "工具调用", toolresult: "工具结果", error: "错误", plan: "计划" }[role] || role;
+  who.textContent = {
+    user: t("agent.role.user"), assistant: t("agent.role.assistant"), tool: t("agent.role.tool"),
+    toolresult: t("agent.role.toolresult"), error: t("agent.role.error"), plan: t("agent.role.plan"),
+  }[role] || role;
   const body = document.createElement("div");
   body.className = "msg-body";
   if (role === "tool" || role === "toolresult") {
@@ -2024,7 +2039,7 @@ function wire() {
     if (!state.usb2shell.hex) return;
     try {
       await navigator.clipboard.writeText(state.usb2shell.hex);
-      toast("已复制泄露 hex", "ok");
+      toast(t("toast.copiedHex"), "ok");
     } catch (error) {
       toast(error.message, "bad");
     }
@@ -2146,7 +2161,7 @@ function wire() {
       loadFuzz();
       loadGraph().catch(() => {});
       loadCrashes().catch(() => {});
-      toast("项目已创建；下一步录制基线", "ok");
+      toast(t("toast.projectCreated"), "ok");
       setFuzzStep(2);
     } catch (error) {
       toast(error.message, "bad");
@@ -2172,13 +2187,13 @@ function wire() {
       item.enabled = item.fuzzable !== false && item.stage !== "device_descriptor";
     });
     renderStageEditor();
-    toast("已勾选类/业务层阶段（跳过基础 device_descriptor），点击“保存 Stage”生效", "ok");
+    toast(t("toast.stageClassOnly"), "ok");
   });
   $("stageAddBtn")?.addEventListener("click", () => {
     if (state.stageJsonMode) {
       try { state.stageList = JSON.parse($("stageJsonArea").value); } catch { /* ignore */ }
       state.stageJsonMode = false;
-      $("stageModeToggle").textContent = "切换 JSON 源码";
+      $("stageModeToggle").textContent = t("fuzz.stage.jsonToggle");
     }
     state.stageList.push({ stage: "device_descriptor", occ: 1, enabled: true, fuzzable: true, fields: [] });
     renderStageEditor();
@@ -2189,12 +2204,12 @@ function wire() {
         const parsed = JSON.parse($("stageJsonArea").value);
         if (Array.isArray(parsed)) state.stageList = parsed;
       } catch (e) {
-        toast(`JSON 解析失败：${e.message}`, "bad");
+        toast(t("msg.jsonParseFailed", { msg: e.message }), "bad");
         return;
       }
     }
     state.stageJsonMode = !state.stageJsonMode;
-    $("stageModeToggle").textContent = state.stageJsonMode ? "切换表格视图" : "切换 JSON 源码";
+    $("stageModeToggle").textContent = state.stageJsonMode ? t("fuzz.stage.tableToggle") : t("fuzz.stage.jsonToggle");
     renderStageEditor();
   });
   $("stageSaveBtn")?.addEventListener("click", () => saveProjectStages().catch((error) => toast(error.message, "bad")));
@@ -2227,10 +2242,10 @@ function wire() {
   });
   $("deleteRun")?.addEventListener("click", async () => {
     if (!state.currentRun || state.currentRun === "legacy") return;
-    if (!window.confirm(`确定彻底删除历史运行「${state.currentRun}」吗？`)) return;
+    if (!window.confirm(t("fuzz.confirmDeleteRun", { run: state.currentRun }))) return;
     try {
       await api("/api/fuzz/runs/delete", { run: state.currentRun });
-      toast(`已删除历史运行：${state.currentRun}`, "ok");
+      toast(t("toast.runDeleted", { run: state.currentRun }), "ok");
       state.currentRun = null;
       await loadRuns();
       await loadFuzz();
@@ -2246,7 +2261,7 @@ function wire() {
   $("genReport")?.addEventListener("click", () => loadReport(true));
   $("toggleRawReport")?.addEventListener("click", () => {
     state.reportRawMode = !state.reportRawMode;
-    $("toggleRawReport").textContent = state.reportRawMode ? "渲染视图" : "源码视图";
+    $("toggleRawReport").textContent = state.reportRawMode ? t("rep.renderedView") : t("rep.rawView");
     if (state.lastReportData) renderKittyReport(state.lastReportData);
   });
   $("downloadReportMd")?.addEventListener("click", () => {
@@ -2278,7 +2293,7 @@ function wire() {
       await api("/api/agent/config", body);
       $("agentKey").value = "";
       await loadAgentConfig();
-      toast("Agent 配置已保存", "ok");
+      toast(t("toast.agentSaved"), "ok");
     } catch (error) {
       toast(error.message, "bad");
     }
@@ -2299,7 +2314,7 @@ function wire() {
   $("agentStop").addEventListener("click", async () => {
     try {
       await api("/api/agent/stop", {});
-      toast("已发送停止指令", "");
+      toast(t("toast.stopSent"), "");
     } catch (error) {
       toast(error.message, "bad");
     } finally {
@@ -2309,14 +2324,14 @@ function wire() {
   $("agentReset")?.addEventListener("click", async () => {
     try {
       await api("/api/agent/reset", {});
-      $("agentChat").innerHTML = '<div class="chat-empty"><strong>已开启新对话</strong><span>服务端历史上下文已重置。</span></div>';
-      toast("已重置 Agent 对话上下文", "ok");
+      $("agentChat").innerHTML = `<div class="chat-empty"><strong>${t("agent.newConvTitle")}</strong><span>${t("agent.newConvBody")}</span></div>`;
+      toast(t("toast.agentReset"), "ok");
     } catch (error) {
       toast(error.message, "bad");
     }
   });
   $("agentClear").addEventListener("click", () => {
-    $("agentChat").innerHTML = '<div class="chat-empty"><strong>显示已清空</strong><span>服务端对话上下文仍保留；如需彻底重来请点“新开对话”。</span></div>';
+    $("agentChat").innerHTML = `<div class="chat-empty"><strong>${t("agent.clearedTitle")}</strong><span>${t("agent.clearedBody")}</span></div>`;
   });
 
   document.querySelectorAll(".tabs button").forEach((button) => {
@@ -2334,7 +2349,7 @@ function wire() {
   });
   $("pauseStream").addEventListener("click", () => {
     state.paused = !state.paused;
-    $("pauseStream").textContent = state.paused ? "继续" : "暂停";
+    $("pauseStream").textContent = state.paused ? t("common.resume") : t("common.pause");
     if (!state.paused) rebuildStream();
   });
   $("clearStream").addEventListener("click", () => {
@@ -2353,8 +2368,33 @@ function wire() {
   });
 }
 
+// Re-render the breadcrumb and the currently-visible view's dynamic text when the
+// UI language changes. Static DOM (data-i18n) is re-translated by the runtime itself;
+// here we only refresh what app.js renders imperatively, re-deriving from cached state.
+function rerenderDynamic() {
+  if (typeof document === "undefined") return;
+  $("crumb").textContent = `${t("crumb.console")} / ${t("nav.view." + state.view)}`;
+  updatePortHint(state.port);
+  if (state.view === "overview") {
+    updateReportContext();
+    updateOverviewRun(state.overviewRuns || []);
+  } else if (state.view === "fuzz") {
+    renderFilteredFuzzTable();
+    if ($("stageEditorPanel") && !$("stageEditorPanel").classList.contains("hidden")) renderStageEditor();
+    if (state.graphData) renderGraph(state.graphData);
+  } else if (state.view === "reports") {
+    updateReportContext();
+    renderKittyReport(state.lastReportData);
+  } else if (state.view === "logs") {
+    rebuildStream();
+  }
+}
+
 async function boot() {
   wire();
+  if (typeof window !== "undefined" && window.FD21C_I18N) {
+    window.FD21C_I18N.onChange(() => rerenderDynamic());
+  }
   const initialView = location.hash.slice(1) || "overview";
   switchView(initialView, { skipLoad: true });
   connectEvents();

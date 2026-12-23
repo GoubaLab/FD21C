@@ -1,5 +1,7 @@
 # 硬件边界、控制协议与 FAQ
 
+> **语言 / Language:** 中文 · [English](protocol_and_faq.en.md)
+
 ## 控制协议与固件分区
 
 - **双区 IAP 布局**：

@@ -1,19 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="session" content="__SESSION__"><title>FD21C · 开箱自检</title><link rel="stylesheet" href="./home.css"><script defer src="./home.js"></script></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="session" content="__SESSION__"><title data-i18n="doc.title">FD21C · 开箱自检</title><link rel="stylesheet" href="./home.css"><script defer src="./i18n.js"></script><script defer src="./home.js"></script></head>
 <body><main>
-<header><b>FD21C <i> / </i> RevC4.6</b><span>本机工具台　·　量产配套 8f2aa03c</span></header>
-<section class="hero"><div><small>01　/　接线</small><h1>第一次，只接左口。</h1>
-<p>顶面朝上，把两颗按键摆在右上角。<b>左口 CONTROL</b> 接电脑。右口 TARGET 先留空，两颗键都不用按。</p>
-<p class="tip"><b>刚才误进了 ISP？</b> 还没擦写就松开 BOOT，轻按一次最右边的 RESET。等 3 秒，再做下方自检。写入中请保持连接。</p></div>
-<a href="assets/map.svg" target="_blank" rel="noopener"><img src="assets/map.svg" alt="左口 CONTROL，右口 TARGET，左键 BOOT，右键 RESET。点开大图"></a></section>
-<section class="tool"><div><small>02　/　CONTROL</small><h2>检查这块板</h2><p>选择插入左口后新增的 CH341 串口。只接一块板，先关闭其他串口工具。</p>
-<div class="row"><select id="ports" aria-label="CONTROL 串口"><option value="">请选择串口</option></select><button id="refresh">刷新串口</button></div>
-<div class="row"><button class="go" id="check">开箱自检</button><button id="blink">闪灯找板</button><button id="recover">恢复链路</button></div>
-<p class="muted">“恢复链路”会静默等待 5.25 秒，不写固件。闪灯会让右下角 ACT 闪三次。</p>
-</div><div class="result" aria-live="polite"><div class="row"><b id="result">等待检查</b><button id="save" disabled>导出脱敏结果</button></div><p id="note">自检会读取板型、版本、时钟、UID 末四位，并执行三次回环检查。</p><pre id="metrics"></pre></div></section>
+<header><b>FD21C <i> / </i> RevC4.6</b><span data-i18n="header.sub">本机工具台　·　量产配套 8f2aa03c</span>
+<div id="lang-switch" role="group" aria-label="Language / 语言"><button id="lang-zh" type="button" data-i18n-toggle="zh">中文</button><button id="lang-en" type="button" data-i18n-toggle="en">EN</button></div></header>
+<section class="hero"><div><small data-i18n="hero.step">01　/　接线</small><h1 data-i18n="hero.h1">第一次，只接左口。</h1>
+<p data-i18n-html="hero.p">顶面朝上，把两颗按键摆在右上角。<b>左口 CONTROL</b> 接电脑。右口 TARGET 先留空，两颗键都不用按。</p>
+<p class="tip" data-i18n-html="hero.tip"><b>刚才误进了 ISP？</b> 还没擦写就松开 BOOT，轻按一次最右边的 RESET。等 3 秒，再做下方自检。写入中请保持连接。</p></div>
+<a href="assets/map.svg" target="_blank" rel="noopener"><img src="assets/map.svg" data-i18n-attr="alt:hero.imgAlt" alt="左口 CONTROL，右口 TARGET，左键 BOOT，右键 RESET。点开大图"></a></section>
+<section class="tool"><div><small data-i18n="s2.step">02　/　CONTROL</small><h2 data-i18n="s2.h2">检查这块板</h2><p data-i18n="s2.p">选择插入左口后新增的 CH341 串口。只接一块板，先关闭其他串口工具。</p>
+<div class="row"><select id="ports" data-i18n-attr="aria-label:ports.ariaLabel" aria-label="CONTROL 串口"><option value="" data-i18n="ports.placeholder">请选择串口</option></select><button id="refresh" data-i18n="btn.refresh">刷新串口</button></div>
+<div class="row"><button class="go" id="check" data-i18n="btn.check">开箱自检</button><button id="blink" data-i18n="btn.blink">闪灯找板</button><button id="recover" data-i18n="btn.recover">恢复链路</button></div>
+<p class="muted" data-i18n="s2.muted">“恢复链路”会静默等待 5.25 秒，不写固件。闪灯会让右下角 ACT 闪三次。</p>
+</div><div class="result" aria-live="polite"><div class="row"><b id="result" data-i18n="result.waiting">等待检查</b><button id="save" disabled data-i18n="btn.save">导出脱敏结果</button></div><p id="note" data-i18n="note.default">自检会读取板型、版本、时钟、UID 末四位，并执行三次回环检查。</p><pre id="metrics"></pre></div></section>
 <div class="lower">
-<section><small>03　/　TARGET</small><h2>让测试电脑发现设备</h2><p>先通过自检，再把右口接到授权测试电脑。按下方按钮后，板子将用 20 秒演示 USB 枚举。请看系统的 USB 设备列表，结束后回看结果。</p><label><input id="allow" type="checkbox"> 我已确认接的是授权测试主机。</label><div class="row"><button id="demo" class="go" disabled>启动枚举演示</button><button id="stop" disabled>提前停止</button></div><p class="muted">只响应基本设备识别。无键盘输入，不挂载磁盘。完成后自动断开模拟设备。</p></section>
-<section><small>04　/　排查</small><h2>暂时没有响应？</h2>
-<details open><summary>列表为空或端口打不开</summary><p>换可传数据的 USB 线、直连电脑。若没有串口，按需安装 <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">Windows 驱动</a> 或 <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html" target="_blank" rel="noopener">macOS 驱动</a>。有串口仍超时，再试恢复链路。</p></details>
-<details id="rescue"><summary>升级中断或确认需要重装</summary><p>应用损坏可先选 CONTROL 单线升级。引导程序损坏才需要双线救援。两线接同一电脑，再按图操作。切勿在写入中复位。</p><img src="assets/keys.svg" alt="按住 BOOT，再按下 RESET，先松 RESET，再松 BOOT。"><a class="link" href="./flash/">打开固件工具 →</a></details>
-</section></div><footer>FD21C　/　USB Full Speed　　·　　点击设备操作才会打开串口。请勿同时打开多个工具。</footer>
+<section><small data-i18n="s3.step">03　/　TARGET</small><h2 data-i18n="s3.h2">让测试电脑发现设备</h2><p data-i18n="s3.p">先通过自检，再把右口接到授权测试电脑。按下方按钮后，板子将用 20 秒演示 USB 枚举。请看系统的 USB 设备列表，结束后回看结果。</p><label><input id="allow" type="checkbox"> <span data-i18n="s3.allow">我已确认接的是授权测试主机。</span></label><div class="row"><button id="demo" class="go" disabled data-i18n="btn.demo">启动枚举演示</button><button id="stop" disabled data-i18n="btn.stop">提前停止</button></div><p class="muted" data-i18n="s3.muted">只响应基本设备识别。无键盘输入，不挂载磁盘。完成后自动断开模拟设备。</p></section>
+<section><small data-i18n="s4.step">04　/　排查</small><h2 data-i18n="s4.h2">暂时没有响应？</h2>
+<details open><summary data-i18n="s4.d1.sum">列表为空或端口打不开</summary><p data-i18n-html="s4.d1.body">换可传数据的 USB 线、直连电脑。若没有串口，按需安装 <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">Windows 驱动</a> 或 <a href="https://www.wch-ic.com/downloads/CH341SER_MAC_ZIP.html" target="_blank" rel="noopener">macOS 驱动</a>。有串口仍超时，再试恢复链路。</p></details>
+<details id="rescue"><summary data-i18n="s4.d2.sum">升级中断或确认需要重装</summary><p data-i18n-html="s4.d2.body">应用损坏可先选 CONTROL 单线升级。引导程序损坏才需要双线救援。两线接同一电脑，再按图操作。切勿在写入中复位。</p><img src="assets/keys.svg" data-i18n-attr="alt:s4.keysAlt" alt="按住 BOOT，再按下 RESET，先松 RESET，再松 BOOT。"><a class="link" href="./flash/" data-i18n="s4.flashLink">打开固件工具 →</a></details>
+</section></div><footer data-i18n="footer">FD21C　/　USB Full Speed　　·　　点击设备操作才会打开串口。请勿同时打开多个工具。</footer>
 </main></body></html>

@@ -1,4 +1,5 @@
 # USBProxy 与旧版兼容
+> **语言 / Language:** 中文 · [English](usbproxy.en.md)
 
 FD21C RevC4.6 采用**统一固件架构**：同一份 `fd21c-revc4.6.bin` 同时支持现代 FD21C 协议、USBProxy 传输层代理以及原版 GoodFET / MAXUSB 客户端，运行时互斥切换，无需反复刷机。
 

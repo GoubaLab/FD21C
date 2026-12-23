@@ -1,4 +1,5 @@
 # FD21C RevC4.6　开源发行版
+> **语言 / Language:** 中文 · [English](README.en.md)
 
 先看 [00-开箱与恢复手册.pdf](00-开箱与恢复手册.pdf)。顶面朝上，双键摆到右上角。左口 CONTROL 接电脑，右口 TARGET 先留空。靠散热槽的是 BOOT，靠右边缘的是 RESET。已预装固件，首次开箱无需刷机。
 
@@ -23,6 +24,7 @@
 | 开箱、脱敏报告、闪灯、基础枚举 | start.py、host/、web/ |
 | 出货恢复镜像 | web/flash/firmware/ 下的 factory-install 和 factory-app。批次标识为完整镜像 SHA-256 前八位 8f2aa03c |
 | 二次开发 | [开发指南](dev/开发指南.md)、[项目规则](AGENTS.md)、[AI 任务](dev/PROMPTS.md) |
+| 教程 / Tutorial（新手脚本） | [docs/tutorial/](docs/tutorial/README.md)——中英双语，从跑通第一个设备到复用旧 Facedancer 脚本 |
 | 完整 Web Control（8713） | [web-control/](web-control/)、[examples/](examples/)、[scripts/](scripts/)、[docs/](docs/) |
 | MCU 工程 | [固件构建与测试](firmware/revc4.6/README.md) |
 | 设计原件与无字上盖 | [硬件目录](hardware/README.md) |

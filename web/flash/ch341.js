@@ -5,6 +5,8 @@
 // read chip version, SERIAL_INIT, write divisor/prescaler word, then LCR 8N1.
 // CH341A buffers RX until a 32-byte packet unless bit 7 is set (version > 0x27).
 
+import { t } from './i18n.js';
+
 export const CH341_VENDOR_ID = 0x1a86;
 export const CH341_PRODUCT_ID = 0x5523;
 
@@ -85,10 +87,10 @@ export class Ch341Uart {
 
   static async request() {
     if (!Ch341Uart.supported()) {
-      throw new Error('当前浏览器不支持 WebUSB，请使用桌面版 Chrome / Edge。');
+      throw new Error(t('c.noWebUsb'));
     }
     if (!globalThis.isSecureContext) {
-      throw new Error('WebUSB 需要 HTTPS 或本机 localhost 页面。');
+      throw new Error(t('c.needSecure'));
     }
     return navigator.usb.requestDevice({
       filters: [{ vendorId: CH341_VENDOR_ID, productId: CH341_PRODUCT_ID }],
@@ -112,7 +114,7 @@ export class Ch341Uart {
     this.pendingIn = null;
   }
 
-  async timed(operation, timeoutMs = this.ioTimeoutMs, label = 'CH341 USB 通信超时') {
+  async timed(operation, timeoutMs = this.ioTimeoutMs, label = t('c.ioTimeout')) {
     let timer;
     try {
       return await Promise.race([
@@ -136,9 +138,9 @@ export class Ch341Uart {
         requestType: 'vendor', recipient: 'device', request, value, index,
       }, length),
       this.ioTimeoutMs,
-      `CH341 控制读 0x${request.toString(16)} 超时`,
+      t('c.ctrlReadTimeout', {req: request.toString(16)}),
     );
-    if (result.status !== 'ok') throw new Error(`CH341 控制读失败：${request.toString(16)}`);
+    if (result.status !== 'ok') throw new Error(t('c.ctrlReadFail', {req: request.toString(16)}));
     return new Uint8Array(result.data.buffer, result.data.byteOffset, result.data.byteLength);
   }
 
@@ -148,20 +150,20 @@ export class Ch341Uart {
         requestType: 'vendor', recipient: 'device', request, value, index,
       }),
       this.ioTimeoutMs,
-      `CH341 控制写 0x${request.toString(16)} 超时`,
+      t('c.ctrlWriteTimeout', {req: request.toString(16)}),
     );
-    if (result.status !== 'ok') throw new Error(`CH341 控制写失败：${request.toString(16)}`);
+    if (result.status !== 'ok') throw new Error(t('c.ctrlWriteFail', {req: request.toString(16)}));
     return result;
   }
 
   async open({ baud = 115200 } = {}) {
     try {
-      await this.timed(this.device.open(), this.ioTimeoutMs, '打开 CH341 USB 设备超时');
+      await this.timed(this.device.open(), this.ioTimeoutMs, t('c.openTimeout'));
       this.deviceOpened = true;
       if (this.device.configuration === null) {
-        await this.timed(this.device.selectConfiguration(1), this.ioTimeoutMs, '选择 CH341 配置超时');
+        await this.timed(this.device.selectConfiguration(1), this.ioTimeoutMs, t('c.selectCfgTimeout'));
       }
-      await this.timed(this.device.claimInterface(0), this.ioTimeoutMs, '申请 CH341 接口超时');
+      await this.timed(this.device.claimInterface(0), this.ioTimeoutMs, t('c.claimTimeout'));
       this.claimed = true;
 
       const version = await this.controlIn(REQUEST.READ_VERSION, 0, 0, 2);
@@ -197,11 +199,11 @@ export class Ch341Uart {
       const result = await this.timed(
         this.device.transferOut(ENDPOINT.BULK_OUT, data.subarray(sent)),
         this.ioTimeoutMs,
-        'CH341 写入超时',
+        t('c.writeTimeout'),
       );
-      if (result.status !== 'ok') throw new Error(`CH341 写失败：${result.status}`);
+      if (result.status !== 'ok') throw new Error(t('c.writeFail', {status: result.status}));
       sent += result.bytesWritten;
-      if (result.bytesWritten === 0) throw new Error('CH341 写入无进展');
+      if (result.bytesWritten === 0) throw new Error(t('c.writeNoProgress'));
     }
     return sent;
   }
@@ -221,10 +223,10 @@ export class Ch341Uart {
       this.pendingIn = null;
       const transfer = result.value;
       if (transfer.status === 'babble' || transfer.status === 'stall') {
-        throw new Error(`CH341 读失败：${transfer.status}`);
+        throw new Error(t('c.readFail', {status: transfer.status}));
       }
       if (transfer.status !== 'ok' || !transfer.data) {
-        throw new Error(`CH341 读状态异常：${transfer.status}`);
+        throw new Error(t('c.readStatusErr', {status: transfer.status}));
       }
       return new Uint8Array(transfer.data.buffer, transfer.data.byteOffset, transfer.data.byteLength);
     } catch (error) {
@@ -265,17 +267,17 @@ export class Ch341Uart {
       if (this.claimed) {
         this.claimed = false;
         try {
-          await this.timed(this.device.releaseInterface(0), 500, '释放 CH341 接口超时');
+          await this.timed(this.device.releaseInterface(0), 500, t('c.releaseTimeout'));
         } catch (error) {
-          this.onLog(`释放 CH341 接口时异常：${error?.message || error}`);
+          this.onLog(t('c.releaseErr', {error: error?.message || error}));
         }
       }
       if (this.deviceOpened) {
         this.deviceOpened = false;
         try {
-          await this.timed(this.device.close(), 500, '关闭 CH341 设备超时');
+          await this.timed(this.device.close(), 500, t('c.closeTimeout'));
         } catch (error) {
-          this.onLog(`关闭 CH341 设备时异常：${error?.message || error}`);
+          this.onLog(t('c.closeErr', {error: error?.message || error}));
         }
       }
     })();

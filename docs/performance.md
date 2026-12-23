@@ -1,5 +1,7 @@
 # CONTROL 链路性能测量
 
+> **语言 / Language:** 中文 · [English](performance.en.md)
+
 `fd21c.benchmark` 测量控制电脑经CH341串口到MCU的native PING往返延迟。它验证0、64、256字节回显，统计p50/p95/p99和有效负载速率。**这不是TARGET USB吞吐测试，也不能证明某个USB设备或USBProxy达到相同速率。**
 
 先安装本工程的host包，停止其他占用CONTROL串口的工具，再显式指定本板端口：

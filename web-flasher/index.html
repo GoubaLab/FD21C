@@ -4,19 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e1a16">
-  <title>FD21C · 网页工具台</title>
+  <title data-i18n="doc.title">FD21C · 网页工具台</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e1a16'/%3E%3Ctext x='13' y='43' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3EF%3C/text%3E%3Ctext x='32' y='43' font-family='monospace' font-size='16' font-weight='700' fill='%237fb9a0'%3E21%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css?v=0.4.0">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="FD21C 网页工具台首页">
+    <a class="brand" href="./" data-i18n-attr="aria-label:brand.home" aria-label="FD21C 网页工具台首页">
       <span class="brand-mark" aria-hidden="true">F<span>21</span></span>
       <span class="brand-name">FD21C<span class="brand-sub">TOOLS</span></span>
     </a>
     <div class="header-meta">
-      <span class="header-tag"><span class="status-dot"></span><span id="header-mode-tag">CONTROL 单线升级</span></span>
+      <div id="lang-switch" role="group" aria-label="Language / 语言"><button id="lang-zh" type="button" data-i18n-toggle="zh">中文</button><button id="lang-en" type="button" data-i18n-toggle="en">EN</button></div>
+      <span class="header-tag"><span class="status-dot"></span><span id="header-mode-tag" data-i18n="mode.update.tag">CONTROL 单线升级</span></span>
       <span class="header-chip">RevC4.6 · CH32V305RBT6</span>
     </div>
   </header>
@@ -25,114 +26,114 @@
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">FD21C REVC4.6 · BROWSER CONSOLE</p>
-        <h1>固件升级与自检，<br class="mobile-break">在浏览器里完成。</h1>
-        <p class="hero-lead">单线升级固件、免驱读取芯片 UID 与一键硬件体检，无需额外安装桌面烧录器。</p>
+        <h1 data-i18n-html="hero.h1">固件升级与自检，<br class="mobile-break">在浏览器里完成。</h1>
+        <p class="hero-lead" data-i18n="hero.lead">单线升级固件、免驱读取芯片 UID 与一键硬件体检，无需额外安装桌面烧录器。</p>
         <ul class="hero-facts">
-          <li><span>配套固件</span><strong id="hero-firmware-version">v0.8.0</strong></li>
-          <li><span>硬件版本</span><strong>RevC4.6</strong></li>
-          <li><span>主控</span><strong>CH32V305</strong></li>
-          <li><span>接口</span><strong>USB-C ×2</strong></li>
+          <li><span data-i18n="fact.firmware">配套固件</span><strong id="hero-firmware-version">v0.8.0</strong></li>
+          <li><span data-i18n="fact.hw">硬件版本</span><strong>RevC4.6</strong></li>
+          <li><span data-i18n="fact.mcu">主控</span><strong>CH32V305</strong></li>
+          <li><span data-i18n="fact.port">接口</span><strong>USB-C ×2</strong></li>
         </ul>
       </div>
       <figure class="enclosure-preview">
-        <a class="enclosure-image-frame" href="./assets/fd21c-revc4.6-e2-preview.png" target="_blank" rel="noopener" aria-label="查看 FD21C RevC4.6 E2 外壳完整预览">
-          <img src="./assets/fd21c-revc4.6-e2-preview.png" width="2000" height="950" alt="FD21C RevC4.6 E2 外壳：深灰双片壳体、橙色 BOOT 和 RESET 按杆、三条散热槽及 TARGET USB-C 开口" decoding="async" fetchpriority="high">
+        <a class="enclosure-image-frame" href="./assets/fd21c-revc4.6-e2-preview.png" target="_blank" rel="noopener" data-i18n-attr="aria-label:hero.figLink" aria-label="查看 FD21C RevC4.6 E2 外壳完整预览">
+          <img src="./assets/fd21c-revc4.6-e2-preview.png" width="2000" height="950" data-i18n-attr="alt:hero.imgAlt" alt="FD21C RevC4.6 E2 外壳：深灰双片壳体、橙色 BOOT 和 RESET 按杆、三条散热槽及 TARGET USB-C 开口" decoding="async" fetchpriority="high">
         </a>
-        <figcaption>FD21C RevC4.6 · E2 外壳 <span>点击查看完整视图</span></figcaption>
+        <figcaption data-i18n-html="hero.figCaption">FD21C RevC4.6 · E2 外壳 <span>点击查看完整视图</span></figcaption>
       </figure>
     </section>
 
     <div id="environment-notice" class="notice" role="status" hidden></div>
-    <noscript><div class="notice">请启用 JavaScript 后使用 FD21C 网页工具台。</div></noscript>
+    <noscript><div class="notice" data-i18n="noscript">请启用 JavaScript 后使用 FD21C 网页工具台。</div></noscript>
 
-    <nav class="primary-tabs" role="tablist" aria-label="功能分区">
-      <button id="tab-flash" type="button" role="tab" class="tab-button is-active" aria-selected="true" aria-controls="panel-flash">固件升级</button>
-      <button id="tab-health" type="button" role="tab" class="tab-button" aria-selected="false" aria-controls="panel-health">设备体检与身份</button>
-      <button id="tab-tools" type="button" role="tab" class="tab-button" aria-selected="false" aria-controls="panel-tools">诊断与指南</button>
+    <nav class="primary-tabs" role="tablist" data-i18n-attr="aria-label:aria.tabs" aria-label="功能分区">
+      <button id="tab-flash" type="button" role="tab" class="tab-button is-active" aria-selected="true" aria-controls="panel-flash" data-i18n="tab.flash">固件升级</button>
+      <button id="tab-health" type="button" role="tab" class="tab-button" aria-selected="false" aria-controls="panel-health" data-i18n="tab.health">设备体检与身份</button>
+      <button id="tab-tools" type="button" role="tab" class="tab-button" aria-selected="false" aria-controls="panel-tools" data-i18n="tab.tools">诊断与指南</button>
     </nav>
 
     <section id="panel-flash" class="tab-panel" role="tabpanel" aria-labelledby="tab-flash">
-      <div class="mode-switch" role="group" aria-label="选择升级方式">
-        <button id="mode-update" type="button" class="button button-primary" aria-pressed="true">CONTROL 单线升级</button>
-        <button id="mode-install" type="button" class="button button-secondary" aria-pressed="false">首次安装 / 救援（TARGET）</button>
+      <div class="mode-switch" role="group" data-i18n-attr="aria-label:aria.modeGroup" aria-label="选择升级方式">
+        <button id="mode-update" type="button" class="button button-primary" aria-pressed="true" data-i18n="mode.update">CONTROL 单线升级</button>
+        <button id="mode-install" type="button" class="button button-secondary" aria-pressed="false" data-i18n="mode.install">首次安装 / 救援（TARGET）</button>
       </div>
 
       <div class="workspace">
         <aside class="setup-panel">
-          <div class="card-head"><span class="eyebrow">BEFORE YOU CONNECT</span><span class="small-tag">约 1 分钟准备</span></div>
-          <h2 id="setup-title" class="card-title">只接 CONTROL 到电脑</h2>
+          <div class="card-head"><span class="eyebrow">BEFORE YOU CONNECT</span><span class="small-tag" data-i18n="setup.tag">约 1 分钟准备</span></div>
+          <h2 id="setup-title" class="card-title" data-i18n="setup.title.update">只接 CONTROL 到电脑</h2>
           <ol class="setup-steps">
-            <li><span class="step-number">1</span><div><h3 id="step-one-title">连接一根 USB 线</h3><p id="step-one-copy"><span class="port-label">CONTROL</span> 直接接电脑，同时供电和传输升级数据。TARGET 无需连接。</p></div></li>
-            <li><span class="step-number">2</span><div><h3 id="step-two-title">选择 CONTROL 串口</h3><p id="step-two-copy">点击“连接设备”，选择 CH341 串口。连接时会发 DTR 脉冲自动复位进引导程序；未连接时按一下 <kbd>RESET</kbd>，不要按 BOOT。</p></div></li>
-            <li><span class="step-number">3</span><div><h3 id="step-three-title">校验后升级</h3><p id="step-three-copy">核对板卡，点击“烧录并校验”。完整应用校验通过后才会提交并发送启动指令。</p></div></li>
+            <li><span class="step-number">1</span><div><h3 id="step-one-title" data-i18n="step1.title.update">连接一根 USB 线</h3><p id="step-one-copy" data-i18n="step1.copy.update"><span class="port-label">CONTROL</span> 直接接电脑，同时供电和传输升级数据。TARGET 无需连接。</p></div></li>
+            <li><span class="step-number">2</span><div><h3 id="step-two-title" data-i18n="step2.title.update">选择 CONTROL 串口</h3><p id="step-two-copy" data-i18n="step2.copy.update">点击“连接设备”，选择 CH341 串口。连接时会发 DTR 脉冲自动复位进引导程序；未连接时按一下 <kbd>RESET</kbd>，不要按 BOOT。</p></div></li>
+            <li><span class="step-number">3</span><div><h3 id="step-three-title" data-i18n="step3.title.update">校验后升级</h3><p id="step-three-copy" data-i18n="step3.copy.update">核对板卡，点击“烧录并校验”。完整应用校验通过后才会提交并发送启动指令。</p></div></li>
           </ol>
-          <div class="connection-note"><span aria-hidden="true">↳</span><p id="connection-note-copy">首次需安装 CONTROL 引导程序。旧版固件或空白芯片请切换“首次安装 / 救援”。连接前退出其他串口工具。</p></div>
+          <div class="connection-note"><span aria-hidden="true">↳</span><p id="connection-note-copy" data-i18n="connNote.update">首次需安装 CONTROL 引导程序。旧版固件或空白芯片请切换“首次安装 / 救援”。连接前退出其他串口工具。</p></div>
           <dl class="board-specs">
-            <div><dt>板卡</dt><dd>FD21C RevC4.6</dd></div>
-            <div><dt>主控</dt><dd>CH32V305RBT6</dd></div>
-            <div><dt>下载接口</dt><dd id="download-interface">CONTROL / Web Serial</dd></div>
+            <div><dt data-i18n="specs.board">板卡</dt><dd>FD21C RevC4.6</dd></div>
+            <div><dt data-i18n="specs.mcu">主控</dt><dd>CH32V305RBT6</dd></div>
+            <div><dt data-i18n="specs.download">下载接口</dt><dd id="download-interface" data-i18n="download.update">CONTROL / Web Serial</dd></div>
           </dl>
         </aside>
 
-        <section class="flash-panel" aria-label="烧录控制">
-          <div class="card-head"><span class="eyebrow">FIRMWARE INSTALLER</span><span id="connection-badge" class="pill"><span class="status-dot"></span><span id="connection-state">未连接</span></span></div>
+        <section class="flash-panel" data-i18n-attr="aria-label:aria.flashPanel" aria-label="烧录控制">
+          <div class="card-head"><span class="eyebrow">FIRMWARE INSTALLER</span><span id="connection-badge" class="pill"><span class="status-dot"></span><span id="connection-state" data-i18n="state.disconnected">未连接</span></span></div>
           <div class="device-heading">
             <div>
-              <h2 class="card-title">连接你的 FD21C</h2>
-              <p id="device-summary" class="card-copy">选择 CONTROL 串口；连接时将自动复位进入升级模式。</p>
+              <h2 class="card-title" data-i18n="device.h2">连接你的 FD21C</h2>
+              <p id="device-summary" class="card-copy" data-i18n="dev.summary.update">选择 CONTROL 串口；连接时将自动复位进入升级模式。</p>
             </div>
-            <button id="connect-button" type="button" class="button button-secondary">连接设备 <span aria-hidden="true">↗</span></button>
+            <button id="connect-button" type="button" class="button button-secondary" data-i18n="connect.default">连接设备 <span aria-hidden="true">↗</span></button>
           </div>
-          <div id="reset-callout" class="reset-callout" role="status">
+          <div id="reset-callout" class="reset-callout" role="status" data-i18n-html="reset.callout">
             <strong>提示：</strong>点击“连接设备”会发送 DTR 复位脉冲，正在运行的脚本会立即断开。若 2 秒内未进入引导程序，请轻按一次 <kbd>RESET</kbd>（不要按 BOOT）。
           </div>
           <dl id="device-details" class="device-details" hidden>
-            <div><dt>芯片</dt><dd id="chip-name">—</dd></div>
-            <div><dt>引导版本</dt><dd id="boot-version">—</dd></div>
-            <div class="uid-row"><dt id="device-id-label">板卡标识</dt><dd id="device-uid">—</dd></div>
+            <div><dt data-i18n="details.chip">芯片</dt><dd id="chip-name">—</dd></div>
+            <div><dt data-i18n="details.boot">引导版本</dt><dd id="boot-version">—</dd></div>
+            <div class="uid-row"><dt id="device-id-label" data-i18n="idLabel.update">板卡标识</dt><dd id="device-uid">—</dd></div>
           </dl>
 
           <div class="firmware-card">
             <div class="firmware-icon" aria-hidden="true">↓</div>
             <div class="firmware-info">
-              <div class="firmware-title">FD21C 配套固件 <span id="firmware-version" class="version">加载中</span></div>
-              <p id="firmware-summary">正在读取发布文件并检查 SHA-256…</p>
+              <div class="firmware-title"><span data-i18n="fw.title">FD21C 配套固件</span> <span id="firmware-version" class="version" data-i18n="fw.loading">加载中</span></div>
+              <p id="firmware-summary" data-i18n="fw.verifying">正在读取发布文件并检查 SHA-256…</p>
             </div>
             <span id="firmware-check" class="file-check">···</span>
           </div>
           <details class="firmware-details">
-            <summary>查看固件详情 / 导入本地 BIN</summary>
+            <summary data-i18n="fw.detailsSummary">查看固件详情 / 导入本地 BIN</summary>
             <dl>
-              <div><dt>文件</dt><dd id="firmware-filename">—</dd></div>
-              <div><dt>适用板卡</dt><dd id="firmware-board">—</dd></div>
-              <div><dt>SHA-256</dt><dd id="firmware-sha">—</dd></div>
+              <div><dt data-i18n="fw.file">文件</dt><dd id="firmware-filename">—</dd></div>
+              <div><dt data-i18n="fw.board">适用板卡</dt><dd id="firmware-board">—</dd></div>
+              <div><dt data-i18n="fw.sha">SHA-256</dt><dd id="firmware-sha">—</dd></div>
             </dl>
             <div class="local-firmware-row">
               <input id="local-firmware-input" type="file" accept=".bin,application/octet-stream" hidden>
-              <button id="local-firmware-button" type="button" class="text-button">选择本地 .bin 文件</button>
-              <button id="restore-bundled-button" type="button" class="text-button" hidden>恢复官方配套固件</button>
+              <button id="local-firmware-button" type="button" class="text-button" data-i18n="local.pickButton">选择本地 .bin 文件</button>
+              <button id="restore-bundled-button" type="button" class="text-button" hidden data-i18n="local.restoreButton">恢复官方配套固件</button>
             </div>
           </details>
-          <button id="reload-button" type="button" class="text-button" hidden>重新加载固件</button>
+          <button id="reload-button" type="button" class="text-button" hidden data-i18n="reloadBtn">重新加载固件</button>
 
           <label class="confirmation">
             <input id="board-confirmation" type="checkbox">
-            <span>我已确认连接的是 <strong>FD21C RevC4.6</strong>，并了解烧录将覆盖设备现有程序。<small id="confirmation-note">仅升级应用区，保留 CONTROL 引导程序。</small></span>
+            <span><span data-i18n-html="confirm">我已确认连接的是 <strong>FD21C RevC4.6</strong>，并了解烧录将覆盖设备现有程序。</span><small id="confirmation-note" data-i18n="confirmNote.update">仅升级应用区，保留 CONTROL 引导程序。</small></span>
           </label>
 
-          <button id="flash-button" type="button" class="button button-primary button-flash" disabled><span id="flash-button-label">烧录并校验</span><span aria-hidden="true">→</span></button>
-          <p id="action-hint" class="action-hint">连接设备并确认板卡后，即可开始烧录。</p>
+          <button id="flash-button" type="button" class="button button-primary button-flash" disabled><span id="flash-button-label" data-i18n="flashLabel.idle">烧录并校验</span><span aria-hidden="true">→</span></button>
+          <p id="action-hint" class="action-hint" data-i18n="hint.needConnect">连接设备并确认板卡后，即可开始烧录。</p>
 
           <div id="operation-status" class="operation-status" role="status" aria-live="polite" hidden>
             <strong id="operation-title"></strong>
             <p id="operation-message"></p>
             <div id="post-flash-actions" class="post-flash-actions" hidden>
-              <button id="post-flash-verify" type="button" class="button button-secondary button-compact">前往设备体检验证新固件 →</button>
+              <button id="post-flash-verify" type="button" class="button button-secondary button-compact" data-i18n="postVerify">前往设备体检验证新固件 →</button>
             </div>
           </div>
           <div id="progress-area" class="progress-area" hidden>
-            <div class="progress-label"><span id="progress-phase">准备烧录</span><span id="progress-value">0%</span></div>
-            <progress id="flash-progress" max="100" value="0" aria-label="烧录进度">0%</progress>
+            <div class="progress-label"><span id="progress-phase" data-i18n="progress.prepare">准备烧录</span><span id="progress-value">0%</span></div>
+            <progress id="flash-progress" max="100" value="0" data-i18n-attr="aria-label:aria.progress" aria-label="烧录进度">0%</progress>
           </div>
         </section>
       </div>
@@ -141,39 +142,39 @@
     <section id="panel-health" class="tab-panel" role="tabpanel" aria-labelledby="tab-health" hidden>
       <div class="identity-panel" aria-labelledby="identity-heading">
         <div class="identity-intro">
-          <p class="eyebrow">DEVICE IDENTITY &amp; HEALTH</p>
-          <h2 id="identity-heading" class="card-title">设备体检与身份</h2>
-          <p class="card-copy">不经系统串口驱动，直接通过 WebUSB 访问 CONTROL 桥（CH341）。一次握手完成 96 位芯片 UID 读取、时钟与链路自检，或闪烁 ACT 指示灯定位手头的板卡。</p>
+          <p class="eyebrow" data-i18n="health.eyebrow">DEVICE IDENTITY &amp; HEALTH</p>
+          <h2 id="identity-heading" class="card-title" data-i18n="health.h2">设备体检与身份</h2>
+          <p class="card-copy" data-i18n="health.copy">不经系统串口驱动，直接通过 WebUSB 访问 CONTROL 桥（CH341）。一次握手完成 96 位芯片 UID 读取、时钟与链路自检，或闪烁 ACT 指示灯定位手头的板卡。</p>
           <div class="identity-actions">
-            <button id="identity-connect" type="button" class="button button-primary">读取身份并一键自检</button>
-            <button id="identity-locate" type="button" class="button button-secondary">闪灯找板（ACT）</button>
+            <button id="identity-connect" type="button" class="button button-primary" data-i18n="health.connect">读取身份并一键自检</button>
+            <button id="identity-locate" type="button" class="button button-secondary" data-i18n="health.locate">闪灯找板（ACT）</button>
           </div>
-          <p id="identity-hint" class="identity-hint" role="status" aria-live="polite">需要桌面版 Chrome / Edge，并通过 HTTPS 或本机 localhost 打开。执行前请断开其他串口工具。</p>
+          <p id="identity-hint" class="identity-hint" role="status" aria-live="polite" data-i18n="health.hint">需要桌面版 Chrome / Edge，并通过 HTTPS 或本机 localhost 打开。执行前请断开其他串口工具。</p>
         </div>
         <div class="identity-passport">
           <div class="identity-state-row">
-            <span class="passport-label">设备护照 · 自检状态</span>
-            <span id="identity-state" class="identity-state" data-state="idle">未连接</span>
+            <span class="passport-label" data-i18n="health.passport">设备护照 · 自检状态</span>
+            <span id="identity-state" class="identity-state" data-state="idle" data-i18n="state.disconnected">未连接</span>
           </div>
           <dl id="identity-facts" class="identity-facts" hidden>
-            <div><dt>固件版本</dt><dd id="identity-firmware">—</dd></div>
-            <div><dt>硬件板卡</dt><dd id="identity-board">—</dd></div>
+            <div><dt data-i18n="health.fw">固件版本</dt><dd id="identity-firmware">—</dd></div>
+            <div><dt data-i18n="health.hw">硬件板卡</dt><dd id="identity-board">—</dd></div>
             <div class="span-2">
-              <dt>芯片 UID（96 位只读）</dt>
-              <dd class="copyable-dd"><span id="identity-uid">—</span><button id="copy-uid" type="button" class="copy-chip">复制</button></dd>
+              <dt data-i18n="health.uid">芯片 UID（96 位只读）</dt>
+              <dd class="copyable-dd"><span id="identity-uid">—</span><button id="copy-uid" type="button" class="copy-chip" data-i18n="copy">复制</button></dd>
             </div>
             <div class="span-2">
-              <dt>派生设备序列号</dt>
-              <dd class="copyable-dd"><span id="identity-serial">—</span><button id="copy-serial" type="button" class="copy-chip">复制</button></dd>
+              <dt data-i18n="health.serial">派生设备序列号</dt>
+              <dd class="copyable-dd"><span id="identity-serial">—</span><button id="copy-serial" type="button" class="copy-chip" data-i18n="copy">复制</button></dd>
             </div>
           </dl>
           <dl id="health-metrics" class="health-metrics" hidden>
-            <div><dt>时钟（SYS / USB）</dt><dd id="health-clock">—</dd></div>
-            <div><dt>PING 延迟</dt><dd id="health-ping">—</dd></div>
-            <div><dt>TARGET VBUS</dt><dd id="health-vbus">—</dd></div>
-            <div><dt>链路异常计数</dt><dd id="health-errors">—</dd></div>
+            <div><dt data-i18n="health.clock">时钟（SYS / USB）</dt><dd id="health-clock">—</dd></div>
+            <div><dt data-i18n="health.ping">PING 延迟</dt><dd id="health-ping">—</dd></div>
+            <div><dt data-i18n="health.vbus">TARGET VBUS</dt><dd id="health-vbus">—</dd></div>
+            <div><dt data-i18n="health.errors">链路异常计数</dt><dd id="health-errors">—</dd></div>
           </dl>
-          <p class="passport-empty" id="identity-empty">点击左侧“读取身份并一键自检”，即可免驱校验时钟、延迟、错误计数与出厂序列号。</p>
+          <p class="passport-empty" id="identity-empty" data-i18n="health.empty">点击左侧“读取身份并一键自检”，即可免驱校验时钟、延迟、错误计数与出厂序列号。</p>
         </div>
       </div>
     </section>
@@ -181,20 +182,20 @@
     <section id="panel-tools" class="tab-panel" role="tabpanel" aria-labelledby="tab-tools" hidden>
       <div class="tools-grid">
         <div class="diag-card">
-          <div class="card-head"><span class="eyebrow">ENVIRONMENT CHECK</span><span class="small-tag">当前浏览器能力</span></div>
-          <h2 class="card-title">运行环境检测</h2>
-          <p class="card-copy">浏览器需在安全上下文下运行。CONTROL 升级使用 Web Serial，首次安装与免驱体检使用 WebUSB。</p>
+          <div class="card-head"><span class="eyebrow">ENVIRONMENT CHECK</span><span class="small-tag" data-i18n="env.tag">当前浏览器能力</span></div>
+          <h2 class="card-title" data-i18n="env.h2">运行环境检测</h2>
+          <p class="card-copy" data-i18n="env.copy">浏览器需在安全上下文下运行。CONTROL 升级使用 Web Serial，首次安装与免驱体检使用 WebUSB。</p>
           <dl class="env-list">
-            <div><dt>安全上下文（HTTPS / localhost）</dt><dd id="env-secure" class="env-badge">检测中</dd></div>
-            <div><dt>Web Serial（CONTROL 升级）</dt><dd id="env-serial" class="env-badge">检测中</dd></div>
-            <div><dt>WebUSB（首次安装 / 免驱体检）</dt><dd id="env-usb" class="env-badge">检测中</dd></div>
+            <div><dt data-i18n="env.secure">安全上下文（HTTPS / localhost）</dt><dd id="env-secure" class="env-badge">检测中</dd></div>
+            <div><dt data-i18n="env.serial">Web Serial（CONTROL 升级）</dt><dd id="env-serial" class="env-badge">检测中</dd></div>
+            <div><dt data-i18n="env.usb">WebUSB（首次安装 / 免驱体检）</dt><dd id="env-usb" class="env-badge">检测中</dd></div>
           </dl>
         </div>
 
         <div class="diag-card">
           <div class="card-head"><span class="eyebrow">HOST CLI REFERENCE</span><span class="small-tag">Python ≥ 3.10</span></div>
-          <h2 class="card-title">主机工具常用命令</h2>
-          <p class="card-copy">USB 设备模拟、Facedancer 脚本运行与描述符 Fuzz 在主机侧 CLI 执行，不占用网页。</p>
+          <h2 class="card-title" data-i18n="cli.h2">主机工具常用命令</h2>
+          <p class="card-copy" data-i18n="cli.copy">USB 设备模拟、Facedancer 脚本运行与描述符 Fuzz 在主机侧 CLI 执行，不占用网页。</p>
           <pre class="cli-snippet"><code>fd21c list
 fd21c --port PORT info
 fd21c --port PORT selftest
@@ -204,32 +205,32 @@ fd21c-run --port PORT examples/hid_keyboard.py</code></pre>
       </div>
 
       <section class="faq" aria-labelledby="faq-heading">
-        <div class="faq-title"><p class="eyebrow">TROUBLESHOOTING</p><h2 id="faq-heading">连接遇到问题？</h2></div>
+        <div class="faq-title"><p class="eyebrow">TROUBLESHOOTING</p><h2 id="faq-heading" data-i18n="faq.h2">连接遇到问题？</h2></div>
         <div class="faq-items">
-          <details><summary>应该使用哪个浏览器？</summary><p>CONTROL 单线模式需要 Web Serial，首次安装和免驱体检需要 WebUSB。请使用桌面版 Chrome 或 Edge，并通过 HTTPS 网站或本机 localhost 打开页面。双击本地 HTML 文件无法正常加载配套固件。</p></details>
-          <details><summary>CONTROL 单线升级需要什么？</summary><p>CONTROL 一根线同时供电和传输数据。首次需通过 TARGET 安装完整固件，之后选择 CONTROL 串口即可升级。电脑需要能识别 CH341 串口驱动。网页会自动发 DTR 复位脉冲，未连接时按一下 RESET，不要按 BOOT。</p></details>
-          <details><summary>TARGET 首次安装设备没有出现</summary><p>确认 CONTROL 已供电，TARGET 使用可传输数据的 USB 线，并重新执行 BOOT → RESET → 松开 BOOT。退出其他烧录程序后重试。Windows 需为 TARGET 的厂家 ISP 设备绑定 WinUSB 驱动，不要改动 CONTROL 的 CH341 串口驱动。</p></details>
-          <details><summary>烧录中断或提示校验失败</summary><p>请先导出底部操作日志。CONTROL 模式仅保持 CONTROL 连接，按 RESET 后重新连接升级（不要按 BOOT）；首次安装模式保持两根线连接，按 BOOT/RESET 重新进入 ISP。页面不会在失败后自动重试写入。</p></details>
-          <details><summary>烧录成功后怎样运行固件？</summary><p>CONTROL 模式在校验提交后自动发送启动指令；若启动确认失败，按一下 RESET 即可。首次安装模式需确认 BOOT 已松开，再按 RESET。完成后可直接切到“设备体检与身份”一键验证版本。</p></details>
+          <details><summary data-i18n="faq.q1">应该使用哪个浏览器？</summary><p data-i18n="faq.a1">CONTROL 单线模式需要 Web Serial，首次安装和免驱体检需要 WebUSB。请使用桌面版 Chrome 或 Edge，并通过 HTTPS 网站或本机 localhost 打开页面。双击本地 HTML 文件无法正常加载配套固件。</p></details>
+          <details><summary data-i18n="faq.q2">CONTROL 单线升级需要什么？</summary><p data-i18n="faq.a2">CONTROL 一根线同时供电和传输数据。首次需通过 TARGET 安装完整固件，之后选择 CONTROL 串口即可升级。电脑需要能识别 CH341 串口驱动。网页会自动发 DTR 复位脉冲，未连接时按一下 RESET，不要按 BOOT。</p></details>
+          <details><summary data-i18n="faq.q3">TARGET 首次安装设备没有出现</summary><p data-i18n="faq.a3">确认 CONTROL 已供电，TARGET 使用可传输数据的 USB 线，并重新执行 BOOT → RESET → 松开 BOOT。退出其他烧录程序后重试。Windows 需为 TARGET 的厂家 ISP 设备绑定 WinUSB 驱动，不要改动 CONTROL 的 CH341 串口驱动。</p></details>
+          <details><summary data-i18n="faq.q4">烧录中断或提示校验失败</summary><p data-i18n="faq.a4">请先导出底部操作日志。CONTROL 模式仅保持 CONTROL 连接，按 RESET 后重新连接升级（不要按 BOOT）；首次安装模式保持两根线连接，按 BOOT/RESET 重新进入 ISP。页面不会在失败后自动重试写入。</p></details>
+          <details><summary data-i18n="faq.q5">烧录成功后怎样运行固件？</summary><p data-i18n="faq.a5">CONTROL 模式在校验提交后自动发送启动指令；若启动确认失败，按一下 RESET 即可。首次安装模式需确认 BOOT 已松开，再按 RESET。完成后可直接切到“设备体检与身份”一键验证版本。</p></details>
         </div>
       </section>
     </section>
 
     <section class="log-panel" aria-labelledby="log-heading">
       <div class="log-heading">
-        <div><span class="log-status-dot" aria-hidden="true"></span><h2 id="log-heading">操作日志</h2><span class="log-caption">统一记录烧录、体检与链路事件</span></div>
+        <div><span class="log-status-dot" aria-hidden="true"></span><h2 id="log-heading" data-i18n="log.h2">操作日志</h2><span class="log-caption" data-i18n="log.caption">统一记录烧录、体检与链路事件</span></div>
         <div class="log-actions">
-          <button id="copy-log-button" type="button" class="text-button" disabled>复制日志</button>
-          <button id="export-log-button" type="button" class="text-button" disabled>导出日志 <span aria-hidden="true">↓</span></button>
+          <button id="copy-log-button" type="button" class="text-button" disabled data-i18n="log.copy">复制日志</button>
+          <button id="export-log-button" type="button" class="text-button" disabled data-i18n="log.export">导出日志 <span aria-hidden="true">↓</span></button>
         </div>
       </div>
-      <pre id="log-output" tabindex="0" aria-label="操作日志内容"></pre>
+      <pre id="log-output" tabindex="0" data-i18n-attr="aria-label:log.ariaLabel" aria-label="操作日志内容"></pre>
     </section>
   </main>
 
   <footer>
     <span><strong>FD21C</strong> · RevC4.6 Console</span>
-    <span>文件与设备通信均由当前浏览器本地处理</span>
+    <span data-i18n="footer.local">文件与设备通信均由当前浏览器本地处理</span>
   </footer>
 </body>
 </html>

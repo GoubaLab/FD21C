@@ -11,6 +11,7 @@
 // parser therefore scans for the sync marker instead of assuming alignment.
 
 import { SYNC, PROTOCOL_VERSION, MAX_PAYLOAD, crc16, buildFrame } from './protocol-frame.js';
+import { t } from './i18n.js';
 
 export { SYNC, PROTOCOL_VERSION, MAX_PAYLOAD, crc16 };
 export const encodeFrame = buildFrame;
@@ -117,7 +118,7 @@ export class FrameParser {
 
 export class RemoteError extends Error {
   constructor(command, status) {
-    super(`设备返回错误：command=0x${command.toString(16)} status=${status}`);
+    super(t('f2.deviceError', {cmd: command.toString(16), status}));
     this.command = command;
     this.status = status;
   }
@@ -152,7 +153,7 @@ export class Info {
 
 export class DeviceState {
   constructor(payload) {
-    if (payload.length !== 24) throw new Error('STATE 响应长度异常');
+    if (payload.length !== 24) throw new Error(t('f2.stateLen'));
     const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
     this.flags = view.getUint32(0, true);
     this.uptimeMs = view.getUint32(4, true);
@@ -214,30 +215,30 @@ export class Fd21cLink {
       if (this.pending.length > 32) {
         const dropped = this.pending.length - 32;
         this.pending.splice(0, dropped);
-        this.onLog(`接收队列积压，已丢弃 ${dropped} 条过旧未匹配帧。`);
+        this.onLog(t('f2.backlogLog', {dropped}));
       }
 
       const chunk = await this.transport.readAtLeast(1, Math.max(1, deadline - Date.now()));
       if (chunk.length) this.pending.push(...this.parser.feed(chunk));
       else await new Promise((resolve) => setTimeout(resolve, 2));
     }
-    throw new Error(`命令 0x${command.toString(16)} 响应超时`);
+    throw new Error(t('f2.cmdTimeout', {cmd: command.toString(16)}));
   }
 
   async readInfo() {
     const payload = await this.request(Command.INFO);
-    if (payload.length !== 36) throw new Error('INFO 响应长度异常');
+    if (payload.length !== 36) throw new Error(t('f2.infoLen'));
     const info = new Info(payload);
-    if (info.magic !== 'FD21' || info.protocol !== 1) throw new Error('目标端口不是 FD21C 设备');
-    if (info.pcb !== 'RevC4.6') throw new Error(`PCB 版本不匹配：${info.pcb}`);
+    if (info.magic !== 'FD21' || info.protocol !== 1) throw new Error(t('f2.notFd21c'));
+    if (info.pcb !== 'RevC4.6') throw new Error(t('f2.pcbMismatch', {pcb: info.pcb}));
     return info;
   }
 
   async uid() {
     const payload = await this.request(Command.UID);
-    if (payload.length !== 12) throw new Error('UID 长度异常');
+    if (payload.length !== 12) throw new Error(t('f2.uidLen'));
     const blank = payload.every((byte) => byte === 0x00) || payload.every((byte) => byte === 0xff);
-    if (blank) throw new Error('芯片 UID 未编程');
+    if (blank) throw new Error(t('f2.uidBlank'));
     return payload;
   }
 
@@ -247,7 +248,7 @@ export class Fd21cLink {
     const echo = await this.request(Command.PING, sent);
     const rttMs = Math.max(0, Date.now() - start);
     if (echo.length !== sent.length || echo.some((byte, index) => byte !== sent[index])) {
-      throw new Error('PING 回显数据不一致');
+      throw new Error(t('f2.pingMismatch'));
     }
     return { rttMs, bytes: sent.length };
   }
@@ -285,8 +286,8 @@ export class Fd21cLink {
   /** INFO → LINK_OPEN → switch baud → LINK_CONFIRM. */
   async open() {
     this.info = await this.readInfo();
-    if (!this.info.clocksOk) throw new Error(`时钟未就绪：sysclk=${this.info.sysclk} usbclk=${this.info.usbclk}`);
-    if (!this.info.unifiedLink) throw new Error('固件不支持统一链路握手，请先升级固件');
+    if (!this.info.clocksOk) throw new Error(t('f2.clockNotReady', {sys: this.info.sysclk, usb: this.info.usbclk}));
+    if (!this.info.unifiedLink) throw new Error(t('f2.noUnified'));
 
     let nonce;
     if (globalThis.crypto?.getRandomValues) {
@@ -301,9 +302,9 @@ export class Fd21cLink {
     new DataView(payload.buffer).setUint32(4, this.preferredBaud, true);
 
     const ack = await this.request(Command.LINK_OPEN, payload);
-    if (ack.length !== 8) throw new Error('LINK_OPEN 应答长度异常');
+    if (ack.length !== 8) throw new Error(t('f2.linkOpenLen'));
     const view = new DataView(ack.buffer, ack.byteOffset, ack.byteLength);
-    if (view.getUint32(0, true) !== nonce) throw new Error('LINK_OPEN nonce 不匹配');
+    if (view.getUint32(0, true) !== nonce) throw new Error(t('f2.linkOpenNonce'));
 
     await new Promise((resolve) => setTimeout(resolve, LINK_SETTLE_MS));
     await this.transport.setBaudrate(this.preferredBaud);
@@ -315,7 +316,7 @@ export class Fd21cLink {
     new DataView(confirm.buffer).setUint32(0, nonce, true);
     const echo = await this.request(Command.LINK_CONFIRM, confirm);
     const echoView = new DataView(echo.buffer, echo.byteOffset, echo.byteLength);
-    if (echo.length !== 4 || echoView.getUint32(0, true) !== nonce) throw new Error('LINK_CONFIRM 回显不匹配');
+    if (echo.length !== 4 || echoView.getUint32(0, true) !== nonce) throw new Error(t('f2.linkConfirmMismatch'));
 
     this.nonce = nonce;
     return this;
@@ -328,7 +329,7 @@ export class Fd21cLink {
     try {
       await this.request(Command.LINK_RELEASE, payload, { timeoutMs: 500 });
     } catch (error) {
-      this.onLog(`LINK_RELEASE 未收到确认（${error?.message || error}），固件将在静默 5 秒后自动回退 115200。`);
+      this.onLog(t('f2.linkReleaseLog', {error: error?.message || error}));
     }
     this.nonce = null;
     await new Promise((resolve) => setTimeout(resolve, LINK_SETTLE_MS));

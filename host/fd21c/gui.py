@@ -2,6 +2,7 @@
 
 from dataclasses import asdict
 import json
+import os
 from pathlib import Path
 import queue
 import signal
@@ -12,11 +13,12 @@ import threading
 from .cli import list_ports, selftest
 from .client import Client
 from .recovery import recover_link
+from .messages import t, normalize_lang
 
 
-def script_command(port, baud, script, *, prefill=False, request_log=""):
+def script_command(port, baud, script, *, prefill=False, request_log="", lang="zh"):
     if not port.strip() or not Path(script).is_file():
-        raise ValueError("请填写 CONTROL 串口并选择一个 Python 脚本")
+        raise ValueError(t("gui.need_port_and_script", lang))
     command = [sys.executable, "-u", "-m", "fd21c.runner", "--port", port.strip(), "--baud", str(baud)]
     if prefill:
         command.append("--prefill-in")
@@ -26,19 +28,19 @@ def script_command(port, baud, script, *, prefill=False, request_log=""):
     return command
 
 
-def proxy_command(port, baud, vid, pid, serial_number="", *, dry_run=False, request_log=""):
+def proxy_command(port, baud, vid, pid, serial_number="", *, dry_run=False, request_log="", lang="zh"):
     """Build an explicit-device command without shell interpolation or device IO."""
     values = []
     for label, value in (("VID", vid), ("PID", pid)):
         try:
             number = int(value.strip(), 16)
         except ValueError as exc:
-            raise ValueError(f"{label} 必须是十六进制，例如 1234 或 0x1234") from exc
+            raise ValueError(t("gui.hex_required", lang, label=label)) from exc
         if not 0 <= number <= 0xFFFF:
-            raise ValueError(f"{label} 必须在 0000..FFFF 范围")
+            raise ValueError(t("gui.hex_range", lang, label=label))
         values.append(f"0x{number:04x}")
     if not dry_run and not port.strip():
-        raise ValueError("请先选择 CONTROL 串口")
+        raise ValueError(t("gui.need_port", lang))
     command = [sys.executable, "-u", "-m", "fd21c.proxy", "--vid", values[0], "--pid", values[1]]
     if port.strip():
         command += ["--port", port.strip(), "--baud", str(baud)]
@@ -54,6 +56,9 @@ def proxy_command(port, baud, vid, pid, serial_number="", *, dry_run=False, requ
 def main():
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
+
+    # Desktop GUI has no browser localStorage; pick language from the environment.
+    lang = normalize_lang(os.environ.get("FD21C_LANG", "zh"))
 
     root = tk.Tk()
     root.title("FD21C RevC4.6 — Facedancer / USBProxy")
@@ -89,17 +94,17 @@ def main():
         script.set(str(default_example))
     form = ttk.Frame(root, padding=12)
     form.pack(fill="x")
-    ttk.Label(form, text="CONTROL 串口（须手动选择）").grid(row=0, column=0, sticky="w")
+    ttk.Label(form, text=t("gui.label_control_port", lang)).grid(row=0, column=0, sticky="w")
     ports = ttk.Combobox(form, textvariable=port, width=45)
     ports.grid(row=0, column=1, sticky="ew")
 
     def refresh():
         ports["values"] = [entry["port"] for entry in list_ports()]
 
-    ttk.Button(form, text="刷新列表", command=refresh).grid(row=0, column=2, padx=6)
+    ttk.Button(form, text=t("gui.btn_refresh", lang), command=refresh).grid(row=0, column=2, padx=6)
     ttk.Combobox(form, textvariable=baud, values=("921600", "1500000", "2000000", "115200"), width=9,
                  state="readonly").grid(row=0, column=3)
-    ttk.Label(form, text="Facedancer 脚本").grid(row=1, column=0, sticky="w", pady=10)
+    ttk.Label(form, text=t("gui.label_script", lang)).grid(row=1, column=0, sticky="w", pady=10)
     ttk.Entry(form, textvariable=script, width=45).grid(row=1, column=1, sticky="ew")
 
     def choose():
@@ -107,19 +112,19 @@ def main():
         if path:
             script.set(path)
 
-    ttk.Button(form, text="选择脚本", command=choose).grid(row=1, column=2)
-    ttk.Checkbutton(form, text="旧 IN handler 预填充（非 NAK 检测）", variable=prefill).grid(row=2, column=1, sticky="w")
-    ttk.Label(form, text="默认 921600；1.5M / 2M 需先在本机测速验证；旧协议自动保持 115200。", foreground="#555555").grid(row=3, column=1, sticky="w", pady=6)
-    ttk.Checkbutton(form, text="USBProxy 模式（全速 HID / 低数据量设备）", variable=proxy_mode).grid(row=4, column=1, sticky="w")
+    ttk.Button(form, text=t("gui.btn_choose_script", lang), command=choose).grid(row=1, column=2)
+    ttk.Checkbutton(form, text=t("gui.chk_prefill", lang), variable=prefill).grid(row=2, column=1, sticky="w")
+    ttk.Label(form, text=t("gui.note_baud", lang), foreground="#555555").grid(row=3, column=1, sticky="w", pady=6)
+    ttk.Checkbutton(form, text=t("gui.chk_proxy", lang), variable=proxy_mode).grid(row=4, column=1, sticky="w")
     proxy_fields = ttk.Frame(form)
     proxy_fields.grid(row=5, column=0, columnspan=4, sticky="ew", pady=8)
-    for label, value, width in (("VID（十六进制）", proxy_vid, 10), ("PID", proxy_pid, 10),
-                                ("序列号（可选）", proxy_serial, 24)):
+    for label, value, width in ((t("gui.label_vid", lang), proxy_vid, 10), ("PID", proxy_pid, 10),
+                                (t("gui.label_serial_opt", lang), proxy_serial, 24)):
         ttk.Label(proxy_fields, text=label).pack(side="left", padx=(0, 5))
         ttk.Entry(proxy_fields, textvariable=value, width=width).pack(side="left", padx=(0, 12))
-    ttk.Label(form, text="代理接线：真实 USB 设备 → 控制电脑；本板 CONTROL → 控制电脑；TARGET → 目标主机。",
+    ttk.Label(form, text=t("gui.note_proxy_wiring", lang),
               foreground="#555555").grid(row=6, column=0, columnspan=4, sticky="w")
-    ttk.Label(form, text="请求日志（可选 JSONL）").grid(row=7, column=0, sticky="w", pady=8)
+    ttk.Label(form, text=t("gui.label_request_log", lang)).grid(row=7, column=0, sticky="w", pady=8)
     ttk.Entry(form, textvariable=request_log).grid(row=7, column=1, sticky="ew")
 
     def choose_log():
@@ -127,8 +132,8 @@ def main():
         if path:
             request_log.set(path)
 
-    ttk.Button(form, text="选择新文件", command=choose_log).grid(row=7, column=2)
-    ttk.Label(form, text="日志默认最多 16 MiB，不覆盖已有文件；恢复会等待 5.25 秒并让 TARGET 断开。",
+    ttk.Button(form, text=t("gui.btn_choose_new_file", lang), command=choose_log).grid(row=7, column=2)
+    ttk.Label(form, text=t("gui.note_log", lang),
               foreground="#555555").grid(row=8, column=0, columnspan=4, sticky="w", pady=(0, 8))
     form.columnconfigure(1, weight=1)
     actions = ttk.Frame(root, padding=(12, 0))
@@ -140,7 +145,7 @@ def main():
         nonlocal busy
         try:
             if action == "recover":
-                emit("正在恢复：保持 CONTROL 静默 5.25 秒，随后验证新会话；不会重放旧请求。")
+                emit(t("gui.recovering", lang))
                 result = recover_link(selected, baud=speed)
                 emit(json.dumps(result, indent=2, ensure_ascii=False))
                 return
@@ -149,17 +154,17 @@ def main():
                 result["session_baud"] = client.transport.baud
                 emit(json.dumps(result, indent=2, ensure_ascii=False))
         except Exception as exc:
-            emit(f"错误：{exc}")
+            emit(t("gui.error_prefix", lang, exc=exc))
         finally:
             busy = False
 
     def inspect(action):
         nonlocal busy
         if process and process.poll() is None or busy:
-            messagebox.showinfo("串口占用", "请先停止当前脚本/等待检查完成。")
+            messagebox.showinfo(t("gui.dlg_busy_title", lang), t("gui.dlg_busy_body", lang))
             return
         if not port.get().strip():
-            messagebox.showinfo("选择串口", "请先选择 CONTROL 串口；不会自动试探其他设备。")
+            messagebox.showinfo(t("gui.dlg_pick_title", lang), t("gui.dlg_pick_body", lang))
             return
         busy = True
         threading.Thread(target=worker, args=(action, port.get().strip(), int(baud.get())), daemon=True).start()
@@ -173,33 +178,34 @@ def main():
         def read_output():
             for line in active.stdout:
                 emit(line.rstrip())
-            emit(f"进程退出，状态 {active.wait()}")
+            emit(t("gui.proc_exit", lang, code=active.wait()))
 
         threading.Thread(target=read_output, daemon=True).start()
 
     def start(dry_run=False):
+        nonlocal process
         if (process and process.poll() is None) or busy:
             return
         try:
             if proxy_mode.get() or dry_run:
                 command = proxy_command(port.get(), baud.get(), proxy_vid.get(), proxy_pid.get(),
-                                        proxy_serial.get(), dry_run=dry_run, request_log=request_log.get())
+                                        proxy_serial.get(), dry_run=dry_run, request_log=request_log.get(), lang=lang)
             else:
                 command = script_command(port.get(), baud.get(), script.get(),
-                                         prefill=prefill.get(), request_log=request_log.get())
+                                         prefill=prefill.get(), request_log=request_log.get(), lang=lang)
             launch(command)
         except (ValueError, OSError) as exc:
-            messagebox.showerror("无法启动", str(exc))
+            messagebox.showerror(t("gui.dlg_launch_fail_title", lang), str(exc))
 
     def stop():
         if process and process.poll() is None:
             process.send_signal(signal.CTRL_BREAK_EVENT if sys.platform == "win32" else signal.SIGINT)
 
-    for text, callback in (("INFO", lambda: inspect("info")), ("状态", lambda: inspect("status")),
-                           ("链路自检", lambda: inspect("selftest")), ("恢复链路", lambda: inspect("recover")),
-                           ("检查代理设备", lambda: start(True)),
-                           ("启动", start), ("停止", stop)):
-        ttk.Button(actions, text=text, command=callback).pack(side="left", padx=(0, 8))
+    for text_label, callback in (("INFO", lambda: inspect("info")), (t("gui.btn_status", lang), lambda: inspect("status")),
+                                 (t("gui.btn_selftest", lang), lambda: inspect("selftest")), (t("gui.btn_recover", lang), lambda: inspect("recover")),
+                                 (t("gui.btn_check_proxy", lang), lambda: start(True)),
+                                 (t("gui.btn_start", lang), start), (t("gui.btn_stop", lang), stop)):
+        ttk.Button(actions, text=text_label, command=callback).pack(side="left", padx=(0, 8))
 
     def drain():
         while not messages.empty():
@@ -216,7 +222,7 @@ def main():
         root.destroy()
 
     root.protocol("WM_DELETE_WINDOW", close)
-    emit("先连接 CONTROL 供电并查看 INFO。TARGET 接待测 USB 主机；链路自检不代表 TARGET 已实测通过。")
+    emit(t("gui.hint_bottom", lang))
     refresh()
     drain()
     root.mainloop()

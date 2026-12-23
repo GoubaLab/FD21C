@@ -1,5 +1,7 @@
 # 原版 Facedancer21 工具兼容模式
 
+> **语言 / Language:** 中文 · [English](legacy-compatibility.en.md)
+
 此模式面向用户指定的 [Great Scott Gadgets / Facedancer](https://github.com/greatscottgadgets/facedancer)，通过原有 GoodFET/MAXUSB 串口协议和虚拟 MAX3421E 设备寄存器对接，不要求修改原工具的 Python 源码。从v0.4.0起，它与FD21C现代接口运行在**同一个固件**中；不改RevC4.6 PCB，CPU仍为144MHz。
 
 ## 固件与自动识别

@@ -7,6 +7,8 @@ import threading
 import urllib.request
 from pathlib import Path
 
+import messages
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = Path(__file__).resolve().parent / "agent.json"
 DEFAULT_WRITE_DIRS = ["examples", "scripts", "web-control", "docs"]
@@ -135,10 +137,10 @@ class Agent:
 
     def start(self, message):
         if self.busy():
-            raise RuntimeError("Agent 正在运行，先停止")
+            raise RuntimeError(messages.t("ag.agent_busy"))
         config = load_config()
         if not config.get("base_url") or not config.get("model"):
-            raise RuntimeError("未配置 LLM provider：请在 Agent 视图填写 Base URL 与 Model")
+            raise RuntimeError(messages.t("ag.no_provider"))
         self.stop.clear()
         self.thread = threading.Thread(target=self._run, args=(message, config), daemon=True)
         self.thread.start()
@@ -152,7 +154,7 @@ class Agent:
 
     def _resolve(self, raw, write=False):
         if not isinstance(raw, str) or not raw.strip():
-            raise ValueError("path 必须是非空字符串")
+            raise ValueError(messages.t("ag.path_required"))
         path = Path(raw)
         if not path.is_absolute():
             path = ROOT / path
@@ -161,7 +163,7 @@ class Agent:
         allowed = [ROOT / name for name in config.get("write_dirs", DEFAULT_WRITE_DIRS)]
         roots = allowed if write else self._read_roots()
         if not any(path == root or root in path.parents for root in roots):
-            raise PermissionError(f"路径不在允许目录：{path}")
+            raise PermissionError(messages.t("ag.path_not_allowed", path=path))
         return path
 
     def _search_sources(self):
@@ -175,7 +177,7 @@ class Agent:
     def _search_docs(self, query, limit=6):
         terms = [term.lower() for term in re.findall(r"[A-Za-z0-9_./-]{2,}|[\u4e00-\u9fff]{2,}", query)]
         if not terms:
-            raise ValueError("query 太短，请提供关键词")
+            raise ValueError(messages.t("ag.query_too_short"))
         scored = []
         for path in self._search_sources():
             try:
@@ -200,37 +202,37 @@ class Agent:
             end = min(len(lines), index + 5)
             snippet = "\n".join(f"{number + 1}: {lines[number]}" for number in range(start, end))
             results.append(f"{path.relative_to(ROOT)} (score={score})\n{snippet[:1200]}")
-        return "\n\n".join(results) if results else "没有找到匹配文档；请更换关键词或直接 list_dir/read_file。"
+        return "\n\n".join(results) if results else messages.t("ag.no_docs_found")
 
     def _validate_args(self, name, args):
         if not isinstance(args, dict):
-            raise ValueError("工具参数必须是 JSON 对象")
+            raise ValueError(messages.t("ag.args_must_be_object"))
         schemas = {tool["function"]["name"]: tool["function"]["parameters"] for tool in TOOLS}
         schema = schemas[name]
         for key in schema.get("required", []):
             if key not in args:
-                raise ValueError(f"缺少必填参数：{key}")
+                raise ValueError(messages.t("ag.missing_required", arg=key))
         for key, value in args.items():
             spec = schema.get("properties", {}).get(key)
             if not spec:
                 continue
             kind = spec.get("type")
             if kind == "string" and not isinstance(value, str):
-                raise ValueError(f"{key} 必须是字符串")
+                raise ValueError(messages.t("ag.must_be_string", arg=key))
             if kind == "integer" and (not isinstance(value, int) or isinstance(value, bool)):
-                raise ValueError(f"{key} 必须是整数")
+                raise ValueError(messages.t("ag.must_be_integer", arg=key))
             if kind == "object" and not isinstance(value, dict):
-                raise ValueError(f"{key} 必须是对象")
+                raise ValueError(messages.t("ag.must_be_object", arg=key))
             if "enum" in spec and value not in spec["enum"]:
-                raise ValueError(f"{key} 必须是 {spec['enum']} 之一")
+                raise ValueError(messages.t("ag.must_be_enum", arg=key, enum=spec["enum"]))
             if "minimum" in spec and value < spec["minimum"]:
-                raise ValueError(f"{key} 不能小于 {spec['minimum']}")
+                raise ValueError(messages.t("ag.must_be_min", arg=key, minimum=spec["minimum"]))
             if "maximum" in spec and value > spec["maximum"]:
-                raise ValueError(f"{key} 不能大于 {spec['maximum']}")
+                raise ValueError(messages.t("ag.must_be_max", arg=key, maximum=spec["maximum"]))
 
     def _tool(self, name, args):
         if name not in {tool["function"]["name"] for tool in TOOLS}:
-            raise ValueError(f"未知工具：{name}")
+            raise ValueError(messages.t("ag.unknown_tool", name=name))
         self._validate_args(name, args)
         if name == "search_docs":
             return self._search_docs(args["query"], args.get("limit", 6))
@@ -250,12 +252,12 @@ class Agent:
             path = self._resolve(args["path"], write=True)
             text = path.read_text(encoding="utf-8")
             if text.count(args["old"]) != 1:
-                raise ValueError("old 文本不存在或不唯一")
+                raise ValueError(messages.t("ag.edit_old_not_unique"))
             path.write_text(text.replace(args["old"], args["new"]), encoding="utf-8")
             return f"edited {path.relative_to(ROOT)}"
         if name == "write_file":
             if len(args["content"]) > 200000:
-                raise ValueError("content 超过 200000 字符")
+                raise ValueError(messages.t("ag.content_too_large"))
             path = self._resolve(args["path"], write=True)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(args["content"], encoding="utf-8")
@@ -278,7 +280,7 @@ class Agent:
             return json.dumps(self.ops["fuzz"](payload), ensure_ascii=False)[:3000]
         if name == "get_state":
             return json.dumps(self.ops["state"](), ensure_ascii=False)[:5000]
-        raise ValueError(f"未知工具：{name}")
+        raise ValueError(messages.t("ag.unknown_tool", name=name))
 
     def _runtime_context(self):
         try:
@@ -287,10 +289,10 @@ class Agent:
         except Exception as exc:
             return f"状态读取失败：{type(exc).__name__}: {exc}"
 
-    def _chat(self, config, messages):
+    def _chat(self, config, convo):
         base = config["base_url"].rstrip("/")
         url = base if base.endswith("/chat/completions") else base + "/chat/completions"
-        body = json.dumps({"model": config["model"], "messages": messages,
+        body = json.dumps({"model": config["model"], "messages": convo,
                            "tools": TOOLS, "temperature": config.get("temperature", 0.2)}).encode("utf-8")
         headers = {"Content-Type": "application/json"}
         if config.get("api_key"):
@@ -299,7 +301,7 @@ class Agent:
         with urllib.request.urlopen(request, timeout=config.get("timeout", 120)) as response:
             reply = json.loads(response.read().decode("utf-8"))
         if not reply.get("choices"):
-            raise ValueError("provider 返回缺少 choices")
+            raise ValueError(messages.t("ag.provider_no_choices"))
         return reply
 
     @staticmethod
@@ -318,27 +320,27 @@ class Agent:
         self.history.append({"role": "user", "content": message})
         runtime = self._runtime_context()
         system = KNOWLEDGE + "\n\n【当前台架实时状态】\n" + runtime
-        messages = [{"role": "system", "content": system}] + self.history[-20:]
+        convo = [{"role": "system", "content": system}] + self.history[-20:]
         max_rounds = max(1, min(int(config.get("max_tool_rounds", 16)), 40))
         try:
             for _ in range(max_rounds):
                 if self.stop.is_set():
-                    raise RuntimeError("已停止")
-                reply = self._chat(config, messages)
+                    raise RuntimeError(messages.t("ag.stopped"))
+                reply = self._chat(config, convo)
                 choice = reply["choices"][0].get("message") or {}
                 calls = choice.get("tool_calls") or []
                 if choice.get("content"):
                     self.emit("plan" if calls else "assistant", choice["content"])
-                messages.append(choice)
+                convo.append(choice)
                 if not calls:
-                    text = choice.get("content") or " provider 未返回文本。"
+                    text = choice.get("content") or messages.t("ag.provider_no_text")
                     self.history.append({"role": "assistant", "content": text})
                     if not choice.get("content"):
                         self.emit("assistant", text)
                     return
                 for call in calls:
                     if self.stop.is_set():
-                        raise RuntimeError("已停止")
+                        raise RuntimeError(messages.t("ag.stopped"))
                     name = call.get("function", {}).get("name", "")
                     try:
                         args = json.loads(call.get("function", {}).get("arguments") or "{}")
@@ -353,8 +355,8 @@ class Agent:
                             result = f"ERROR {type(exc).__name__}: {exc}"
                     shown = str(result)
                     self.emit("toolresult", shown[:1800])
-                    messages.append({"role": "tool", "tool_call_id": call.get("id", ""), "content": shown[:12000]})
-            raise RuntimeError(f"工具循环超过 {max_rounds} 轮，已终止；请缩小任务或检查工具参数")
+                    convo.append({"role": "tool", "tool_call_id": call.get("id", ""), "content": shown[:12000]})
+            raise RuntimeError(messages.t("ag.tool_loop_limit", n=max_rounds))
         except Exception as exc:
             self.emit("error", f"{type(exc).__name__}: {exc}")
         finally:

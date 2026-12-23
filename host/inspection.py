@@ -3,6 +3,7 @@ from fd21c.cli import list_ports, selftest
 from fd21c.client import Client
 from fd21c.recovery import recover_link
 from enumeration import Lesson
+from fd21c.messages import t
 import time
 
 def ports():
@@ -22,9 +23,9 @@ def check(c):
     report['review']=bool(state['rx_errors'] or state['event_overflows'] or report['info']['firmware']!='0.8.0')
     return report
 
-def run(action, port, stop):
+def run(action, port, stop, lang="zh"):
     if port not in [p["port"] for p in ports()]:
-        raise ValueError("端口已变化，请刷新列表并重新选择 CONTROL。")
+        raise ValueError(t("insp.port_changed", lang))
     if action=="recover":
         return recover_link(port)
     with Client.open(port) as c:
@@ -39,6 +40,6 @@ def run(action, port, stop):
             return {"flashes":3}
         if action=="demo":
             if not selftest(c)["passed"]:
-                raise RuntimeError("CONTROL 自检未通过，未启动演示。")
-            return Lesson(c).run(stop)
-        raise ValueError("未知操作")
+                raise RuntimeError(t("insp.selftest_failed_no_demo", lang))
+            return Lesson(c, lang).run(stop)
+        raise ValueError(t("insp.unknown_action", lang))

@@ -1,5 +1,7 @@
 # FD21C RevC4.6 USB Fuzzing 新手实战指南
 
+> **语言 / Language:** 中文 · [English](FUZZ_GUIDE.en.md)
+
 这份指南面向第一次接触 USB 模糊测试（Fuzzing）的新手，也包含高级用户的 Stage 定制与排障说明。跟着步骤走，5 分钟就能跑完你的第一轮专业 USB 协议模糊测试并拿到 Kitty 风格项目报告。
 
 ---

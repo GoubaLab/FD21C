@@ -1,5 +1,7 @@
 # RevC4.6 USBProxy v0.2.0
 
+> **语言 / Language:** 中文 · [English](usbproxy.en.md)
+
 本版在现有双层PCB上增加传输层USB代理：真实设备由控制电脑上的libusb访问，FD21C在TARGET口向另一台主机呈现代理设备。优先面向**全速HID及低数据量control / interrupt / bulk设备**。生产C状态机、真实Facedancer对象和模拟源USB设备的联合测试已通过；尚未在RevC4.6实物上验证枚举、时序、吞吐和兼容性。
 
 ```text

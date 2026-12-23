@@ -1,5 +1,7 @@
 # FD21C RevC4.6 网页工具台技术文档与实操指南
 
+> **语言 / Language:** 中文 · [English](FD21C-RevC4.6-WebConsole-Guide.en.md)
+
 适用硬件：**FD21C RevC4.6**（主控 `CH32V305RBT6` + 桥接 `CH341A`，双 USB-C 接口）  
 适用固件：**v0.8.0**（IAP 引导程序 + 统一应用）  
 适用网页端：`firmware/revc4.6/web-flasher/`（桌面版 Chrome / Edge）

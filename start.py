@@ -15,6 +15,7 @@ if not WHEEL.is_file() or hashlib.sha256(WHEEL.read_bytes()).hexdigest()!='c4451
     sys.exit("pySerial wheel missing or changed. Extract the entire original ZIP again.")
 sys.path[:0]=[str(ROOT/'host'),str(WHEEL)]
 import inspection
+from fd21c.messages import t
 
 TYPES={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.js':'text/javascript; charset=utf-8',
        '.css':'text/css; charset=utf-8','.json':'application/json','.bin':'application/octet-stream','.png':'image/png'}
@@ -55,25 +56,27 @@ class Handler(BaseHTTPRequestHandler):
             self.headers.get('Origin')!='http://'+self.headers['Host'] or
             self.headers.get('X-Session')!=TOKEN or self.headers.get_content_type()!='application/json'):
             return self.send(403,{})
+        lang='zh'
         try:
             n=int(self.headers['Content-Length'])
             if not 0<n<=1024: raise ValueError
             obj=json.loads(self.rfile.read(n))
+            lang=obj.get('lang') if isinstance(obj,dict) and isinstance(obj.get('lang'),str) else 'zh'
             action=obj['action']
             port=obj.get('port','')
             if not isinstance(port,str) or action not in ('ports','stop','check','recover','blink','demo'):
                 raise ValueError
-        except (TypeError,KeyError,ValueError): return self.send(400,{'error':'请求无效'})
+        except (TypeError,KeyError,ValueError): return self.send(400,{'error':t('boot.bad_request',lang)})
         if action=='stop':
             STOP.set()
             return self.send(200,{'stopping':True})
-        if not LOCK.acquire(False): return self.send(409,{'error':'当前已有操作，请稍候。'})
+        if not LOCK.acquire(False): return self.send(409,{'error':t('boot.busy',lang)})
         try:
             STOP.clear()
             if action=='ports': res=inspection.ports()
             elif action=='demo' and obj.get('authorized') is not True:
-                return self.send(400,{'error':'请先确认测试主机。'})
-            else: res=inspection.run(action,port,STOP)
+                return self.send(400,{'error':t('boot.confirm_host',lang)})
+            else: res=inspection.run(action,port,STOP,lang)
         except Exception as e:
             return self.send(400,{'error':str(e)[:280]})
         finally: LOCK.release()

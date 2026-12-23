@@ -25,6 +25,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
+import messages
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = Path(__file__).resolve().parent
 FLASHER_DIR = ROOT / "web-flasher"
@@ -289,10 +291,10 @@ def fuzz_dir(run_id=None):
         return FUZZ_OUT
     if run_id:
         if not RUN_ID_RE.fullmatch(run_id):
-            raise BadRequest("run id 不合法")
+            raise BadRequest("srv.run_id_invalid")
         directory = FUZZ_OUT / run_id
         if not directory.is_dir():
-            raise BadRequest(f"项目不存在: {run_id}")
+            raise BadRequest("srv.project_not_found", run_id=run_id)
         return directory
     projects = [d for d in FUZZ_OUT.iterdir()
                 if d.is_dir() and ((d / "run.json").exists() or (d / "summary.json").exists())]
@@ -419,7 +421,7 @@ def extract_stages_from_jsonl(path: Path):
 
 def load_project_stages(project_id: str):
     if not RUN_ID_RE.fullmatch(project_id or ""):
-        raise BadRequest("项目 ID 不合法")
+        raise BadRequest("srv.project_id_invalid")
     pdir = FUZZ_OUT / project_id
     custom_path = pdir / "stages.json"
     baseline_path = pdir / "baseline.jsonl"
@@ -459,7 +461,7 @@ def ensure_fuzz_report(directory: Path, force: bool = False):
             errors="replace", timeout=60, env=child_env()
         )
         if proc.returncode != 0:
-            raise BadRequest(f"报告生成失败: {(proc.stderr or proc.stdout)[-300:]}")
+            raise BadRequest("srv.report_gen_failed", detail=(proc.stderr or proc.stdout)[-300:])
     if not md_path.is_file():
         return None
     return {
@@ -559,7 +561,7 @@ def start_job(kind, port, command, env=None, device=None, log_path=None):
     global JOB
     with STATE_LOCK:
         if JOB is not None:
-            raise BusyError("已有任务在占用 CONTROL，先停止再启动")
+            raise BusyError("srv.busy_start")
         RUNS.mkdir(parents=True, exist_ok=True)
         job = {"id": f"{kind}-{int(time.time())}", "kind": kind, "port": port, "device": device,
                "started": time.time(), "ended": None, "returncode": None, "lines": deque(maxlen=4000),
@@ -582,7 +584,7 @@ def stop_job():
     with STATE_LOCK:
         job = JOB
     if job is None:
-        raise BusyError("当前没有运行中的任务")
+        raise BusyError("srv.no_running_job")
     proc = job["proc"]
     proc.terminate()
     try:
@@ -593,11 +595,23 @@ def stop_job():
     return state_snapshot()
 
 
-class BusyError(RuntimeError):
+class AppError(RuntimeError):
+    """A user-facing error carrying a catalog key; localized at the response boundary."""
+
+    def __init__(self, key, **params):
+        self.key = key
+        self.params = params
+        super().__init__(messages.t(key, **params))  # str(exc) uses the default language
+
+    def localize(self, lang):
+        return messages.t(self.key, lang, **self.params)
+
+
+class BusyError(AppError):
     pass
 
 
-class BadRequest(RuntimeError):
+class BadRequest(AppError):
     pass
 
 
@@ -611,31 +625,31 @@ def list_ports():
 
 def run_diag(port, command, args):
     if command not in DIAG_COMMANDS:
-        raise BadRequest(f"未知诊断命令 {command}")
+        raise BadRequest("srv.unknown_diag", command=command)
     argv = [str(VENV_PY), "-m", "fd21c.cli", "--port", port, command] + args
     with STATE_LOCK:
         if JOB is not None:
-            raise BusyError("仿真/fuzz 正在占用 CONTROL，先停止再执行诊断")
+            raise BusyError("srv.busy_diag")
     try:
         proc = subprocess.run(argv, cwd=str(ROOT), capture_output=True, text=True,
                               encoding="utf-8", errors="replace", timeout=60, env=child_env())
     except subprocess.TimeoutExpired:
-        raise BadRequest("诊断命令超时（60 秒）")
+        raise BadRequest("srv.diag_timeout")
     return {"command": command, "port": port, "returncode": proc.returncode,
             "stdout": proc.stdout, "stderr": proc.stderr}
 
 
 def checked_port(value):
     if not isinstance(value, str) or not PORT_RE.fullmatch(value):
-        raise BadRequest("端口名不合法")
+        raise BadRequest("srv.port_invalid")
     return value
 
 
 def checked_text(value, limit=200):
     if not isinstance(value, str) or not value or len(value) > limit:
-        raise BadRequest(f"文本需为 1..{limit} 个字符")
+        raise BadRequest("srv.text_len", limit=limit)
     if any(ord(c) < 0x20 or ord(c) > 0x7E for c in value):
-        raise BadRequest("文本只支持可打印 ASCII（键盘报告按美式布局映射）")
+        raise BadRequest("srv.text_ascii_only")
     return value
 
 
@@ -650,21 +664,21 @@ def validate_field(field, value):
                                   integer=field.get("integer", False)))
     if kind == "select":
         if value not in field["options"]:
-            raise BadRequest(f"{field['label']}需为 {field['options']} 之一")
+            raise BadRequest("srv.field_select_oneof", label=field["label"], options=field["options"])
         return str(value)
     if kind == "bool":
         return "1" if value in (True, 1, "1", "true") else "0"
-    raise BadRequest(f"未知字段类型 {kind}")
+    raise BadRequest("srv.unknown_field_kind", kind=kind)
 
 
 def checked_image(value):
     if not isinstance(value, str) or not value:
-        raise BadRequest("需要磁盘镜像路径")
+        raise BadRequest("srv.image_required")
     path = Path(value)
     if path.suffix.lower() not in (".img", ".bin", ".iso"):
-        raise BadRequest("镜像需为 .img/.bin/.iso")
+        raise BadRequest("srv.image_ext")
     if not path.is_file():
-        raise BadRequest(f"镜像不存在: {path}")
+        raise BadRequest("srv.image_missing", path=path)
     return path.resolve()
 
 
@@ -672,9 +686,9 @@ def checked_number(value, low, high, integer=False):
     try:
         number = int(value) if integer else float(value)
     except (TypeError, ValueError):
-        raise BadRequest("数值参数不合法")
+        raise BadRequest("srv.number_invalid")
     if not low <= number <= high:
-        raise BadRequest(f"数值需在 {low}..{high} 之间")
+        raise BadRequest("srv.number_range", low=low, high=high)
     return number
 
 
@@ -696,7 +710,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _local_only(self):
         if self.client_address[0] not in ("127.0.0.1", "::1"):
-            self._json(403, {"error": "只接受本机回环访问"})
+            self._json(403, {"error": messages.t("srv.loopback_only", self._lang())})
             return False
         return True
 
@@ -732,17 +746,32 @@ class Handler(BaseHTTPRequestHandler):
         query = dict(pair.split("=", 1) for pair in urlparse(self.path).query.split("&") if "=" in pair)
         return query.get(name, default)
 
+    def _lang(self):
+        # Per-request UI language: ?lang=.. first, then the X-Lang header, else the default (zh).
+        lang = self._query("lang") or self.headers.get("X-Lang") or messages.DEFAULT_LANG
+        return messages.normalize_lang(lang)
+
+    def _localize_device(self, key, spec, lang):
+        # Translate only the human-readable values; keys, script and field structure stay intact.
+        out = dict(id=key, **spec)
+        out["title"] = messages.t(f"srv.dev.{key}.title", lang)
+        out["detail"] = messages.t(f"srv.dev.{key}.detail", lang)
+        if spec.get("fields"):
+            out["fields"] = [dict(field, label=messages.t(f"srv.dev.{key}.field.{field['name']}", lang))
+                             for field in spec["fields"]]
+        return out
+
     def _body(self):
         length = int(self.headers.get("Content-Length") or 0)
         if length > 64 * 1024:
-            raise BadRequest("请求体过大")
+            raise BadRequest("srv.body_too_large")
         raw = self.rfile.read(length) if length else b"{}"
         try:
             data = json.loads(raw or b"{}")
         except json.JSONDecodeError:
-            raise BadRequest("请求体不是合法 JSON")
+            raise BadRequest("srv.body_not_json")
         if not isinstance(data, dict):
-            raise BadRequest("请求体需为 JSON 对象")
+            raise BadRequest("srv.body_not_object")
         return data
 
     def _static(self, name, base_dir=WEB_DIR):
@@ -768,11 +797,11 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local_only():
             return
         if not self._host_ok():
-            return self._json(403, {"error": "Host 需为本机回环地址"})
+            return self._json(403, {"error": messages.t("srv.host_loopback", self._lang())})
         try:
             return self._get()
         except BadRequest as exc:
-            return self._json(400, {"error": str(exc)})
+            return self._json(400, {"error": exc.localize(self._lang())})
         except Exception as exc:
             return self._json(500, {"error": f"{type(exc).__name__}: {exc}"})
 
@@ -788,7 +817,7 @@ class Handler(BaseHTTPRequestHandler):
             fw_id = self._query("id")
             match = next((f for f in discover_firmwares() if f["id"] == fw_id), None)
             if match is None:
-                return self._json(404, {"error": "未找到指定的固件文件"})
+                return self._json(404, {"error": messages.t("srv.firmware_not_found", self._lang())})
             body = (ROOT / match["relpath"]).read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "application/octet-stream")
@@ -810,7 +839,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/state":
             return self._json(200, state_snapshot())
         if path == "/api/devices":
-            return self._json(200, {"devices": [dict(id=key, **spec) for key, spec in DEVICES.items()]})
+            lang = self._lang()
+            return self._json(200, {"devices": [self._localize_device(key, spec, lang)
+                                                for key, spec in DEVICES.items()]})
         if path == "/api/automation/scripts":
             return self._json(200, {"scripts": self._list_automations()})
         if path == "/api/log":
@@ -828,7 +859,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/fuzz/projects/stages":
             project_id = self._query("project")
             if not project_id:
-                raise BadRequest("缺少 project 参数")
+                raise BadRequest("srv.missing_project_param")
             return self._json(200, load_project_stages(project_id))
         if path == "/api/fuzz/runs":
             project = self._query("project")
@@ -844,7 +875,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 results = json.loads(summary.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError) as exc:
-                return self._json(500, {"error": f"读取 summary 失败: {exc}"})
+                return self._json(500, {"error": messages.t("srv.summary_read_failed", self._lang(), detail=exc)})
             cases = [{"case": r["case"],
                       "stderr": (directory / f"case-{r['case']:02d}.stderr.txt").exists()}
                      for r in results]
@@ -859,7 +890,7 @@ class Handler(BaseHTTPRequestHandler):
             run_meta = load_json(directory / "run.json", {})
             base = query.get("base") or run_meta.get("base") or "vendor"
             if base not in ("vendor", "hid", "msc", "cdc", "uas"):
-                return self._json(400, {"error": "base 需为 vendor/hid/msc/cdc/uas"})
+                return self._json(400, {"error": messages.t("srv.base_oneof", self._lang())})
             try:
                 import fuzz_model
                 device = fuzz_model.base_device(base)
@@ -910,13 +941,13 @@ class Handler(BaseHTTPRequestHandler):
             directory = fuzz_dir(self._query("run"))
             data = ensure_fuzz_report(directory, force=False)
             if data is None:
-                return self._json(404, {"error": "该项目尚无报告，先运行 fuzz 或点生成"})
+                return self._json(404, {"error": messages.t("srv.no_report_yet", self._lang())})
             return self._json(200, data)
         if re.fullmatch(r"/api/fuzz/case/\d{1,2}/packets", path):
             index = int(path.split("/")[4])
             trace = fuzz_dir(self._query("run")) / f"case-{index:02d}.jsonl"
             if not trace.is_file():
-                return self._json(404, {"error": "该例没有 trace"})
+                return self._json(404, {"error": messages.t("srv.case_no_trace", self._lang())})
             packets = []
             pending = None
             for line in trace.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -946,7 +977,7 @@ class Handler(BaseHTTPRequestHandler):
                                           "trace": "jsonl"}[kind]
             target = fuzz_dir(self._query("run")) / name
             if not target.is_file():
-                return self._json(404, {"error": "该例没有这个文件"})
+                return self._json(404, {"error": messages.t("srv.case_no_file", self._lang())})
             return self._json(200, {"case": index, "kind": kind, "text": target.read_text(encoding="utf-8", errors="replace")})
         if path == "/api/agent/config":
             config = agent_mod.load_config()
@@ -963,9 +994,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local_only():
             return
         if not self._host_ok():
-            return self._json(403, {"error": "Host 需为本机回环地址"})
+            return self._json(403, {"error": messages.t("srv.host_loopback", self._lang())})
         if not self._origin_ok():
-            return self._json(403, {"error": "跨源请求被拒绝"})
+            return self._json(403, {"error": messages.t("srv.cross_origin", self._lang())})
         path = urlparse(self.path).path
         try:
             body = self._body()
@@ -989,7 +1020,7 @@ class Handler(BaseHTTPRequestHandler):
                 directory = fuzz_dir(body.get("run"))
                 data = ensure_fuzz_report(directory, force=True)
                 if data is None:
-                    raise BadRequest("当前运行尚无用例数据，无法生成报告")
+                    raise BadRequest("srv.no_case_data")
                 return self._json(200, data)
             if path == "/api/stop":
                 return self._json(200, stop_job())
@@ -1006,7 +1037,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/fuzz/projects/stages":
                 pid = str(body.get("project", "")).strip()
                 if not RUN_ID_RE.fullmatch(pid):
-                    raise BadRequest("项目 ID 不合法")
+                    raise BadRequest("srv.project_id_invalid")
                 pdir = FUZZ_OUT / pid
                 pdir.mkdir(parents=True, exist_ok=True)
                 custom_path = pdir / "stages.json"
@@ -1015,11 +1046,11 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json(200, load_project_stages(pid))
                 raw_stages = body.get("stages")
                 if not isinstance(raw_stages, list):
-                    raise BadRequest("stages 需为数组")
+                    raise BadRequest("srv.stages_array")
                 cleaned = []
                 for idx, item in enumerate(raw_stages):
                     if not isinstance(item, dict) or not str(item.get("stage", "")).strip():
-                        raise BadRequest(f"第 {idx + 1} 项缺少 stage 名称")
+                        raise BadRequest("srv.stage_missing_name", n=idx + 1)
                     st = str(item["stage"]).strip()
                     occ = checked_number(item.get("occ", 1), 1, 999, integer=True)
                     entry = {"stage": st, "occ": occ, "enabled": bool(item.get("enabled", True))}
@@ -1036,9 +1067,9 @@ class Handler(BaseHTTPRequestHandler):
                 name = str(body.get("name", "")).strip()
                 base = body.get("base", "vendor")
                 if not name or len(name) > 40:
-                    raise BadRequest("项目名需 1..40 字符")
+                    raise BadRequest("srv.project_name_len")
                 if base not in BASE_SCRIPT:
-                    raise BadRequest("基设备需为 vendor/hid/msc/cdc/uas")
+                    raise BadRequest("srv.base_device_oneof")
                 slug = re.sub(r"[^A-Za-z0-9_-]+", "-", name).strip("-") or "project"
                 pid = f"{slug}-{time.strftime('%H%M%S')}"
                 projects = load_projects()
@@ -1054,10 +1085,10 @@ class Handler(BaseHTTPRequestHandler):
                 projects = load_projects()
                 entry = next((e for e in projects if e["id"] == body.get("project")), None)
                 if entry is None:
-                    raise BadRequest("项目不存在")
+                    raise BadRequest("srv.project_missing")
                 with STATE_LOCK:
                     if JOB is not None:
-                        raise BusyError("有任务占用 CONTROL，先停止再初始化")
+                        raise BusyError("srv.busy_init")
                 threading.Thread(target=capture_baseline, args=(entry, checked_port(body.get("port"))),
                                  daemon=True).start()
                 return self._json(200, {"started": True})
@@ -1069,18 +1100,18 @@ class Handler(BaseHTTPRequestHandler):
                 if "write_dirs" in body:
                     dirs = body["write_dirs"]
                     if not isinstance(dirs, list) or not dirs:
-                        raise BadRequest("write_dirs 需为非空列表")
+                        raise BadRequest("srv.write_dirs_list")
                     for entry in dirs:
                         resolved = (ROOT / entry).resolve()
                         if ROOT not in resolved.parents or resolved.name in (".venv", "Binaries"):
-                            raise BadRequest(f"write_dirs 不允许: {entry}")
+                            raise BadRequest("srv.write_dirs_forbidden", entry=entry)
                     config["write_dirs"] = dirs
                 agent_mod.save_config(config)
                 return self._json(200, {"ok": True})
             if path == "/api/agent/chat":
                 message = str(body.get("message", "")).strip()
                 if not message:
-                    raise BadRequest("消息为空")
+                    raise BadRequest("srv.message_empty")
                 AGENT.start(message)
                 return self._json(200, {"ok": True})
             if path == "/api/agent/stop":
@@ -1088,15 +1119,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, {"ok": True})
             if path == "/api/agent/reset":
                 if AGENT.busy():
-                    raise BusyError("Agent 正在运行，请先停止再重置上下文")
+                    raise BusyError("srv.busy_reset")
                 AGENT.history.clear()
                 return self._json(200, {"ok": True})
             if path == "/api/verify_board":
                 return self._json(200, self._verify_board(body))
         except BadRequest as exc:
-            return self._json(400, {"error": str(exc)})
+            return self._json(400, {"error": exc.localize(self._lang())})
         except BusyError as exc:
-            return self._json(409, {"error": str(exc)})
+            return self._json(409, {"error": exc.localize(self._lang())})
         except Exception as exc:
             return self._json(500, {"error": f"{type(exc).__name__}: {exc}"})
         return self._json(404, {"error": "not found"})
@@ -1118,10 +1149,10 @@ class Handler(BaseHTTPRequestHandler):
         operator = str(body.get("operator", "")).strip()[:40] or "WebConsole"
         with STATE_LOCK:
             if JOB is not None:
-                raise BusyError("仿真/fuzz 正在占用 CONTROL，先停止再执行开箱验收")
+                raise BusyError("srv.busy_verify")
         script = ROOT / "scripts" / "verify_board.py"
         if not script.is_file():
-            raise BadRequest("未找到 scripts/verify_board.py")
+            raise BadRequest("srv.verify_script_missing")
         out_dir = ROOT / "acceptance-reports"
         out_dir.mkdir(parents=True, exist_ok=True)
         before = {p.name for p in out_dir.glob("*.md")}
@@ -1131,7 +1162,7 @@ class Handler(BaseHTTPRequestHandler):
             proc = subprocess.run(argv, cwd=str(ROOT), capture_output=True, text=True,
                                   encoding="utf-8", errors="replace", timeout=90, env=child_env())
         except subprocess.TimeoutExpired:
-            raise BadRequest("开箱验收超时（90 秒）")
+            raise BadRequest("srv.verify_timeout")
         after = sorted((p for p in out_dir.glob("*.md") if p.name not in before),
                        key=lambda p: p.stat().st_mtime, reverse=True)
         report_path = after[0] if after else None
@@ -1144,7 +1175,7 @@ class Handler(BaseHTTPRequestHandler):
         port = checked_port(body.get("port"))
         device = body.get("device")
         if device not in DEVICES:
-            raise BadRequest("未知设备脚本")
+            raise BadRequest("srv.unknown_device")
         spec = DEVICES[device]
         env = dict(os.environ)
         for field in spec.get("fields", []):
@@ -1155,7 +1186,7 @@ class Handler(BaseHTTPRequestHandler):
         if device == "badusb" and str(body.get("payload", "")).strip():
             payload = Path(str(body["payload"]).strip())
             if not payload.is_file() or payload.suffix != ".json":
-                raise BadRequest("payload 需为存在的 .json 文件")
+                raise BadRequest("srv.payload_json")
             env["FD21C_PAYLOAD"] = str(payload.resolve())
         image_arg = checked_image(body.get("image")) if spec.get("image") else None
         log_path = None
@@ -1173,12 +1204,13 @@ class Handler(BaseHTTPRequestHandler):
     def _validate_automation(self, body):
         steps = body.get("steps")
         if not isinstance(steps, list) or not steps:
-            raise BadRequest("请至少添加一个编排步骤")
+            raise BadRequest("srv.auto_need_step")
         mode = body.get("mode", "abs")
         if mode not in ("abs", "rel"):
-            raise BadRequest("坐标模式需为 abs 或 rel")
+            raise BadRequest("srv.coord_mode")
+        untitled = messages.t("srv.untitled_flow", self._lang())
         return {
-            "name": str(body.get("name", "未命名编排")).strip()[:60] or "未命名编排",
+            "name": str(body.get("name", untitled)).strip()[:60] or untitled,
             "mode": mode,
             "width": checked_number(body.get("width", 1920), 100, 10000, integer=True),
             "height": checked_number(body.get("height", 1080), 100, 10000, integer=True),
@@ -1200,10 +1232,10 @@ class Handler(BaseHTTPRequestHandler):
     def _resolve_auto_file(self, script_id):
         sid = str(script_id or "").strip()
         if not sid or "/" in sid or "\\" in sid or ".." in sid:
-            raise BadRequest("方案 ID 不合法")
+            raise BadRequest("srv.flow_id_invalid")
         target = (AUTO_DIR / f"{sid}.json").resolve()
         if AUTO_DIR.resolve() not in target.parents:
-            raise BadRequest("方案路径越界")
+            raise BadRequest("srv.flow_path_oob")
         return target
 
     def _save_automation(self, body):
@@ -1222,14 +1254,14 @@ class Handler(BaseHTTPRequestHandler):
     def _delete_automation(self, body):
         target = self._resolve_auto_file(body.get("id"))
         if not target.is_file():
-            raise BadRequest("方案不存在")
+            raise BadRequest("srv.flow_missing")
         target.unlink()
         return {"deleted": body.get("id"), "scripts": self._list_automations()}
 
     def _batch_delete_automations(self, body):
         ids = body.get("ids")
         if not isinstance(ids, list) or not ids:
-            raise BadRequest("请先勾选要删除的方案")
+            raise BadRequest("srv.flow_pick_delete")
         deleted = []
         for sid in ids:
             target = self._resolve_auto_file(sid)
@@ -1241,12 +1273,12 @@ class Handler(BaseHTTPRequestHandler):
     def _duplicate_automation(self, body):
         src = self._resolve_auto_file(body.get("id"))
         if not src.is_file():
-            raise BadRequest("原方案不存在")
+            raise BadRequest("srv.flow_src_missing")
         data = load_json(src, None)
         if not isinstance(data, dict):
-            raise BadRequest("原方案格式损坏")
+            raise BadRequest("srv.flow_src_corrupt")
         base_name = str(data.get("name", src.stem)).strip()
-        data["name"] = f"{base_name}-副本"
+        data["name"] = messages.t("srv.copy_suffix", self._lang(), name=base_name)
         return self._save_automation(data)
 
     def _run_automation(self, body):
@@ -1266,7 +1298,8 @@ class Handler(BaseHTTPRequestHandler):
         }
         command = [str(VENV_PY), "-m", "fd21c.runner", "--port", port, "--log", str(log_path),
                    str(EXAMPLES / "hid_automation.py"), str(wf_path)]
-        job = start_job("automation", port, command, env=env, device=f"键鼠编排 · {wf['name']}", log_path=log_path)
+        job = start_job("automation", port, command, env=env,
+                        device=messages.t("srv.job_automation", self._lang(), name=wf["name"]), log_path=log_path)
         return state_snapshot() | {"job_id": job["id"], "script": str(wf_path)}
 
     def _fuzz(self, body):
@@ -1278,7 +1311,7 @@ class Handler(BaseHTTPRequestHandler):
         mode = body.get("model") or "stage"
         base = body.get("base", "vendor")
         if base not in BASE_SCRIPT:
-            raise BadRequest("基设备需为 vendor/hid/msc/cdc/uas")
+            raise BadRequest("srv.base_device_oneof")
         seed = checked_number(body.get("seed", 0), 0, 2 ** 31 - 1, integer=True)
         project = ensure_project(base, mode=mode, seed=seed)
         if body.get("project"):
@@ -1286,7 +1319,7 @@ class Handler(BaseHTTPRequestHandler):
             projects = load_projects()
             project = next((e for e in projects if e["id"] == wanted), project)
             if project["base"] != base:
-                raise BadRequest("基设备与项目不符；请选项目对应的基设备或新建项目")
+                raise BadRequest("srv.base_project_mismatch")
         command += ["--project", project["id"]]
         if mode in ("model", "stage"):
             max_cases = checked_number(body.get("max_cases", max(400, cases)), 1, 5000, integer=True)
@@ -1309,7 +1342,7 @@ class Handler(BaseHTTPRequestHandler):
                     matching = [t for t in traces if t.name.startswith(prefixes)]
                     picked = (matching or traces)[-1] if (matching or traces) else None
                 if picked is None:
-                    raise BadRequest("stage 模式需要先录制一次基线（点击“录制基线”）")
+                    raise BadRequest("srv.stage_need_baseline")
                 command += ["--stage-mode", "--stages", str(picked),
                             "--count-cap", str(checked_number(body.get("count_cap", 2), 1, 10, integer=True))]
             else:
@@ -1341,11 +1374,11 @@ class Handler(BaseHTTPRequestHandler):
         port = checked_port(body.get("port"))
         run_id = str(body.get("run", "")).strip()
         if not run_id:
-            raise BadRequest("请先选择一个历史运行再续跑")
+            raise BadRequest("srv.resume_pick_run")
         directory = fuzz_dir(run_id)
         meta = load_json(directory / "run.json", {})
         if not meta:
-            raise BadRequest("该运行缺少 run.json，无法续跑")
+            raise BadRequest("srv.resume_no_runjson")
         cases = int(meta.get("cases", 30))
         mode = meta.get("mode") or "stage"
         base = meta.get("base") or "vendor"
@@ -1364,7 +1397,7 @@ class Handler(BaseHTTPRequestHandler):
             if mode == "stage":
                 stages_file = meta.get("stages")
                 if not stages_file or not Path(stages_file).is_file():
-                    raise BadRequest("续跑所需的 stages 文件不存在")
+                    raise BadRequest("srv.resume_no_stages")
                 command += ["--stage-mode", "--stages", str(stages_file), "--count-cap", str(count_cap)]
             else:
                 command += ["--model"]
@@ -1383,7 +1416,7 @@ class Handler(BaseHTTPRequestHandler):
         summary = load_json(directory / "summary.json", [])
         row = next((r for r in summary if int(r.get("case", -1)) == case_idx), None)
         if row is None:
-            raise BadRequest(f"未在运行 {directory.name} 中找到 case {case_idx}")
+            raise BadRequest("srv.case_not_found", run=directory.name, case=case_idx)
         base = meta.get("base") or "vendor"
         env = {"PYTHONPATH": str(ROOT / "host"), "FD21C_FUZZ_BASE": base}
         spec_key = row.get("spec_key")
@@ -1401,13 +1434,13 @@ class Handler(BaseHTTPRequestHandler):
         import shutil
         run_id = str(body.get("run", "")).strip()
         if not run_id or run_id == "legacy" or not RUN_ID_RE.fullmatch(run_id):
-            raise BadRequest("该运行 ID 不可删除")
+            raise BadRequest("srv.run_undeletable")
         with STATE_LOCK:
             if JOB is not None and JOB.get("run_id") == run_id:
-                raise BusyError("该运行正在执行中，请先停止任务再删除")
+                raise BusyError("srv.run_busy_delete")
         target = (FUZZ_OUT / run_id).resolve()
         if FUZZ_OUT.resolve() not in target.parents or not target.is_dir():
-            raise BadRequest("历史运行不存在")
+            raise BadRequest("srv.run_missing")
         shutil.rmtree(target)
         return {"deleted": run_id}
 
@@ -1416,7 +1449,7 @@ class Handler(BaseHTTPRequestHandler):
         label = body.get("label", "FD21C")
         if (not isinstance(label, str) or not 1 <= len(label) <= 11
                 or any(ord(c) < 0x20 or ord(c) > 0x7E for c in label)):
-            raise BadRequest("卷标需为 1..11 个可打印 ASCII 字符")
+            raise BadRequest("srv.label_len")
         directory = ROOT / "disk-images"
         directory.mkdir(exist_ok=True)
         target = directory / f"fd21c-{size}mib-{time.strftime('%Y%m%d-%H%M%S')}.img"
@@ -1425,7 +1458,7 @@ class Handler(BaseHTTPRequestHandler):
                               cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
                               errors="replace", timeout=60, env=child_env())
         if proc.returncode != 0 or not target.is_file():
-            raise BadRequest(f"镜像生成失败: {(proc.stderr or proc.stdout)[-400:]}")
+            raise BadRequest("srv.image_gen_failed", detail=(proc.stderr or proc.stdout)[-400:])
         return {"path": str(target), "size_mib": size}
 
     def _sse(self):
@@ -1465,18 +1498,18 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="FD21C 本地 Web 控制服务")
+    parser = argparse.ArgumentParser(description=messages.t("srv.cli_description"))
     parser.add_argument("--port", type=int, default=8713)
-    parser.add_argument("--host", default="127.0.0.1", help="只允许回环地址")
+    parser.add_argument("--host", default="127.0.0.1", help=messages.t("srv.cli_host_help"))
     args = parser.parse_args()
     if args.host not in ("127.0.0.1", "::1", "localhost"):
-        parser.error("控制服务只允许绑定回环地址：它能向目标主机注入按键并运行 fuzz")
+        parser.error(messages.t("srv.cli_bind_loopback"))
     if not VENV_PY.is_file():
-        parser.error(f"未找到 {VENV_PY}，请先运行 setup.ps1")
+        parser.error(messages.t("srv.cli_venv_missing", path=VENV_PY))
     RUNS.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     server.daemon_threads = True
-    print(f"FD21C 控制界面: http://{args.host}:{args.port}/  (Ctrl+C 停止)")
+    print(messages.t("srv.startup", host=args.host, port=args.port))
     try:
         server.serve_forever()
     except KeyboardInterrupt:

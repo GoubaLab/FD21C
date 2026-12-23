@@ -1,4 +1,5 @@
 # 环境启动与固件更新
+> **语言 / Language:** 中文 · [English](setup.en.md)
 
 FD21C RevC4.6 提供 macOS 与 Windows x64 离线交付包，并支持单线日常升级与首次恢复两种固件更新方式。
 

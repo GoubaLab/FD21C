@@ -1,4 +1,5 @@
 # USB 协议 Fuzz 工作台
+> **语言 / Language:** 中文 · [English](usb_fuzzing.en.md)
 
 FD21C 的 Fuzz 引擎对标 `umap2` 与 `Kitty` 的架构思路，每条用例独立进程运行并保留完整 `.jsonl` 抓包，支持跨阶段均衡轮询、自定义 Stage 编辑、断点续跑与单条重放。
 

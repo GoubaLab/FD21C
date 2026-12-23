@@ -2,6 +2,7 @@ import { WebUsbTransport, IspFlasher } from './isp.js';
 import { SerialUpdater } from './serial.js';
 import { loadRelease } from './release.js';
 import { mountDeviceIdentity } from './device-identity.js';
+import { t, applyStatic, wireToggles, onChange, setLang } from './i18n.js';
 
 const byId = id => document.getElementById(id);
 const elements = Object.fromEntries([
@@ -27,7 +28,7 @@ const state = {
   session: 0, loadGeneration: 0, logs: [],
 };
 const supported = () => window.isSecureContext && Boolean(state.mode === 'update' ? navigator.serial : navigator.usb);
-const recovery = () => state.mode === 'update' ? '保持 CONTROL 连接，按一下 RESET（不要按 BOOT），再重新连接升级。' : '保持两根 USB 线连接，重新按 BOOT 和 RESET 进入 ISP，再连接并烧录。';
+const recovery = () => t(state.mode === 'update' ? 'recovery.update' : 'recovery.install');
 
 function log(message) {
   state.logs.push(`[${new Date().toLocaleTimeString('zh-CN', {hour12: false})}] ${String(message)}`);
@@ -40,9 +41,9 @@ function log(message) {
 
 function renderEnvCheck() {
   const checks = [
-    ['env-secure', Boolean(window.isSecureContext), '已就绪', '需 HTTPS / localhost'],
-    ['env-serial', Boolean(navigator?.serial), '已支持', '当前浏览器不支持'],
-    ['env-usb', Boolean(navigator?.usb), '已支持', '当前浏览器不支持'],
+    ['env-secure', Boolean(window.isSecureContext), t('env.ready'), t('env.needSecure')],
+    ['env-serial', Boolean(navigator?.serial), t('env.supported'), t('env.unsupported')],
+    ['env-usb', Boolean(navigator?.usb), t('env.supported'), t('env.unsupported')],
   ];
   for (const [id, ok, okText, badText] of checks) {
     const el = elements[id];
@@ -65,18 +66,18 @@ function switchTab(name) {
 
 function renderMode() {
   const update = state.mode === 'update';
-  elements['header-mode-tag'].textContent = update ? 'CONTROL 单线升级' : 'TARGET 首次安装 / 救援';
-  elements['setup-title'].textContent = update ? '只接 CONTROL 到电脑' : '首次安装：连接两个接口';
-  elements['step-one-title'].textContent = update ? '连接一根 USB 线' : '两根线接同一台电脑';
-  elements['step-one-copy'].textContent = update ? 'CONTROL 直接接电脑，同时供电和传输升级数据。TARGET 无需连接。' : 'CONTROL 直接接电脑供电；TARGET 用数据线接同一台电脑传输安装镜像。无需额外电源。';
-  elements['step-two-title'].textContent = update ? '选择 CONTROL 串口' : '按键进入厂家 ISP';
-  elements['step-two-copy'].textContent = update ? '点击“连接设备”，选择 CH341 串口。连接时会发 DTR 脉冲自动复位进引导程序；未连接时按一下 RESET，不要按 BOOT。' : '按住 BOOT，按下并松开 RESET，再松开 BOOT。';
-  elements['step-three-title'].textContent = update ? '校验后升级' : '选择下载设备';
-  elements['step-three-copy'].textContent = update ? '核对板卡，点击“烧录并校验”。完整应用校验通过后才会提交并发送启动指令。' : '点击“连接设备”，选择 TARGET 的 WCH USB ISP。将安装引导程序及配套应用，今后可用 CONTROL 单线升级。';
-  elements['connection-note-copy'].textContent = update ? '首次需安装 CONTROL 引导程序。旧版固件或空白芯片请切换“首次安装 / 救援”。连接前退出其他串口工具。' : 'TARGET 无法单独供整板电。请保留 CONTROL 连接；首次安装会覆盖现有程序及引导区。';
-  elements['download-interface'].textContent = update ? 'CONTROL / Web Serial' : 'TARGET / USB ISP';
-  elements['device-id-label'].textContent = update ? '板卡标识' : '芯片 UID';
-  elements['confirmation-note'].textContent = update ? '仅升级应用区，保留 CONTROL 引导程序。' : '厂家 ISP 无法确认 PCB 型号；完整安装镜像会覆盖引导区。';
+  elements['header-mode-tag'].textContent = t(update ? 'mode.update.tag' : 'mode.install.tag');
+  elements['setup-title'].textContent = t(update ? 'setup.title.update' : 'setup.title.install');
+  elements['step-one-title'].textContent = t(update ? 'step1.title.update' : 'step1.title.install');
+  elements['step-one-copy'].textContent = t(update ? 'step1.copy.update' : 'step1.copy.install');
+  elements['step-two-title'].textContent = t(update ? 'step2.title.update' : 'step2.title.install');
+  elements['step-two-copy'].textContent = t(update ? 'step2.copy.update' : 'step2.copy.install');
+  elements['step-three-title'].textContent = t(update ? 'step3.title.update' : 'step3.title.install');
+  elements['step-three-copy'].textContent = t(update ? 'step3.copy.update' : 'step3.copy.install');
+  elements['connection-note-copy'].textContent = t(update ? 'connNote.update' : 'connNote.install');
+  elements['download-interface'].textContent = t(update ? 'download.update' : 'download.install');
+  elements['device-id-label'].textContent = t(update ? 'idLabel.update' : 'idLabel.install');
+  elements['confirmation-note'].textContent = t(update ? 'confirmNote.update' : 'confirmNote.install');
   elements['reset-callout'].hidden = !update;
   for (const mode of ['update', 'install']) {
     const button = elements[`mode-${mode}`];
@@ -85,13 +86,13 @@ function renderMode() {
     button.classList.toggle('button-secondary', state.mode !== mode);
   }
   elements['environment-notice'].hidden = supported();
-  elements['environment-notice'].textContent = !window.isSecureContext ? '请通过 HTTPS 或 localhost 打开网页。' : `当前浏览器未提供 ${update ? 'Web Serial' : 'WebUSB'}。请使用支持此功能的桌面 Chrome / Edge。`;
+  elements['environment-notice'].textContent = !window.isSecureContext ? t('notice.insecure') : t('notice.noFeature', {feature: update ? 'Web Serial' : 'WebUSB'});
 }
 
 function renderControls() {
   const busy = state.connecting || state.flashing || state.identityBusy;
   elements['connect-button'].disabled = !supported() || busy;
-  elements['connect-button'].textContent = state.connecting ? '正在连接…' : state.flasher ? '断开设备' : '连接设备 ↗';
+  elements['connect-button'].textContent = state.connecting ? t('connect.connecting') : state.flasher ? t('connect.disconnect') : t('connect.default');
   elements['board-confirmation'].disabled = busy;
   elements['reload-button'].disabled = busy || state.loading;
   elements['local-firmware-button'].disabled = busy || state.loading;
@@ -99,14 +100,14 @@ function renderControls() {
   elements['restore-bundled-button'].disabled = busy || state.loading;
   for (const mode of ['update', 'install']) elements[`mode-${mode}`].disabled = busy;
   elements['flash-button'].disabled = busy || !supported() || !state.flasher || !state.release || state.release.role !== state.mode || !elements['board-confirmation'].checked;
-  elements['flash-button-label'].textContent = state.flashing ? '正在烧录，请保持连接…' : '烧录并校验';
-  elements['connection-state'].textContent = state.connecting ? '连接中' : state.flasher ? '已连接' : '未连接';
+  elements['flash-button-label'].textContent = state.flashing ? t('flashLabel.busy') : t('flashLabel.idle');
+  elements['connection-state'].textContent = state.connecting ? t('state.connecting') : state.flasher ? t('state.connected') : t('state.disconnected');
   elements['connection-badge'].classList.toggle('connected', Boolean(state.flasher));
   elements['device-details'].hidden = !state.info;
-  elements['action-hint'].textContent = state.identityBusy ? '设备体检正在使用 CONTROL 接口，请等待完成。'
-    : state.flashing ? (state.mode === 'update' ? '保持 CONTROL 连接，等待写入和校验完成。' : '保持两根 USB 线连接，等待写入和校验完成。')
-    : !supported() ? '请使用受支持的浏览器。' : !state.release ? (state.loading ? '正在校验配套固件…' : '固件未就绪，请重新加载固件。')
-    : !state.flasher ? '连接设备并确认板卡后，即可开始烧录。' : !elements['board-confirmation'].checked ? '请确认板卡型号和覆盖现有程序，再开始烧录。' : '设备和固件已就绪，点击后开始擦除并写入。';
+  elements['action-hint'].textContent = state.identityBusy ? t('hint.identityBusy')
+    : state.flashing ? t(state.mode === 'update' ? 'hint.flashing.update' : 'hint.flashing.install')
+    : !supported() ? t('hint.unsupported') : !state.release ? (state.loading ? t('hint.loading') : t('hint.noRelease'))
+    : !state.flasher ? t('hint.needConnect') : !elements['board-confirmation'].checked ? t('hint.needConfirm') : t('hint.ready');
 }
 
 function showStatus(title, message, error = false, { showVerify = false } = {}) {
@@ -118,29 +119,29 @@ function showStatus(title, message, error = false, { showVerify = false } = {}) 
 }
 
 function errorText(error) {
-  if (error?.name === 'NotFoundError') return '未选择设备，请重试。';
-  if (error?.name === 'SecurityError') return '浏览器未授权访问，请检查网站权限。';
+  if (error?.name === 'NotFoundError') return t('err.noDevice');
+  if (error?.name === 'SecurityError') return t('err.security');
   return error?.message || String(error);
 }
 
 function displayValue(value) {
   if (ArrayBuffer.isView(value) || Array.isArray(value)) return Array.from(value, byte => Number(byte).toString(16).padStart(2, '0')).join(' ').toUpperCase();
-  return value == null ? '未知' : String(value);
+  return value == null ? t('val.unknown') : String(value);
 }
 
 async function closeQuietly(flasher) {
-  if (flasher) try { await flasher.close(); } catch (error) { log(`释放连接：${errorText(error)}`); }
+  if (flasher) try { await flasher.close(); } catch (error) { log(t('log.release', {error: errorText(error)})); }
 }
 
 async function disconnect() {
   const flasher = state.flasher; state.session++; state.device = null; state.flasher = null; state.info = null;
   elements['board-confirmation'].checked = false;
-  elements['device-summary'].textContent = state.mode === 'update' ? '选择 CONTROL 串口；连接时将自动复位进入升级模式。' : '进入 ISP 模式后，授权浏览器访问设备。';
+  elements['device-summary'].textContent = t(state.mode === 'update' ? 'dev.summary.update' : 'dev.summary.install');
   renderControls(); await closeQuietly(flasher);
 }
 
 function onProgress({phase, completed = 0, total = 0}) {
-  const names = {prepare: '准备烧录', erase: '擦除用户程序', write: '写入固件', verify: '校验固件', done: '校验完成'};
+  const names = {prepare: t('progress.prepare'), erase: t('progress.erase'), write: t('progress.write'), verify: t('progress.verify'), done: t('progress.done')};
   const amount = total > 0 ? Math.min(100, Math.max(0, Math.round(completed / total * 100))) : 0;
   elements['progress-area'].hidden = false;
   elements['progress-phase'].textContent = names[phase] || phase;
@@ -150,7 +151,7 @@ function onProgress({phase, completed = 0, total = 0}) {
 }
 
 async function sha256Hex(bytes) {
-  if (!globalThis.crypto?.subtle) return '不可用（需安全上下文）';
+  if (!globalThis.crypto?.subtle) return t('sha.unavailable');
   const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
 }
@@ -159,7 +160,7 @@ elements['connect-button'].addEventListener('click', async () => {
   if (!supported() || state.connecting || state.flashing || state.identityBusy) return;
   if (state.flasher) {
     state.connecting = true;
-    try { await disconnect(); log('已断开连接。'); } finally { state.connecting = false; renderControls(); }
+    try { await disconnect(); log(t('log.closed')); } finally { state.connecting = false; renderControls(); }
     return;
   }
   state.connecting = true; const session = ++state.session; let flasher; let slowHintTimer;
@@ -170,26 +171,26 @@ elements['connect-button'].addEventListener('click', async () => {
     const device = await (state.mode === 'update' ? SerialUpdater.requestPort() : WebUsbTransport.requestDevice());
     state.device = device;
     if (state.mode === 'update') {
-      elements['device-summary'].textContent = '正在发送 DTR 复位脉冲并握手引导程序…';
+      elements['device-summary'].textContent = t('dev.handshaking');
       slowHintTimer = setTimeout(() => {
         if (state.connecting && session === state.session) {
-          elements['device-summary'].textContent = '未检测到自动复位，请现在轻按一次板上的 RESET（不要按 BOOT）…';
+          elements['device-summary'].textContent = t('dev.noAutoReset');
         }
       }, 2000);
     }
     flasher = state.mode === 'update' ? new SerialUpdater(device, {onProgress, onLog: log}) : new IspFlasher(new WebUsbTransport(device), {onProgress, onLog: log});
     const info = await flasher.connect();
-    if (session !== state.session) throw new Error('连接期间设备已断开，请重新连接。');
+    if (session !== state.session) throw new Error(t('connect.lost'));
     state.flasher = flasher; state.info = info;
     elements['chip-name'].textContent = displayValue(info.chipName);
     elements['boot-version'].textContent = displayValue(info.bootloaderVersion);
     elements['device-uid'].textContent = displayValue(state.mode === 'update' ? info.boardId : info.uid);
-    elements['device-summary'].textContent = state.mode === 'update' ? (info.appValid === false ? '引导程序已连接，当前应用无效；可重新升级恢复。' : 'CONTROL 引导程序已连接。') : '厂家 ISP 已连接。';
-    log(`连接成功：${displayValue(info.chipName)}，${displayValue(info.bootloaderVersion)}。尚未擦写。`);
+    elements['device-summary'].textContent = state.mode === 'update' ? (info.appValid === false ? t('dev.connected.appInvalid') : t('dev.connected.update')) : t('dev.connected.install');
+    log(t('log.connected', {chip: displayValue(info.chipName), boot: displayValue(info.bootloaderVersion)}));
   } catch (error) {
     state.device = null; state.flasher = null; state.info = null;
-    log(`连接未完成：${errorText(error)}`);
-    showStatus('连接未完成', `${errorText(error)} ${recovery()}`, true);
+    log(t('log.connectFail', {error: errorText(error)}));
+    showStatus(t('op.connectFail'), t('op.connectFailMsg', {error: errorText(error), recovery: recovery()}), true);
     await closeQuietly(flasher);
   } finally {
     if (slowHintTimer) clearTimeout(slowHintTimer);
@@ -202,21 +203,21 @@ elements['flash-button'].addEventListener('click', async () => {
   state.flashing = true; const flasher = state.flasher, session = state.session;
   elements['operation-status'].hidden = true; elements['post-flash-actions'].hidden = true;
   onProgress({phase: 'prepare', completed: 0, total: 1}); renderControls();
-  log(`开始 ${state.mode}：${state.release.filename}（${state.release.size} bytes）。`);
+  log(t('log.flashStart', {mode: state.mode, file: state.release.filename, size: state.release.size}));
   try {
     const result = await flasher.flash(state.release.bytes);
     const connectionLost = session !== state.session;
     // CONTROL returns verified only after COMMIT's size/CRC acknowledgement.
     // A later RUN disconnect cannot undo that durable result.
-    if (connectionLost && !(state.mode === 'update' && result?.verified === true)) throw new Error('烧录期间连接已断开，无法确认本次结果。');
-    if (result?.verified !== true) throw new Error('未收到完整校验通过结果。');
+    if (connectionLost && !(state.mode === 'update' && result?.verified === true)) throw new Error(t('err.flashLostConn'));
+    if (result?.verified !== true) throw new Error(t('err.noVerify'));
     onProgress({phase: 'done', completed: 1, total: 1});
-    const message = state.mode === 'update' ? connectionLost ? '应用已校验提交；连接已断开。重新连接 CONTROL，按一下 RESET 运行（不要按 BOOT）。' : result.runAcknowledged === true ? '应用已校验提交，启动指令已确认。请使用主机工具或“设备体检”验证运行。' : '应用已校验提交，启动指令未确认；请按一下 RESET 运行（不要按 BOOT）。' : '确认 BOOT 已松开，按一下 RESET。以后升级只需连接 CONTROL。';
+    const message = state.mode === 'update' ? connectionLost ? t('msg.updateLostConn') : result.runAcknowledged === true ? t('msg.updateRunAck') : t('msg.updateNoRunAck') : t('msg.installDone');
     log(message);
-    showStatus('烧录与校验完成', message, false, { showVerify: true });
+    showStatus(t('op.flashDone'), message, false, { showVerify: true });
   } catch (error) {
-    log(`烧录未完成：${errorText(error)}`);
-    showStatus('烧录未完成', `${errorText(error)} 请导出日志。${recovery()}`, true);
+    log(t('log.flashFail', {error: errorText(error)}));
+    showStatus(t('op.flashFail'), t('op.flashFailMsg', {error: errorText(error), recovery: recovery()}), true);
   } finally {
     await disconnect(); state.flashing = false; renderControls();
   }
@@ -230,15 +231,15 @@ elements['copy-log-button'].addEventListener('click', async () => {
   const text = state.logs.join('\n');
   try {
     if (navigator?.clipboard?.writeText) await navigator.clipboard.writeText(text);
-    elements['copy-log-button'].textContent = '已复制';
-    setTimeout(() => { elements['copy-log-button'].textContent = '复制日志'; }, 1500);
+    elements['copy-log-button'].textContent = t('log.copied');
+    setTimeout(() => { elements['copy-log-button'].textContent = t('log.copy'); }, 1500);
   } catch {
-    log('浏览器未允许写入剪贴板，请改用“导出日志”。');
+    log(t('clipboard.denied'));
   }
 });
 
 elements['export-log-button'].addEventListener('click', () => {
-  const text = [`FD21C RevC4.6 ${state.mode} 日志`, `导出时间：${new Date().toISOString()}`, `固件 SHA-256：${state.release?.sha256 || '未加载'}`, '', ...state.logs, ''].join('\n');
+  const text = [t('log.exportHeader', {mode: state.mode}), t('log.exportTime', {time: new Date().toISOString()}), t('log.exportSha', {sha: state.release?.sha256 || t('log.shaNone')}), '', ...state.logs, ''].join('\n');
   const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'})), link = document.createElement('a');
   link.href = url; link.download = `fd21c-flash-${Date.now()}.txt`; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -258,23 +259,23 @@ elements['local-firmware-input'].addEventListener('change', async () => {
   try {
     const bytes = new Uint8Array(await file.arrayBuffer());
     if (bytes.length < 8 || bytes.length > maxBytes) {
-      throw new Error(`本地固件大小超限（${bytes.length} B，允许 8 B ~ ${maxBytes / 1024} KiB）。`);
+      throw new Error(t('local.sizeLimit', {bytes: bytes.length, kib: maxBytes / 1024}));
     }
     const sha256 = await sha256Hex(bytes);
     state.loadGeneration++;
     state.customFirmware = true;
-    state.release = { bytes, role: mode, version: '本地文件', board: 'FD21C RevC4.6（自选）', sha256, size: bytes.length, filename: file.name };
-    elements['firmware-version'].textContent = '本地 BIN';
-    elements['firmware-summary'].textContent = `${mode === 'update' ? '本地应用升级' : '本地完整安装'} · ${(bytes.length / 1024).toFixed(1)} KiB · ${file.name}`;
+    state.release = { bytes, role: mode, version: t('local.versionData'), board: t('local.boardData'), sha256, size: bytes.length, filename: file.name };
+    elements['firmware-version'].textContent = t('local.fwVersion');
+    elements['firmware-summary'].textContent = t(mode === 'update' ? 'local.summaryUpdate' : 'local.summaryInstall', {kib: (bytes.length / 1024).toFixed(1), file: file.name});
     elements['firmware-check'].textContent = '✓';
     elements['firmware-filename'].textContent = file.name;
-    elements['firmware-board'].textContent = 'FD21C RevC4.6（本地自选，请自行核对）';
+    elements['firmware-board'].textContent = t('local.board');
     elements['firmware-sha'].textContent = sha256;
     elements['reload-button'].hidden = true;
-    log(`已导入本地固件：${file.name}（${bytes.length} B，${mode}）。`);
+    log(t('log.localImport', {file: file.name, bytes: bytes.length, mode}));
   } catch (error) {
-    log(`导入本地固件失败：${errorText(error)}`);
-    showStatus('本地固件无效', errorText(error), true);
+    log(t('log.localFail', {error: errorText(error)}));
+    showStatus(t('op.localInvalid'), errorText(error), true);
   } finally {
     renderControls();
   }
@@ -293,21 +294,21 @@ function unplugged(device) {
   if (device !== state.device) return;
   const old = state.flasher; state.session++; state.device = null; state.flasher = null; state.info = null;
   elements['board-confirmation'].checked = false;
-  void closeQuietly(old); log('设备已断开。'); showStatus('设备已断开', recovery(), state.flashing); renderControls();
+  void closeQuietly(old); log(t('log.disconnected')); showStatus(t('op.disconnected'), recovery(), state.flashing); renderControls();
 }
 if (navigator.usb) navigator.usb.addEventListener('disconnect', event => unplugged(event.device));
 if (navigator.serial) navigator.serial.addEventListener('disconnect', event => unplugged(event.port || event.target));
 
 async function selectServerFirmware(item, mode, generation) {
   const resp = await fetch(item.url, { cache: 'no-store' });
-  if (!resp.ok) throw new Error(`下载固件失败 (HTTP ${resp.status})`);
+  if (!resp.ok) throw new Error(t('sf.downloadFail', {status: resp.status}));
   const bytes = new Uint8Array(await resp.arrayBuffer());
   const sha256 = await sha256Hex(bytes);
   if (generation !== state.loadGeneration || mode !== state.mode) return;
   state.release = {
     bytes,
     role: mode,
-    version: item.relpath.startsWith('build/') ? '本地最新编译' : '动态扫描',
+    version: item.relpath.startsWith('build/') ? t('sf.versionBuild') : t('sf.versionScan'),
     board: 'FD21C RevC4.6',
     sha256,
     size: bytes.length,
@@ -315,20 +316,20 @@ async function selectServerFirmware(item, mode, generation) {
   };
   elements['firmware-version'].textContent = state.release.version;
   elements['hero-firmware-version'].textContent = state.release.version;
-  elements['firmware-summary'].textContent = `${mode === 'update' ? '单线应用升级' : '完整首次安装'} · ${(bytes.length / 1024).toFixed(1)} KiB · ${item.label}`;
+  elements['firmware-summary'].textContent = `${t(mode === 'update' ? 'fw.summaryUpdate' : 'fw.summaryInstall')} · ${t('sf.summaryTail', {kib: (bytes.length / 1024).toFixed(1), label: item.label})}`;
   elements['firmware-check'].textContent = '✓';
   elements['firmware-filename'].textContent = item.relpath || item.filename;
   elements['firmware-board'].textContent = 'FD21C RevC4.6 (CH32V305RBT6)';
   elements['firmware-sha'].textContent = sha256;
-  log(`已加载固件：${item.relpath}（${bytes.length} B，${mode}）。`);
+  log(t('sf.loadedLog', {relpath: item.relpath, bytes: bytes.length, mode}));
 }
 
 async function prepareRelease() {
   const mode = state.mode, generation = ++state.loadGeneration;
   state.loading = true; state.release = null; state.customFirmware = false;
   elements['reload-button'].hidden = true;
-  elements['firmware-version'].textContent = '加载中';
-  elements['firmware-summary'].textContent = '正在扫描/校验可用固件…';
+  elements['firmware-version'].textContent = t('fw.loading');
+  elements['firmware-summary'].textContent = t('sf.scanning');
   elements['firmware-check'].textContent = '···';
   renderControls();
   try {
@@ -343,14 +344,14 @@ async function prepareRelease() {
           const matching = all.filter(f => f.role === mode || f.role === 'any');
           const ordered = [...matching, ...all.filter(f => f.role !== mode && f.role !== 'any')];
           fwSelect.innerHTML = ordered.length
-            ? ordered.map(f => `<option value="${f.id}">[${f.role === 'update' ? 'IAP' : f.role === 'install' ? '直刷' : '通用'}] ${f.label} (${(f.size / 1024).toFixed(1)} KiB)</option>`).join('')
-            : '<option value="">未扫描到内置 .bin（请导入本地固件）</option>';
+            ? ordered.map(f => `<option value="${f.id}">[${f.role === 'update' ? 'IAP' : f.role === 'install' ? t('sf.roleInstall') : t('sf.roleAny')}] ${f.label} (${(f.size / 1024).toFixed(1)} KiB)</option>`).join('')
+            : `<option value="">${t('sf.noneScanned')}</option>`;
           fwSelect.onchange = async () => {
             const picked = ordered.find(f => f.id === fwSelect.value);
             if (!picked) return;
             state.loading = true; renderControls();
             try { await selectServerFirmware(picked, state.mode, state.loadGeneration); }
-            catch (err) { log(`切换固件失败：${errorText(err)}`); }
+            catch (err) { log(t('sf.switchFail', {error: errorText(err)})); }
             finally { state.loading = false; renderControls(); }
           };
           if (ordered.length) {
@@ -365,23 +366,23 @@ async function prepareRelease() {
 
     const release = await loadRelease({mode});
     if (generation !== state.loadGeneration || mode !== state.mode) return;
-    if (release.role !== mode) throw new Error('固件用途与升级方式不匹配。');
+    if (release.role !== mode) throw new Error(t('fw.mismatch'));
     state.release = release;
     elements['firmware-version'].textContent = `v${release.version}`;
     elements['hero-firmware-version'].textContent = `v${release.version}`;
-    elements['firmware-summary'].textContent = `${mode === 'update' ? '单线应用升级' : '完整首次安装'} · ${(release.size / 1024).toFixed(1)} KiB · SHA-256 已匹配`;
+    elements['firmware-summary'].textContent = `${t(mode === 'update' ? 'fw.summaryUpdate' : 'fw.summaryInstall')} · ${t('fw.summaryTail', {kib: (release.size / 1024).toFixed(1)})}`;
     elements['firmware-check'].textContent = '✓';
     elements['firmware-filename'].textContent = release.filename;
     elements['firmware-board'].textContent = release.board;
     elements['firmware-sha'].textContent = release.sha256;
-    log(`配套固件已校验：${release.version} / ${mode}。`);
+    log(t('log.fwVerified', {version: release.version, mode}));
   } catch (error) {
     if (generation !== state.loadGeneration) return;
-    elements['firmware-version'].textContent = '加载失败';
+    elements['firmware-version'].textContent = t('fw.loadFail');
     elements['firmware-summary'].textContent = errorText(error);
     elements['firmware-check'].textContent = '!';
     elements['reload-button'].hidden = false;
-    log(`固件加载失败：${errorText(error)}`);
+    log(t('log.fwFail', {error: errorText(error)}));
   } finally {
     if (generation === state.loadGeneration) { state.loading = false; renderControls(); }
   }
@@ -407,14 +408,27 @@ elements['reload-button'].addEventListener('click', () => {
   if (!state.loading && !state.connecting && !state.flashing && !state.identityBusy) return prepareRelease();
 });
 
+// 嵌入 web-control 时它已翻译静态外壳，这里不再整文档 applyStatic，避免覆盖其节点。
+if (typeof window !== 'undefined' && !window.FD21C_I18N) { applyStatic(); wireToggles(); }
 renderEnvCheck();
 switchTab('flash');
 renderMode();
 renderControls();
-log('默认 CONTROL 单线升级。首次需通过 TARGET 安装引导程序。');
+log(t('log.bootStart'));
 prepareRelease();
 mountDeviceIdentity({
   isFlashBusy: () => state.connecting || state.flashing || Boolean(state.flasher),
   onBusyChange: (busy) => { state.identityBusy = Boolean(busy); renderControls(); },
   onLog: log,
 });
+
+// 语言切换：重绘依赖语言的动态文案。独立页用自身 onChange；嵌入时桥接 web-control 的全局运行时。
+function rerender() { renderEnvCheck(); renderMode(); renderControls(); }
+if (typeof window !== 'undefined' && window.FD21C_I18N) {
+  // web-control owns the document-level data-i18n nodes. Only sync this
+  // module's language here; applying its own dictionary to the whole page
+  // would replace unrelated control-console labels with missing-key text.
+  window.FD21C_I18N.onChange((lang) => { setLang(lang, { applyDom: false }); rerender(); });
+} else {
+  onChange(rerender);
+}

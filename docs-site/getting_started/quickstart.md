@@ -1,4 +1,5 @@
 # 5 分钟快速上手
+> **语言 / Language:** 中文 · [English](quickstart.en.md)
 
 接好 CONTROL 与 TARGET 两根数据线并启动 `web-control/server.py` 后，按以下三步完成首次验证。
 

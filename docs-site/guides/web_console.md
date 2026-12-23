@@ -1,4 +1,5 @@
 # Web 控制台全指南
+> **语言 / Language:** 中文 · [English](web_console.en.md)
 
 Web 控制台（`web-control/server.py`）基于 Python 标准库 HTTP + SSE 构建，零外部 Web 框架依赖，提供 8 个一体化工作视图：
 

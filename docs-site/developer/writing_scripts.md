@@ -1,5 +1,7 @@
 # 编写自定义 USB 设备脚本
 
+> **语言 / Language:** 中文 · [English](writing_scripts.en.md)
+
 本节面向开发者，完整说明如何在 FD21C RevC4.6 上从零编写、调试并运行自定义 USB 设备脚本。
 
 ## 1. 脚本运行原理

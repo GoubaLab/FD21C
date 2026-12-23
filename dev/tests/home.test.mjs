@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
+const i18n=await readFile(new URL('../../web/i18n.js',import.meta.url),'utf8');
 const js=await readFile(new URL('../../web/home.js',import.meta.url),'utf8');
 const html=await readFile(new URL('../../web/index.html',import.meta.url),'utf8');
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
@@ -21,7 +22,7 @@ async function setup(pass=true) {
     demo:{configuration_seen:true,events:['SET_CONFIGURATION']},recover:{ready:true}};
    return {ok:true,json:async()=>data[action]};
   }};
- vm.runInNewContext(js,env);
+ vm.runInNewContext(i18n+'\n'+js,env);
  await tick(); return {f:fields,seen};
 }
 test('startup lists ports only and requires explicit port, passing selftest and permission',async()=>{

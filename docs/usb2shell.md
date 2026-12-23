@@ -1,5 +1,7 @@
 # usb2shell（CVE-2026-98232）设备仿真
 
+> **语言 / Language:** 中文 · [English](usb2shell.en.md)
+
 FD21C 把 TARGET 口枚举成一个 **UAS（USB Attached SCSI）大容量存储设备**，用于验证目标
 Linux 内核在**自动扫描**新插入设备时是否会执行 CVE-2026-98232 的越界读/写。
 

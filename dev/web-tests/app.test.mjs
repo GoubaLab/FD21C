@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { t } from '../../web/flash/i18n.js';
 
 // Exercise the real UI controller in an isolated context. Only imports and browser
 // boundaries are replaced; no controller state or private functions are exported.
@@ -127,6 +128,8 @@ function makeHarness(options = {}) {
     },
     Blob, URL: { createObjectURL: () => 'blob:mock-log', revokeObjectURL() {} },
     setTimeout, clearTimeout, console,
+    // i18n：注入真实 t（默认中文）保持断言不变；其余为无副作用桩。
+    t, applyStatic() {}, wireToggles() {}, onChange() {},
   });
   vm.runInContext(appSource, context, { filename: 'app.js' });
   const confirm = async (checked = true) => {

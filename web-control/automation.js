@@ -1,6 +1,10 @@
 "use strict";
 
 (() => {
+  // Local i18n alias, scoped to this IIFE so it does not collide with app.js's
+  // top-level `const t`. Falls back to the key itself outside the browser.
+  const t = (key, vars) => (typeof window !== "undefined" && window.FD21C_I18N) ? window.FD21C_I18N.t(key, vars) : key;
+
   const autoState = {
     steps: [],
     jsonMode: false,
@@ -78,21 +82,23 @@
     wait_rand: () => ({ op: "wait", min: 1.0, max: 3.0 }),
   };
 
+  // `labelKey` is an i18n key (translated at render time so the tag relabels on
+  // language switch); `color` is a CSS value and stays byte-exact.
   const OP_META = {
-    click: { label: "单击", color: "#58a6ff" },
-    double_click: { label: "双击", color: "#58a6ff" },
-    hold_click: { label: "长按", color: "#d29922" },
-    mouse_down: { label: "按下", color: "#d29922" },
-    mouse_up: { label: "松开", color: "#8b98a9" },
-    move: { label: "定点移", color: "#3fb950" },
-    move_rel: { label: "相对移", color: "#3fb950" },
-    drag: { label: "两点拖", color: "#a371f7" },
-    drag_rel: { label: "拖拽", color: "#a371f7" },
-    scroll: { label: "滚轮", color: "#39c5cf" },
-    type: { label: "输入", color: "#f778ba" },
-    key: { label: "按键", color: "#f778ba" },
-    wait: { label: "等待", color: "#8b98a9" },
-    loop: { label: "循环", color: "#f0883e" },
+    click: { labelKey: "auto.op.click", color: "#58a6ff" },
+    double_click: { labelKey: "auto.op.doubleClick", color: "#58a6ff" },
+    hold_click: { labelKey: "auto.op.holdClick", color: "#d29922" },
+    mouse_down: { labelKey: "auto.op.mouseDown", color: "#d29922" },
+    mouse_up: { labelKey: "auto.op.mouseUp", color: "#8b98a9" },
+    move: { labelKey: "auto.op.move", color: "#3fb950" },
+    move_rel: { labelKey: "auto.op.moveRel", color: "#3fb950" },
+    drag: { labelKey: "auto.op.drag", color: "#a371f7" },
+    drag_rel: { labelKey: "auto.op.dragRel", color: "#a371f7" },
+    scroll: { labelKey: "auto.op.scroll", color: "#39c5cf" },
+    type: { labelKey: "auto.op.type", color: "#f778ba" },
+    key: { labelKey: "auto.op.key", color: "#f778ba" },
+    wait: { labelKey: "auto.op.wait", color: "#8b98a9" },
+    loop: { labelKey: "auto.op.loop", color: "#f0883e" },
   };
 
   function screenSize() {
@@ -136,12 +142,12 @@
   function buildInlineEditor(step) {
     const wrap = document.createElement("div");
     wrap.className = "step-inline";
-    const btnOpts = [["left", "左键"], ["right", "右键"], ["middle", "中键"]];
+    const btnOpts = [["left", t("auto.btn.left")], ["right", t("auto.btn.right")], ["middle", t("auto.btn.middle")]];
 
     if (step.op === "click" || step.op === "double_click") {
       wrap.append(
         makeSelect(btnOpts, step.button || "left", (v) => { step.button = v; }),
-        makeText(step.op === "double_click" ? "双击" : "单击"),
+        makeText(step.op === "double_click" ? t("auto.op.doubleClick") : t("auto.op.click")),
       );
       if (step.x != null && step.y != null) {
         wrap.append(makeText("@ X"), makeNumInput(step.x, 1, 60, (v) => { step.x = v; }), makeText("Y"), makeNumInput(step.y, 1, 60, (v) => { step.y = v; }));
@@ -149,80 +155,80 @@
     } else if (step.op === "hold_click") {
       wrap.append(
         makeSelect(btnOpts, step.button || "left", (v) => { step.button = v; }),
-        makeText("按住"),
+        makeText(t("auto.inline.hold")),
         makeNumInput(step.duration ?? 2.0, 0.1, 58, (v) => { step.duration = Math.max(0.05, v); }),
-        makeText("秒后松开"),
+        makeText(t("auto.inline.secThenRelease")),
       );
     } else if (step.op === "mouse_down") {
-      wrap.append(makeSelect(btnOpts, step.button || "left", (v) => { step.button = v; }), makeText("按下不放"));
+      wrap.append(makeSelect(btnOpts, step.button || "left", (v) => { step.button = v; }), makeText(t("auto.inline.pressHold")));
     } else if (step.op === "mouse_up") {
-      wrap.append(makeText("松开"), makeSelect([["all", "全部按键"], ...btnOpts], step.button || "all", (v) => { step.button = v; }));
+      wrap.append(makeText(t("auto.op.mouseUp")), makeSelect([["all", t("auto.inline.allButtons")], ...btnOpts], step.button || "all", (v) => { step.button = v; }));
     } else if (step.op === "move_rel") {
       wrap.append(
-        makeText("偏移 dx"), makeNumInput(step.dx ?? 0, 10, 62, (v) => { step.dx = v; }),
+        makeText(t("auto.inline.offsetDx")), makeNumInput(step.dx ?? 0, 10, 62, (v) => { step.dx = v; }),
         makeText("dy"), makeNumInput(step.dy ?? 200, 10, 62, (v) => { step.dy = v; }),
-        makeText("耗时"), makeNumInput(step.duration ?? 0.25, 0.05, 54, (v) => { step.duration = Math.max(0, v); }), makeText("s"),
+        makeText(t("auto.inline.duration")), makeNumInput(step.duration ?? 0.25, 0.05, 54, (v) => { step.duration = Math.max(0, v); }), makeText("s"),
       );
     } else if (step.op === "drag_rel") {
       wrap.append(
         makeSelect(btnOpts, step.button || "left", (v) => { step.button = v; }),
-        makeText("拖 dx"), makeNumInput(step.dx ?? 0, 10, 60, (v) => { step.dx = v; }),
+        makeText(t("auto.inline.dragDx")), makeNumInput(step.dx ?? 0, 10, 60, (v) => { step.dx = v; }),
         makeText("dy"), makeNumInput(step.dy ?? 260, 10, 60, (v) => { step.dy = v; }),
-        makeText("耗时"), makeNumInput(step.duration ?? 0.5, 0.1, 52, (v) => { step.duration = Math.max(0.1, v); }), makeText("s"),
+        makeText(t("auto.inline.duration")), makeNumInput(step.duration ?? 0.5, 0.1, 52, (v) => { step.duration = Math.max(0.1, v); }), makeText("s"),
       );
     } else if (step.op === "move") {
       wrap.append(
-        makeText("移到 X"), makeNumInput(step.x ?? 0, 10, 62, (v) => { step.x = v; }),
+        makeText(t("auto.inline.moveToX")), makeNumInput(step.x ?? 0, 10, 62, (v) => { step.x = v; }),
         makeText("Y"), makeNumInput(step.y ?? 0, 10, 62, (v) => { step.y = v; }),
-        makeText("耗时"), makeNumInput(step.duration ?? 0.3, 0.05, 52, (v) => { step.duration = Math.max(0, v); }), makeText("s"),
+        makeText(t("auto.inline.duration")), makeNumInput(step.duration ?? 0.3, 0.05, 52, (v) => { step.duration = Math.max(0, v); }), makeText("s"),
       );
     } else if (step.op === "drag") {
       wrap.append(
         makeSelect(btnOpts, step.button || "left", (v) => { step.button = v; }),
-        makeText("从"), makeNumInput(step.x1 ?? 0, 10, 56, (v) => { step.x1 = v; }), makeNumInput(step.y1 ?? 0, 10, 56, (v) => { step.y1 = v; }),
+        makeText(t("auto.inline.from")), makeNumInput(step.x1 ?? 0, 10, 56, (v) => { step.x1 = v; }), makeNumInput(step.y1 ?? 0, 10, 56, (v) => { step.y1 = v; }),
         makeText("→"), makeNumInput(step.x2 ?? 0, 10, 56, (v) => { step.x2 = v; }), makeNumInput(step.y2 ?? 0, 10, 56, (v) => { step.y2 = v; }),
       );
     } else if (step.op === "scroll") {
       const dir = (step.delta ?? -5) < 0 ? "-1" : "1";
       const ticks = Math.abs(step.delta ?? 5) || 1;
-      const syncScroll = (d, t) => { step.delta = Number(d) * Math.max(1, Number(t)); step.steps = Math.max(1, Number(t)); };
+      const syncScroll = (d, n) => { step.delta = Number(d) * Math.max(1, Number(n)); step.steps = Math.max(1, Number(n)); };
       wrap.append(
-        makeText("滚轮"),
-        makeSelect([["-1", "向下"], ["1", "向上"]], dir, (d) => syncScroll(d, Math.abs(step.delta || 5))),
-        makeNumInput(ticks, 1, 52, (t) => syncScroll((step.delta ?? -5) < 0 ? -1 : 1, t)),
-        makeText("格"),
+        makeText(t("auto.op.scroll")),
+        makeSelect([["-1", t("auto.inline.scrollDown")], ["1", t("auto.inline.scrollUp")]], dir, (d) => syncScroll(d, Math.abs(step.delta || 5))),
+        makeNumInput(ticks, 1, 52, (n) => syncScroll((step.delta ?? -5) < 0 ? -1 : 1, n)),
+        makeText(t("auto.inline.notches")),
       );
     } else if (step.op === "type") {
       const inp = document.createElement("input");
       inp.type = "text"; inp.className = "inline-text"; inp.value = step.text || "";
       inp.addEventListener("input", () => { step.text = inp.value; });
-      wrap.append(makeText("输入"), inp);
+      wrap.append(makeText(t("auto.op.type")), inp);
     } else if (step.op === "key") {
       const inp = document.createElement("input");
       inp.type = "text"; inp.className = "inline-text"; inp.style.width = "110px"; inp.value = step.combo || "enter";
       inp.addEventListener("input", () => { step.combo = inp.value; });
-      wrap.append(makeText("按键"), inp);
+      wrap.append(makeText(t("auto.op.key")), inp);
     } else if (step.op === "wait") {
       if (step.min != null && step.max != null) {
         wrap.append(
-          makeText("随机停"),
+          makeText(t("auto.inline.randomWait")),
           makeNumInput(step.min, 0.1, 54, (v) => { step.min = Math.max(0.05, v); }),
           makeText("~"),
           makeNumInput(step.max, 0.1, 54, (v) => { step.max = Math.max(0.05, v); }),
-          makeText("秒"),
+          makeText(t("auto.inline.sec")),
         );
       } else {
         wrap.append(
-          makeText("停"),
+          makeText(t("auto.inline.waitFor")),
           makeNumInput(step.seconds ?? 1.0, 0.1, 58, (v) => { step.seconds = Math.max(0.05, v); }),
-          makeText("秒"),
+          makeText(t("auto.inline.sec")),
         );
       }
     } else if (step.op === "loop") {
       wrap.append(
-        makeText("循环"),
+        makeText(t("auto.op.loop")),
         makeNumInput(step.count ?? 3, 1, 54, (v) => { step.count = Math.max(0, v); }),
-        makeText(`次（含 ${(step.steps || []).length} 步，0=无限）`),
+        makeText(t("auto.inline.loopTimes", { n: (step.steps || []).length })),
       );
     }
     return wrap;
@@ -284,7 +290,7 @@
     const jsonArea = $("autoJsonArea");
     const countEl = $("autoStepCount");
     if (!list) return;
-    if (countEl) countEl.textContent = `共 ${autoState.steps.length} 步 · 直接改数字即可实时生效`;
+    if (countEl) countEl.textContent = t("auto.stepCount", { n: autoState.steps.length });
     if (autoState.jsonMode) {
       list.classList.add("hidden");
       jsonArea.classList.remove("hidden");
@@ -296,12 +302,12 @@
     jsonArea.classList.add("hidden");
     list.innerHTML = "";
     if (!autoState.steps.length) {
-      list.innerHTML = '<div class="empty">点左侧任意积木按钮，或在手势画板划一下，步骤会立刻出现在这里。</div>';
+      list.innerHTML = `<div class="empty">${t("auto.stepsEmpty")}</div>`;
       renderCanvas();
       return;
     }
     autoState.steps.forEach((step, idx) => {
-      const meta = OP_META[step.op] || { label: step.op, color: "#8b98a9" };
+      const meta = OP_META[step.op] || { labelKey: null, color: "#8b98a9" };
       const row = document.createElement("div");
       const isActive = autoState.activeStepId === String(idx) || String(autoState.activeStepId || "").startsWith(`${idx}.`);
       row.className = `auto-step-item${isActive ? " active" : ""}`;
@@ -314,7 +320,7 @@
       tagEl.className = "auto-step-tag";
       tagEl.style.borderColor = meta.color;
       tagEl.style.color = meta.color;
-      tagEl.textContent = meta.label;
+      tagEl.textContent = meta.labelKey ? t(meta.labelKey) : step.op;
 
       const editor = buildInlineEditor(step);
 
@@ -328,10 +334,10 @@
         return b;
       };
       ops.append(
-        mkBtn("↑", "上移", idx === 0, () => { [autoState.steps[idx - 1], autoState.steps[idx]] = [autoState.steps[idx], autoState.steps[idx - 1]]; renderSteps(); }),
-        mkBtn("↓", "下移", idx === autoState.steps.length - 1, () => { [autoState.steps[idx + 1], autoState.steps[idx]] = [autoState.steps[idx], autoState.steps[idx + 1]]; renderSteps(); }),
-        mkBtn("⧉", "复制", false, () => { autoState.steps.splice(idx + 1, 0, JSON.parse(JSON.stringify(step))); renderSteps(); }),
-        mkBtn("×", "删除", false, () => { autoState.steps.splice(idx, 1); renderSteps(); }),
+        mkBtn("↑", t("auto.stepUp"), idx === 0, () => { [autoState.steps[idx - 1], autoState.steps[idx]] = [autoState.steps[idx], autoState.steps[idx - 1]]; renderSteps(); }),
+        mkBtn("↓", t("auto.stepDown"), idx === autoState.steps.length - 1, () => { [autoState.steps[idx + 1], autoState.steps[idx]] = [autoState.steps[idx], autoState.steps[idx + 1]]; renderSteps(); }),
+        mkBtn("⧉", t("common.copy"), false, () => { autoState.steps.splice(idx + 1, 0, JSON.parse(JSON.stringify(step))); renderSteps(); }),
+        mkBtn("×", t("auto.delete"), false, () => { autoState.steps.splice(idx, 1); renderSteps(); }),
       );
       row.append(idxEl, tagEl, editor, ops);
       list.appendChild(row);
@@ -366,11 +372,11 @@
   function renderLibrary() {
     const sel = $("autoSavedSelect");
     if (sel) {
-      sel.innerHTML = '<option value="">— 选择已保存方案 —</option>';
+      sel.innerHTML = `<option value="">${t("auto.field.savedPlaceholder")}</option>`;
       for (const sc of autoState.savedScripts) {
         const opt = document.createElement("option");
         opt.value = sc.id;
-        opt.textContent = `${sc.name} (${(sc.steps || []).length} 步 · ${sc.mode || "rel"})`;
+        opt.textContent = `${sc.name} (${t("auto.stepsN", { n: (sc.steps || []).length })} · ${sc.mode || "rel"})`;
         sel.appendChild(opt);
       }
       if (autoState.currentId) sel.value = autoState.currentId;
@@ -384,25 +390,25 @@
     const batchBtn = $("autoBatchDel");
     if (batchBtn) {
       batchBtn.disabled = autoState.selectedIds.size === 0;
-      batchBtn.textContent = `删除选中 (${autoState.selectedIds.size})`;
+      batchBtn.textContent = t("auto.batchDelN", { n: autoState.selectedIds.size });
     }
     const selAllBtn = $("autoSelectAll");
     if (selAllBtn) {
       const allChecked = visible.length > 0 && visible.every((s) => autoState.selectedIds.has(s.id));
-      selAllBtn.textContent = allChecked ? "取消全选" : "全选";
+      selAllBtn.textContent = allChecked ? t("auto.deselectAll") : t("common.selectAll");
     }
     const grid = $("autoLibraryGrid");
     if (!grid) return;
     grid.innerHTML = "";
     if (!visible.length) {
-      grid.innerHTML = `<div class="empty">${q ? "没有匹配的方案。" : "还没有保存的方案；编排好步骤后点上方「保存方案」即可加入方案库。"}</div>`;
+      grid.innerHTML = `<div class="empty">${q ? t("auto.libNoMatch") : t("auto.libGridEmpty")}</div>`;
       return;
     }
     for (const sc of visible) {
       const card = document.createElement("article");
       const isChecked = autoState.selectedIds.has(sc.id);
       card.className = `auto-lib-card${autoState.currentId === sc.id ? " active" : ""}${isChecked ? " selected" : ""}`;
-      const loopsTxt = sc.loops === 0 ? "无限循环" : `${sc.loops ?? 1} 轮`;
+      const loopsTxt = sc.loops === 0 ? t("auto.loopInfinite") : t("auto.loopRounds", { n: sc.loops ?? 1 });
       const head = document.createElement("div");
       head.className = "auto-lib-head";
       const titleWrap = document.createElement("label");
@@ -424,7 +430,7 @@
       head.append(titleWrap, tag);
       const meta = document.createElement("div");
       meta.className = "hint";
-      meta.textContent = `${(sc.steps || []).length} 步 · ${loopsTxt}${sc.updated_utc ? ` · ${sc.updated_utc}` : ""}`;
+      meta.textContent = `${t("auto.stepsN", { n: (sc.steps || []).length })} · ${loopsTxt}${sc.updated_utc ? ` · ${sc.updated_utc}` : ""}`;
       card.append(head, meta);
       const actions = document.createElement("div");
       actions.className = "row auto-lib-actions";
@@ -435,17 +441,17 @@
         return b;
       };
       actions.append(
-        mk("载入编辑", "small", () => {
+        mk(t("auto.loadEdit"), "small", () => {
           autoState.currentId = sc.id;
           autoState.jsonMode = false;
-          $("autoToggleJson").textContent = "JSON 源码";
+          $("autoToggleJson").textContent = t("auto.steps.jsonToggle");
           applyWorkflow(sc);
           renderLibrary();
-          toast(`已载入：${sc.name}`, "ok");
+          toast(t("auto.toast.loaded", { name: sc.name }), "ok");
         }),
-        mk("直接运行", "small primary", async () => {
+        mk(t("auto.runDirect"), "small primary", async () => {
           if (state.running || state.baselineBusy || state.verifyBusy) {
-            toast("当前有任务占用 CONTROL，请先停止任务", "bad");
+            toast(t("toast.busyResume"), "bad");
             return;
           }
           try {
@@ -454,33 +460,33 @@
             renderLibrary();
             const started = await api("/api/automation/run", { port: requirePort(), ...sc });
             renderState(started);
-            $("autoLiveBadge").textContent = "等待 TARGET 枚举…";
+            $("autoLiveBadge").textContent = t("auto.badge.waitTarget");
             $("autoLiveBadge").className = "badge warn";
-            toast(`已启动方案：${sc.name}`, "ok");
+            toast(t("auto.toast.scriptStarted", { name: sc.name }), "ok");
           } catch (err) { toast(err.message, "bad"); }
         }),
-        mk("复制", "small ghost", async () => {
+        mk(t("common.copy"), "small ghost", async () => {
           try {
             const res = await api("/api/automation/scripts/duplicate", { id: sc.id });
             autoState.savedScripts = res.scripts || [];
             renderLibrary();
-            toast(`已复制：${res.workflow.name}`, "ok");
+            toast(t("auto.toast.duplicated", { name: res.workflow.name }), "ok");
           } catch (err) { toast(err.message, "bad"); }
         }),
-        mk("导出", "small ghost", () => {
+        mk(t("auto.export"), "small ghost", () => {
           const blob = new Blob([JSON.stringify(sc, null, 2)], { type: "application/json;charset=utf-8" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url; a.download = `${sc.id || "workflow"}.json`; a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }),
-        mk("删除", "small danger", async () => {
+        mk(t("auto.delete"), "small danger", async () => {
           try {
             const res = await api("/api/automation/scripts/delete", { id: sc.id });
             if (autoState.currentId === sc.id) autoState.currentId = null;
             autoState.savedScripts = res.scripts || [];
             renderLibrary();
-            toast(`已删除方案：${sc.name}`, "ok");
+            toast(t("auto.toast.scriptDeleted", { name: sc.name }), "ok");
           } catch (err) { toast(err.message, "bad"); }
         }),
       );
@@ -503,7 +509,7 @@
       applyWorkflow(JSON.parse($("autoJsonArea").value));
       return true;
     } catch (e) {
-      toast(`JSON 格式错误：${e.message}`, "bad");
+      toast(t("msg.jsonError", { msg: e.message }), "bad");
       return false;
     }
   }
@@ -549,20 +555,20 @@
             ? { op: "drag_rel", button: "left", dx, dy, duration: 0.5, hold_before: 0.1, hold_after: 0.1 }
             : { op: "move_rel", dx, dy, duration: 0.3 };
           autoState.steps.push(step);
-          toast(`已加入：${drawAct === "drag" ? "左键拖拽" : "相对移动"} (dx=${dx}, dy=${dy})`, "ok");
+          toast(`${t("auto.toast.added", { what: drawAct === "drag" ? t("auto.gesture.leftDrag") : t("auto.gesture.relMove") })} (dx=${dx}, dy=${dy})`, "ok");
         } else {
           const step = drawAct === "drag"
             ? { op: "drag", button: "left", x1: downPt.x, y1: downPt.y, x2: upPt.x, y2: upPt.y, duration: 0.5, hold_before: 0.1, hold_after: 0.1 }
             : { op: "move", x: upPt.x, y: upPt.y, duration: 0.3 };
           autoState.steps.push(step);
-          toast(`已加入：${drawAct === "drag" ? "两点拖拽" : "定点移动"}`, "ok");
+          toast(t("auto.toast.added", { what: drawAct === "drag" ? t("auto.gesture.twoPointDrag") : t("auto.gesture.pointMove") }), "ok");
         }
       } else {
         const step = mode === "rel"
           ? { op: "click", button: "left", hold: 0.06 }
           : { op: "click", button: "left", x: upPt.x, y: upPt.y, hold: 0.06 };
         autoState.steps.push(step);
-        toast("已加入：左键单击", "ok");
+        toast(t("auto.toast.added", { what: t("auto.q.lclick") }), "ok");
       }
       downPt = null;
       renderSteps();
@@ -580,7 +586,7 @@
         if (!syncJsonIfEditing()) return;
         const key = btn.dataset.quick;
         if (key === "loop_2") {
-          if (!autoState.steps.length) { toast("先点几个动作积木，再打包循环", "bad"); return; }
+          if (!autoState.steps.length) { toast(t("auto.toast.loopNeedsSteps"), "bad"); return; }
           const slice = autoState.steps.splice(-Math.min(2, autoState.steps.length));
           autoState.steps.push({ op: "loop", count: 3, steps: slice });
           renderSteps();
@@ -599,7 +605,7 @@
         if ($("autoWidth")) $("autoWidth").value = nw;
         if ($("autoHeight")) $("autoHeight").value = nh;
         renderCanvas();
-        toast(`分辨率已切换：${nw} × ${nh}`, "ok");
+        toast(t("auto.toast.resSwitched", { w: nw, h: nh }), "ok");
       });
     });
     $("autoWidth")?.addEventListener("change", renderCanvas);
@@ -610,9 +616,9 @@
         const tpl = TEMPLATES[btn.dataset.tpl];
         if (!tpl) return;
         autoState.jsonMode = false;
-        $("autoToggleJson").textContent = "JSON 源码";
+        $("autoToggleJson").textContent = t("auto.steps.jsonToggle");
         applyWorkflow(tpl);
-        toast(`已加载模板：${tpl.name}`, "ok");
+        toast(t("auto.toast.tplLoaded", { name: tpl.name }), "ok");
       });
     });
 
@@ -624,7 +630,7 @@
     $("autoToggleJson")?.addEventListener("click", () => {
       if (autoState.jsonMode && !syncJsonIfEditing()) return;
       autoState.jsonMode = !autoState.jsonMode;
-      $("autoToggleJson").textContent = autoState.jsonMode ? "可视化步骤" : "JSON 源码";
+      $("autoToggleJson").textContent = autoState.jsonMode ? t("auto.visualSteps") : t("auto.steps.jsonToggle");
       renderSteps();
     });
     $("autoSavedSelect")?.addEventListener("change", (ev) => {
@@ -632,10 +638,10 @@
       if (hit) {
         autoState.currentId = hit.id;
         autoState.jsonMode = false;
-        $("autoToggleJson").textContent = "JSON 源码";
+        $("autoToggleJson").textContent = t("auto.steps.jsonToggle");
         applyWorkflow(hit);
         renderLibrary();
-        toast(`已载入方案：${hit.name}`, "ok");
+        toast(t("auto.toast.scriptLoaded", { name: hit.name }), "ok");
       }
     });
     $("autoSaveBtn")?.addEventListener("click", async () => {
@@ -649,7 +655,7 @@
         } else {
           await loadSavedScripts();
         }
-        toast(`方案已保存：${res.workflow.name}`, "ok");
+        toast(t("auto.toast.scriptSaved", { name: res.workflow.name }), "ok");
       } catch (err) {
         toast(err.message, "bad");
       }
@@ -657,7 +663,7 @@
     $("autoNewBlank")?.addEventListener("click", () => {
       autoState.currentId = null;
       autoState.jsonMode = false;
-      $("autoToggleJson").textContent = "JSON 源码";
+      $("autoToggleJson").textContent = t("auto.steps.jsonToggle");
       const { w, h } = screenSize();
       applyWorkflow({ name: `新建方案-${new Date().toTimeString().slice(0, 5).replace(":", "")}`, mode: $("autoMode")?.value || "rel", width: w, height: h, loops: 1, steps: [] });
       renderLibrary();
@@ -681,7 +687,7 @@
     $("autoBatchDel")?.addEventListener("click", async () => {
       const ids = Array.from(autoState.selectedIds);
       if (!ids.length) return;
-      if (!window.confirm(`确定删除选中的 ${ids.length} 个方案吗？此操作不可撤销。`)) return;
+      if (!window.confirm(t("auto.confirm.batchDelete", { n: ids.length }))) return;
       try {
         const res = await api("/api/automation/scripts/batch_delete", { ids });
         for (const id of ids) {
@@ -690,7 +696,7 @@
         }
         autoState.savedScripts = res.scripts || [];
         renderLibrary();
-        toast(`已批量删除 ${(res.deleted || ids).length} 个方案`, "ok");
+        toast(t("auto.toast.batchDeleted", { n: (res.deleted || ids).length }), "ok");
       } catch (err) {
         toast(err.message, "bad");
       }
@@ -707,28 +713,45 @@
         autoState.savedScripts = res.scripts || [];
         applyWorkflow(res.workflow);
         renderLibrary();
-        toast(`已导入并保存方案：${res.workflow.name}`, "ok");
+        toast(t("auto.toast.imported", { name: res.workflow.name }), "ok");
       } catch (err) {
-        toast(`导入失败：${err.message}`, "bad");
+        toast(t("auto.toast.importFailed", { msg: err.message }), "bad");
       }
     });
     $("autoRunBtn")?.addEventListener("click", async () => {
       if (!syncJsonIfEditing()) return;
       if (state.running || state.baselineBusy || state.verifyBusy) {
-        toast("当前有任务占用 CONTROL，请先停止任务", "bad");
+        toast(t("toast.busyResume"), "bad");
         return;
       }
       try {
         const wf = currentWorkflow();
         const started = await api("/api/automation/run", { port: requirePort(), ...wf });
         renderState(started);
-        $("autoLiveBadge").textContent = "等待 TARGET 枚举…";
+        $("autoLiveBadge").textContent = t("auto.badge.waitTarget");
         $("autoLiveBadge").className = "badge warn";
-        toast(`已启动：${wf.name}（${wf.mode} 模式）`, "ok");
+        toast(t("auto.toast.started", { name: wf.name, mode: wf.mode }), "ok");
       } catch (err) {
         toast(err.message, "bad");
       }
     });
+
+    // Relabel the automation view's dynamic content when the UI language changes.
+    // We re-derive from autoState (inline editors commit edits on input, so typed
+    // text is never lost) and skip the step-list rebuild while the JSON editor is
+    // open so the user's unsaved JSON is not clobbered.
+    if (typeof window !== "undefined" && window.FD21C_I18N) {
+      window.FD21C_I18N.onChange(() => {
+        if (!$("view-automation")) return;
+        renderLibrary();
+        if (autoState.jsonMode) {
+          const countEl = $("autoStepCount");
+          if (countEl) countEl.textContent = t("auto.stepCount", { n: autoState.steps.length });
+        } else {
+          renderSteps();
+        }
+      });
+    }
   }
 
   window.FDAuto = {
@@ -736,15 +759,15 @@
     onEvent(type, data) {
       const badge = $("autoLiveBadge");
       if (type === "auto_start") {
-        if (badge) { badge.textContent = `运行中 · ${data.name}`; badge.className = "badge ok"; }
+        if (badge) { badge.textContent = `${t("state.running")} · ${data.name}`; badge.className = "badge ok"; }
       } else if (type === "auto_loop") {
-        if (badge) { badge.textContent = `第 ${data.iteration}${data.loops ? "/" + data.loops : ""} 轮`; badge.className = "badge ok"; }
+        if (badge) { badge.textContent = t("auto.badge.round", { iter: `${data.iteration}${data.loops ? "/" + data.loops : ""}` }); badge.className = "badge ok"; }
       } else if (type === "auto_step") {
         autoState.activeStepId = String(data.step);
         renderSteps();
       } else if (type === "auto_done") {
         autoState.activeStepId = null;
-        if (badge) { badge.textContent = `已完成 (${data.iterations} 轮)`; badge.className = "badge"; }
+        if (badge) { badge.textContent = t("auto.badge.done", { n: data.iterations }); badge.className = "badge"; }
         renderSteps();
       }
     },

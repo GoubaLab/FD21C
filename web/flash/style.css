@@ -76,6 +76,14 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
   border-radius: 999px; color: var(--muted); background: #fff;
 }
 .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #a9b5ab; display: inline-block; }
+#lang-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+#lang-switch button {
+  border: 0; border-radius: 0; background: #fff; color: var(--muted);
+  font: 600 12px var(--sans); padding: 5px 12px; min-height: 0; cursor: pointer; line-height: 1.4;
+}
+#lang-switch button + button { border-left: 1px solid var(--line); }
+#lang-switch button.is-active { background: var(--accent); color: #fff; }
+#lang-switch button:hover:not(.is-active) { background: var(--accent-soft); color: var(--accent-dark); }
 
 /* compact hero */
 .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 32px 0 24px; }
