@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import os
 import platform
 import re
@@ -44,19 +45,31 @@ def run_cli(python_exe: str, args: list[str], timeout: int = 30) -> tuple[int, s
         return 1, "", f"执行异常：{exc}"
 
 
+#: CH341A USB-serial bridge identifiers (the CONTROL port). The VID is the
+#: reliable cross-platform signal; names differ per OS (COMx / /dev/ttyUSB* /
+#: /dev/cu.wchusbserial*), so never match on the device name alone.
+CONTROL_VID = 0x1A86
+CONTROL_NAME_HINT = re.compile(r"ch34[01]|1a86|wchusbserial|fd21c", re.IGNORECASE)
+
+
 def detect_port(list_stdout: str) -> tuple[str | None, list[str]]:
+    """Pick the CONTROL port from `fd21c list` output (a JSON array of
+    {port, description, vid, pid, serial_number}). Returns (chosen|None, all)."""
+    try:
+        entries = json.loads(list_stdout)
+    except (ValueError, TypeError):
+        entries = []
     candidates: list[str] = []
     ch341_candidates: list[str] = []
-    for raw_line in list_stdout.splitlines():
-        line = raw_line.strip()
-        if not line:
+    for entry in entries:
+        if not isinstance(entry, dict):
             continue
-        match = re.match(r"^(COM\d+|/dev/\S+)\b", line, re.IGNORECASE)
-        if not match:
+        port = str(entry.get("port") or "").strip()
+        if not port:
             continue
-        port = match.group(1)
         candidates.append(port)
-        if re.search(r"ch34[01]|1a86|wchusbserial|fd21c", line, re.IGNORECASE):
+        blob = f"{port} {entry.get('description') or ''}"
+        if entry.get("vid") == CONTROL_VID or CONTROL_NAME_HINT.search(blob):
             ch341_candidates.append(port)
     if len(ch341_candidates) == 1:
         return ch341_candidates[0], candidates
