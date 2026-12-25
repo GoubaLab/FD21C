@@ -50,6 +50,7 @@ const VIEW_NAMES = {
   overview: "台架概览",
   diag: "诊断与身份",
   devices: "设备仿真",
+  lab: "实验 / 示例",
   automation: "键鼠编排",
   fuzz: "Fuzz 工作台",
   logs: "日志与请求",
@@ -409,7 +410,7 @@ function setJobBadge(text, kind = "") {
 function syncBusyControls() {
   const busy = state.running || state.baselineBusy || state.verifyBusy;
   const busyTitle = busy ? t("msg.busyControl") : "";
-  document.querySelectorAll("#deviceList button[data-device]").forEach((btn) => {
+  document.querySelectorAll("#deviceList button[data-device], #labDeviceList button[data-device]").forEach((btn) => {
     btn.disabled = busy;
     btn.title = busyTitle;
   });
@@ -509,7 +510,7 @@ async function loadPorts() {
 const DEVICE_CATS = {
   hello: "dev.cat.hid", keyboard: "dev.cat.hid", mouse: "dev.cat.hid", badusb: "dev.cat.hid",
   composite: "dev.cat.compositeBulk", loopback: "dev.cat.compositeBulk",
-  mass_storage: "dev.cat.storage", usb2shell: "dev.cat.uas", usb2shell_chain: "dev.cat.uas",
+  mass_storage: "dev.cat.storage", usb2shell: "dev.cat.uas", usb2shell_chain: "dev.cat.planOnly",
   gps: "dev.cat.serialGps", cdc_acm: "dev.cat.serial", ftdi: "dev.cat.serial", hackrf: "dev.cat.vendor",
 };
 
@@ -525,7 +526,10 @@ async function loadDevices() {
   state.devices = data.devices;
   const list = $("deviceList");
   list.innerHTML = "";
+  const labList = $("labDeviceList");
+  if (labList) labList.innerHTML = "";
   for (const device of data.devices) {
+    if (device.id === "keyboard") continue;  // merged into hello (custom text)
     const visibleFields = (device.fields || []).filter((f) => f.name !== "confirm");
     const card = document.createElement("article");
     card.className = `device${visibleFields.length >= 4 ? " device-wide" : ""}`;
@@ -654,7 +658,7 @@ async function loadDevices() {
     button.addEventListener("click", () => runDevice(device.id, button));
     footer.appendChild(button);
     card.appendChild(footer);
-    list.appendChild(card);
+    (device.group === "lab" && labList ? labList : list).appendChild(card);
   }
   syncBusyControls();
 }
@@ -1514,7 +1518,7 @@ function renderState(snapshot) {
   state.activeRunId = (snapshot.running && job && job.kind === "fuzz") ? (job.run_id || null) : null;
   $("stopJob").disabled = !snapshot.running;
   syncBusyControls();
-  document.querySelectorAll("#deviceList .device[data-card-device]").forEach((card) => {
+  document.querySelectorAll("#deviceList .device[data-card-device], #labDeviceList .device[data-card-device]").forEach((card) => {
     card.classList.toggle("is-running", Boolean(snapshot.running && job && job.device === card.dataset.cardDevice));
   });
   if (!job) {

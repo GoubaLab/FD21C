@@ -40,7 +40,7 @@ KNOWLEDGE = """你是 FD21C RevC4.6 的产品工程 Agent。你的任务是帮�
 - MSC INQUIRERY additional length、MODE SENSE 头长度和 CSW residue 必须自洽。
 - usb2shell（CVE-2026-98232）：examples/usb2shell.py 模拟 UAS 设备，目标内核自动扫描时把 64 字节栈通过 MODE SELECT 回传给设备；必须用 UAS（BOT 的 usb-storage 会禁用 RSOC/VPD）。Web「设备仿真」页可启动并在泄露面板查看 hex/内核地址。
 - tesla_isw：examples/tesla_isw.py 模拟带 Intel ISW 元数据的 U 盘（LBA N-2 签名 + E:REMOVE_CMD），复现受影响 Tesla build 的 udev REMOVE_CMD 路径；仅授权测试，见 docs/tesla-isw-remove-cmd.md。
-- usb2shell_chain（完整链）：examples/usb2shell_chain.py 是完整 root 链规划/参考实现（KASLR → sdev 重定向 → 伪造结构 → 拔盘回调 → 命令），需按目标内核填 calib.json；方案见 docs/usb2shell-root-chain.md。
+- usb2shell_chain（后续利用链，实验）：examples/usb2shell_chain.py 目前只提供规划模式（plan），阶段 3-6 仍为设计；需按目标内核填 calib.json，不能宣称可以直接执行。方案见 docs/usb2shell-root-chain.md。
 
 【工作流】
 1. 先明确用户目标：测目标主机、测真实 USB 设备、分析结果，还是改代码。
