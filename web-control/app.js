@@ -464,6 +464,8 @@ function switchView(name, { skipLoad = false } = {}) {
   document.querySelectorAll("#nav button").forEach((button) => {
     button.classList.toggle("active", button.dataset.view === name);
   });
+  // On the mobile horizontal nav strip, keep the active view's button in view.
+  document.querySelector("#nav button.active")?.scrollIntoView({ inline: "center", block: "nearest" });
   $("crumb").textContent = `${t("crumb.console")} / ${t("nav.view." + name)}`;
   if (location.hash !== `#${name}`) history.replaceState(null, "", `#${name}`);
   if (skipLoad) return;
@@ -767,8 +769,13 @@ function setFuzzStep(step) {
   const clamped = Math.max(1, Math.min(4, step));
   document.querySelectorAll("#fuzzStepper li").forEach((item) => {
     const value = Number(item.dataset.step);
-    item.classList.toggle("active", value === clamped);
+    const isActive = value === clamped;
+    item.classList.toggle("active", isActive);
     item.classList.toggle("done", value < clamped);
+    // Roving tabindex: only the active step is in the tab order; others are reachable by arrow keys.
+    item.tabIndex = isActive ? 0 : -1;
+    if (isActive) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
   });
   if ($("fuzzStepBadge")) $("fuzzStepBadge").textContent = t("fuzz.stepBadgeN", { n: clamped });
 }
@@ -1013,12 +1020,14 @@ async function applyPreset(name) {
     cdc: { base: "cdc", mode: "stage" },
     vendor: { base: "vendor", mode: "stage" },
     uas: { base: "uas", mode: "model" },
+    fs: { base: "fs", mode: "model" },
   };
   const preset = presets[name];
   if (!preset) return;
   $("fuzzBase").value = preset.base;
   $("graphBase").value = preset.base;
   $("fuzzModel").value = preset.mode;
+  $("fsOptions")?.classList.toggle("hidden", name !== "fs");
   document.querySelectorAll(".preset").forEach((button) => button.classList.toggle("active", button.dataset.preset === name));
   try {
     const data = await api("/api/fuzz/projects");
@@ -1075,6 +1084,20 @@ async function runFuzz() {
       count_cap: Number($("fuzzCountCap").value),
       probe_every: Number($("fuzzProbe").value),
     };
+    if (body.base === "fs") {
+      const layers = [];
+      for (const [id, layer] of [["fsLayerMbr", "mbr"], ["fsLayerBpb", "bpb"], ["fsLayerFat", "fat"],
+                                 ["fsLayerDir", "dir"], ["fsLayerLfn", "lfn"], ["fsLayerChain", "chain"],
+                                 ["fsLayerContent", "content"]]) {
+        if ($(id)?.checked) layers.push(layer);
+      }
+      body.fs = {
+        type: $("fsType")?.value || "fat16",
+        layout: $("fsLayout")?.value || "auto",
+        size_mib: Number($("fsSizeMib")?.value) || 16,
+        layers,
+      };
+    }
     $("graphBase").value = body.base;
     const started = await api("/api/fuzz", body);
     state.currentRun = started.run_id || null;
@@ -1335,6 +1358,18 @@ async function loadRuns() {
     state.currentRun = null;
   }
   select.value = state.currentRun || "";
+  // Reports has its own run selector so it no longer depends on the Fuzz view.
+  const rsel = $("reportRunSelect");
+  if (rsel) {
+    rsel.innerHTML = `<option value="">${t("rep.runNone")}</option>`;
+    for (const run of data.runs || []) {
+      const o = document.createElement("option");
+      o.value = run.id;
+      o.textContent = `${run.id} · ${run.mode || "legacy"}/${run.base || "-"} · crash ${run.crashes || 0}`;
+      rsel.appendChild(o);
+    }
+    rsel.value = state.currentRun || "";
+  }
   syncRunActionButtons();
   updateReportContext();
   updateOverviewRun(data.runs || []);
@@ -2174,13 +2209,28 @@ function wire() {
   $("overviewRuns").addEventListener("click", () => switchView("fuzz"));
 
   $("toggleFuzzSetup")?.addEventListener("click", () => setFuzzSetupCollapsed(!state.fuzzSetupCollapsed));
-  $("fuzzStepper")?.addEventListener("click", (event) => {
-    const li = event.target.closest("li[data-step]");
+  const gotoFuzzStep = (li) => {
     if (!li) return;
     const step = Number(li.dataset.step);
     if (step <= 3) setFuzzSetupCollapsed(false);
     const sec = document.querySelector(`.workflow-section[data-workflow="${step}"]`);
     if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("fuzzStepper")?.addEventListener("click", (event) => gotoFuzzStep(event.target.closest("li[data-step]")));
+  // Steps are role="button"; honor keyboard activation (Enter/Space) and roving arrow focus.
+  $("fuzzStepper")?.addEventListener("keydown", (event) => {
+    const li = event.target.closest("li[data-step]");
+    if (!li) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      gotoFuzzStep(li);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      const steps = [...document.querySelectorAll("#fuzzStepper li[data-step]")];
+      const i = steps.indexOf(li);
+      const next = steps[event.key === "ArrowRight" ? Math.min(i + 1, steps.length - 1) : Math.max(i - 1, 0)];
+      if (next) { next.tabIndex = 0; next.focus(); }
+    }
   });
   $("fuzzFilters")?.addEventListener("click", (event) => {
     const btn = event.target.closest("button[data-filter]");
@@ -2215,7 +2265,6 @@ function wire() {
     const btn = event.target.closest("button[data-scan-target]");
     if (btn) applyPreset(btn.dataset.scanTarget);
   });
-  $("loadFuzz")?.addEventListener("click", loadFuzz);
   $("openRunReport")?.addEventListener("click", () => switchView("reports"));
   $("runRefresh")?.addEventListener("click", () => loadRuns().catch((error) => toast(error.message, "bad")));
   $("projectNew")?.addEventListener("click", () => $("projectForm").classList.toggle("hidden"));
@@ -2238,7 +2287,6 @@ function wire() {
       toast(error.message, "bad");
     }
   });
-  $("projectInit")?.addEventListener("click", () => initializeBaseline().catch((error) => toast(error.message, "bad")));
   $("baselineInit")?.addEventListener("click", () => initializeBaseline().catch((error) => toast(error.message, "bad")));
   document.querySelectorAll(".preset").forEach((button) => button.addEventListener("click", () => applyPreset(button.dataset.preset)));
   document.querySelectorAll(".tier").forEach((button) => button.addEventListener("click", () => applyTier(button.dataset.tier)));
@@ -2308,9 +2356,21 @@ function wire() {
     loadGraph().catch(() => {});
     loadCrashes().catch(() => {});
     loadReport(false).catch(() => {});
+    const rr = $("reportRunSelect"); if (rr) rr.value = state.currentRun || "";
     $("caseDetail")?.classList.add("hidden");
     setFuzzStep(state.currentRun ? 4 : 3);
   });
+  // Reports-side run selector: drives the report independently of the Fuzz view.
+  $("reportRunSelect")?.addEventListener("change", (event) => {
+    state.currentRun = event.target.value || null;
+    const rs = $("runSelect"); if (rs) rs.value = state.currentRun || "";
+    syncRunActionButtons();
+    updateReportContext();
+    loadReport(false).catch(() => {});
+    loadCrashes().catch(() => {});
+  });
+  // Firmware flasher is a separate same-origin page (Web Serial/WebUSB); open it in a new tab.
+  $("openFlasher")?.addEventListener("click", () => window.open("/flasher/", "_blank", "noopener"));
   $("deleteRun")?.addEventListener("click", async () => {
     if (!state.currentRun || state.currentRun === "legacy") return;
     if (!window.confirm(t("fuzz.confirmDeleteRun", { run: state.currentRun }))) return;
@@ -2391,7 +2451,6 @@ function wire() {
       }
     }, 300);
   });
-  $("loadCrashes")?.addEventListener("click", () => loadCrashes().catch((error) => toast(error.message, "bad")));
 
   $("agentSave").addEventListener("click", async () => {
     try {
@@ -2500,8 +2559,21 @@ function rerenderDynamic() {
   }
 }
 
+// Keep --topbar-h equal to the real topbar height, so the sticky sidebar offset
+// stays exact when the bar wraps (narrow screens, long CONTROL port text, EN/ZH).
+function syncTopbarHeight() {
+  if (typeof document === "undefined") return;
+  const bar = document.querySelector(".topbar");
+  if (!bar) return;
+  const apply = () => document.documentElement.style.setProperty("--topbar-h", bar.offsetHeight + "px");
+  apply();
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(apply).observe(bar);
+  else window.addEventListener("resize", apply);
+}
+
 async function boot() {
   wire();
+  syncTopbarHeight();
   if (typeof window !== "undefined" && window.FD21C_I18N) {
     window.FD21C_I18N.onChange(() => rerenderDynamic());
   }

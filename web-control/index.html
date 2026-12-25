@@ -41,26 +41,20 @@
         <button data-view="overview" class="active" type="button"><span class="nav-icon">01</span><span data-i18n="nav.view.overview">台架概览</span></button>
       </div>
       <div class="nav-group">
-        <span class="nav-label" data-i18n="nav.group.devices">设备</span>
+        <span class="nav-label" data-i18n="nav.group.devices">设备与诊断</span>
         <button data-view="diag" type="button"><span class="nav-icon">02</span><span data-i18n="nav.view.diag">诊断与身份</span></button>
         <button data-view="devices" type="button"><span class="nav-icon">03</span><span data-i18n="nav.view.devices">设备仿真</span></button>
         <button data-view="automation" type="button"><span class="nav-icon">03+</span><span data-i18n="nav.view.automation">键鼠编排</span></button>
       </div>
       <div class="nav-group">
-        <span class="nav-label" data-i18n="nav.group.testing">测试</span>
+        <span class="nav-label" data-i18n="nav.group.testing">测试与证据</span>
         <button data-view="fuzz" type="button"><span class="nav-icon">04</span><span data-i18n="nav.view.fuzz">Fuzz 工作台</span></button>
         <button data-view="reports" type="button"><span class="nav-icon">05</span><span data-i18n="nav.view.reports">报告与 Crash</span></button>
-      </div>
-      <div class="nav-group">
-        <span class="nav-label" data-i18n="nav.group.data">数据</span>
         <button data-view="logs" type="button"><span class="nav-icon">06</span><span data-i18n="nav.view.logs">日志与请求</span></button>
       </div>
       <div class="nav-group">
-        <span class="nav-label" data-i18n="nav.group.intelligence">智能</span>
+        <span class="nav-label" data-i18n="nav.group.system">系统</span>
         <button data-view="agent" type="button"><span class="nav-icon">07</span><span data-i18n="nav.view.agent">AI Agent</span></button>
-      </div>
-      <div class="nav-group">
-        <span class="nav-label" data-i18n="nav.group.maintenance">维护</span>
         <button data-view="flasher" type="button"><span class="nav-icon">08</span><span data-i18n="nav.view.flasher">固件升级</span></button>
       </div>
     </nav>
@@ -348,10 +342,10 @@
           </div>
         </div>
         <ol id="fuzzStepper" class="stepper stepper-4" aria-label="Fuzz 步骤" data-i18n-attr="aria-label:fuzz.stepper.aria">
-          <li class="active" data-step="1" role="button" tabindex="0"><span>1</span><strong data-i18n="fuzz.step1">目标与项目</strong></li>
-          <li data-step="2" role="button" tabindex="0"><span>2</span><strong data-i18n="fuzz.step2">基线与 Stage</strong></li>
-          <li data-step="3" role="button" tabindex="0"><span>3</span><strong data-i18n="fuzz.step3">档位与运行</strong></li>
-          <li data-step="4" role="button" tabindex="0"><span>4</span><strong data-i18n="fuzz.step4">图谱与分析</strong></li>
+          <li class="active" data-step="1" role="button" tabindex="0" aria-current="step"><span>1</span><strong data-i18n="fuzz.step1">目标与项目</strong></li>
+          <li data-step="2" role="button" tabindex="-1"><span>2</span><strong data-i18n="fuzz.step2">基线与 Stage</strong></li>
+          <li data-step="3" role="button" tabindex="-1"><span>3</span><strong data-i18n="fuzz.step3">档位与运行</strong></li>
+          <li data-step="4" role="button" tabindex="-1"><span>4</span><strong data-i18n="fuzz.step4">图谱与分析</strong></li>
         </ol>
 
         <div id="fuzzSetupBody">
@@ -363,6 +357,7 @@
             <button class="preset" data-preset="cdc" type="button"><strong data-i18n="fuzz.preset.cdc.title">CDC 串口</strong><small data-i18n="fuzz.preset.cdc.sub">测试虚拟串口枚举与类请求</small></button>
             <button class="preset" data-preset="vendor" type="button"><strong data-i18n="fuzz.preset.vendor.title">Vendor 通用</strong><small data-i18n="fuzz.preset.vendor.sub">测试 USB 核心枚举与 Bulk 边界</small></button>
             <button class="preset" data-preset="uas" type="button"><strong data-i18n="fuzz.preset.uas.title">UAS + CDL</strong><small data-i18n="fuzz.preset.uas.sub">测试 SCSI CDL 长度越界（CVE-2026-98232）</small></button>
+            <button class="preset" data-preset="fs" type="button"><strong data-i18n="fuzz.preset.fs.title">USB 存储·文件系统</strong><small data-i18n="fuzz.preset.fs.sub">变异 FAT 镜像的 MBR/BPB/FAT/目录/簇链/内容</small></button>
           </div>
           <div class="row section-row">
             <label for="projectSelect" data-i18n="fuzz.currentProject">当前项目</label>
@@ -379,6 +374,7 @@
               <option value="msc" data-i18n="fuzz.base.msc">MSC 大容量存储</option>
               <option value="cdc" data-i18n="fuzz.base.cdc">CDC-ACM 串口</option>
               <option value="uas" data-i18n="fuzz.base.uas">UAS + CDL（实验）</option>
+              <option value="fs" data-i18n="fuzz.base.fs">文件系统（FAT 镜像）</option>
             </select>
             <select id="projectMode" aria-label="项目默认模式" data-i18n-attr="aria-label:fuzz.projectMode.aria">
               <option value="stage" data-i18n="fuzz.projMode.stage">stage（推荐）</option>
@@ -388,6 +384,34 @@
             <button id="projectCreate" class="primary" type="button" data-i18n="common.create">创建</button>
           </div>
           <div id="projectHealth" class="health-strip"><span class="status-dot neutral"></span><span data-i18n="fuzz.projectHealth">选择或创建一个项目。</span></div>
+          <div id="fsOptions" class="inset-form hidden">
+            <div class="row">
+              <label><span data-i18n="fuzz.fs.type.label">文件系统</span>
+                <select id="fsType">
+                  <option value="fat16" data-i18n="fuzz.fs.type.fat16">FAT16</option>
+                  <option value="fat12" data-i18n="fuzz.fs.type.fat12">FAT12</option>
+                  <option value="exfat" disabled data-i18n="fuzz.fs.type.exfatSoon">exFAT（即将支持）</option>
+                </select></label>
+              <label><span data-i18n="fuzz.fs.layout.label">布局</span>
+                <select id="fsLayout">
+                  <option value="auto" data-i18n="fuzz.fs.layout.auto">自动</option>
+                  <option value="mbr" data-i18n="fuzz.fs.layout.mbr">MBR 分区</option>
+                  <option value="superfloppy" data-i18n="fuzz.fs.layout.superfloppy">超级软盘（无 MBR）</option>
+                </select></label>
+              <label><span data-i18n="fuzz.fs.size.label">镜像大小 (MiB)</span>
+                <input type="number" id="fsSizeMib" value="16" min="1" max="512"></label>
+            </div>
+            <span class="field-label section-row" data-i18n="fuzz.fs.layers.label">变异层</span>
+            <div class="button-grid" aria-label="变异层" data-i18n-attr="aria-label:fuzz.fs.layers.aria">
+              <label class="field-item bool-field"><input type="checkbox" id="fsLayerMbr" checked><span data-i18n="fuzz.fs.layer.mbr">MBR/分区表</span></label>
+              <label class="field-item bool-field"><input type="checkbox" id="fsLayerBpb" checked><span data-i18n="fuzz.fs.layer.bpb">BPB/引导扇区</span></label>
+              <label class="field-item bool-field"><input type="checkbox" id="fsLayerFat" checked><span data-i18n="fuzz.fs.layer.fat">FAT 表</span></label>
+              <label class="field-item bool-field"><input type="checkbox" id="fsLayerDir" checked><span data-i18n="fuzz.fs.layer.dir">目录项</span></label>
+              <label class="field-item bool-field"><input type="checkbox" id="fsLayerLfn" checked><span data-i18n="fuzz.fs.layer.lfn">长文件名 LFN</span></label>
+              <label class="field-item bool-field"><input type="checkbox" id="fsLayerChain" checked><span data-i18n="fuzz.fs.layer.chain">簇链</span></label>
+              <label class="field-item bool-field"><input type="checkbox" id="fsLayerContent" checked><span data-i18n="fuzz.fs.layer.content">文件内容</span></label>
+            </div>
+          </div>
         </div>
 
         <div class="workflow-section" data-workflow="2">
@@ -441,6 +465,7 @@
                 <option value="msc" data-i18n="fuzz.base.msc">MSC 大容量存储</option>
                 <option value="cdc" data-i18n="fuzz.base.cdc">CDC-ACM 串口</option>
                 <option value="uas" data-i18n="fuzz.base.uas">UAS + CDL（实验）</option>
+                <option value="fs" data-i18n="fuzz.base.fs">文件系统（FAT 镜像）</option>
               </select></label>
               <label><span data-i18n="fuzz.adv.cases">用例数</span><input type="number" id="fuzzCases" value="30" min="1" max="5000"></label>
               <label><span data-i18n="fuzz.adv.seed">随机种子 (seed)</span><input type="number" id="fuzzSeed" value="0" min="0"></label>
@@ -491,7 +516,7 @@
         <div class="panel-head">
           <div><h3 data-i18n="fuzz.graph.title">实时动态覆盖图谱</h3><p data-i18n="fuzz.graph.subtitle">每执行 1 例自动生长字段叶子节点并实时点亮；蓝框脉冲=正在执行，点击节点筛选表格，点击色块直达数据包。</p></div>
           <div class="row">
-            <select id="graphBase" aria-label="图谱基设备" data-i18n-attr="aria-label:fuzz.graph.baseAria"><option value="vendor">vendor</option><option value="hid">HID</option><option value="msc">MSC</option><option value="cdc">CDC</option><option value="uas">UAS</option></select>
+            <select id="graphBase" aria-label="图谱基设备" data-i18n-attr="aria-label:fuzz.graph.baseAria"><option value="vendor">vendor</option><option value="hid">HID</option><option value="msc">MSC</option><option value="cdc">CDC</option><option value="uas">UAS</option><option value="fs">FS</option></select>
             <button id="graphRefresh" class="small ghost" type="button" data-i18n="common.refresh">刷新</button>
           </div>
         </div>
@@ -536,7 +561,8 @@
             <button id="toggleRawReport" class="small ghost" type="button" data-i18n="rep.rawView">源码视图</button>
           </div>
         </div>
-        <div id="reportContext" class="hint section-row" data-i18n="rep.context">当前运行：尚未选择（可在 Fuzz 工作台切换历史运行）</div>
+        <div class="row section-row"><label for="reportRunSelect" class="field-label" data-i18n="rep.runLabel">历史运行</label><select id="reportRunSelect" class="grow"></select></div>
+        <div id="reportContext" class="hint section-row" data-i18n="rep.context">当前运行：顶部可直接切换历史运行</div>
         <div id="reportVerdict" class="report-verdict hidden"></div>
         <div id="reportKpis" class="diag-cards hidden">
           <div class="diag-card-item"><span class="metric-label" data-i18n="rep.kpi.total">总用例 / 正常枚举率</span><strong id="repKpiTotal">—</strong></div>
@@ -593,134 +619,11 @@
     <section class="view hidden" id="view-flasher">
       <div class="panel">
         <div class="panel-head">
-          <div>
-            <h2 data-i18n="fl.title">固件升级与免驱体检</h2>
-            <p id="setup-title" data-i18n="fl.setupTitle">已直接融合进控制台单页工作流：支持 CONTROL 单线升级、TARGET USB ISP 救援、自动扫描最新编译固件与本地任意 .bin 导入（无 v0.8.0 锁定）。</p>
-          </div>
-          <div id="connection-badge" class="badge"><span id="connection-state">未连接</span></div>
+          <div><h2 data-i18n="fl.title">固件升级与免驱体检</h2><p data-i18n="fl.setupTitle">固件烧录与免驱体检在独立工具页完成（同源，新标签打开）。</p></div>
         </div>
-
-        <div id="environment-notice" class="agent-offline" hidden></div>
-
-        <div class="fl-mode-bar">
-          <button id="mode-update" class="primary" type="button" aria-pressed="true">CONTROL 单线升级 (Web Serial · 0x08004000)</button>
-          <button id="mode-install" class="ghost" type="button" aria-pressed="false">TARGET 首次安装 / 救援 (WebUSB ISP · 0x08000000)</button>
-          <span id="header-mode-tag" class="tag">CONTROL 单线升级</span>
-          <span id="hero-firmware-version" class="tag">动态扫描</span>
-        </div>
-
-        <div class="tabs" role="tablist" style="margin-bottom: 14px;">
-          <button id="tab-flash" class="active" role="tab" aria-selected="true" type="button" data-i18n="fl.tab.flash">固件烧录</button>
-          <button id="tab-health" role="tab" aria-selected="false" type="button" data-i18n="fl.tab.health">WebUSB 免驱体检</button>
-          <button id="tab-tools" role="tab" aria-selected="false" type="button" data-i18n="fl.tab.tools">烧录日志与环境</button>
-        </div>
-
-        <div id="panel-flash">
-          <div class="fl-grid">
-            <div class="fl-card">
-              <div class="panel-head">
-                <div><h3 data-i18n="fl.step1.title">1. 固件选择 / 本地导入 (.bin)</h3><p id="firmware-summary" class="hint">正在扫描可用固件…</p></div>
-                <span id="firmware-check" class="tag">···</span>
-              </div>
-              <div class="row">
-                <select id="firmware-select" class="grow" aria-label="选择固件"></select>
-                <button id="local-firmware-button" class="small" type="button">导入本地 .bin</button>
-                <button id="restore-bundled-button" class="small ghost" type="button" hidden>恢复列表</button>
-                <button id="reload-button" class="small ghost" type="button" hidden>重试</button>
-                <input id="local-firmware-input" type="file" accept=".bin" hidden>
-              </div>
-              <div class="diag-cards">
-                <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.firmwareVersion">固件版本</span><strong id="firmware-version">加载中</strong></div>
-                <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.filename">文件名</span><strong id="firmware-filename">—</strong></div>
-                <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.targetBoard">目标板卡</span><strong id="firmware-board">—</strong></div>
-                <div class="diag-card-item"><span class="metric-label">SHA-256</span><strong id="firmware-sha">—</strong></div>
-              </div>
-              <p id="connection-note-copy" class="hint"></p>
-            </div>
-
-            <div class="fl-card">
-              <div class="panel-head">
-                <div><h3 id="step-two-title">2. 连接设备并烧录</h3><p id="step-two-copy" class="hint"></p></div>
-                <span id="download-interface" class="tag">CONTROL / Web Serial</span>
-              </div>
-              <div class="row">
-                <button id="connect-button" type="button">连接设备 ↗</button>
-                <button id="flash-button" class="primary" type="button" disabled><span id="flash-button-label">烧录并校验</span></button>
-              </div>
-              <p id="reset-callout" class="hint section-row">提示：烧录前请先确保上方控制台任务为“空闲”，避免串口被占用。</p>
-              <label class="fl-confirm-row">
-                <input id="board-confirmation" type="checkbox">
-                <span id="confirmation-note">我已确认目标为 FD21C RevC4.6 (CH32V305RBT6)。</span>
-              </label>
-              <p id="device-summary" class="hint section-row">选择 CONTROL 串口；连接时将自动复位进入升级模式。</p>
-              <div id="device-details" class="diag-cards" hidden>
-                <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.chip">芯片</span><strong id="chip-name">—</strong></div>
-                <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.bootVersion">引导版本</span><strong id="boot-version">—</strong></div>
-                <div class="diag-card-item"><span class="metric-label" id="device-id-label">板卡标识</span><strong id="device-uid">—</strong></div>
-              </div>
-              <div id="progress-area" class="section-row" hidden>
-                <div class="row"><span id="progress-phase" class="hint">准备中</span><span id="progress-value" class="hint">0%</span></div>
-                <progress id="flash-progress" max="100" value="0" style="width:100%;height:8px;"></progress>
-              </div>
-              <div id="operation-status" class="health-strip section-row" hidden>
-                <div><strong id="operation-title"></strong> <span id="operation-message"></span></div>
-              </div>
-              <div id="post-flash-actions" class="row section-row" hidden>
-                <button id="post-flash-verify" class="small" type="button">前往 WebUSB 免驱体检 →</button>
-              </div>
-              <p id="action-hint" class="hint section-row"></p>
-            </div>
-          </div>
-          <div hidden>
-            <span id="step-one-title"></span><span id="step-one-copy"></span>
-            <span id="step-three-title"></span><span id="step-three-copy"></span>
-          </div>
-        </div>
-
-        <div id="panel-health" hidden>
-          <div class="fl-card">
-            <div class="panel-head">
-              <div><h3 data-i18n="fl.health.title">WebUSB 免驱体检与闪灯定位</h3><p class="hint">无需安装串口驱动，直接通过 WebUSB 访问 CH341 读取硬件 UID、144/48 MHz 时钟与链路健康度。</p></div>
-              <div class="row">
-                <button id="identity-connect" class="small" type="button">WebUSB 身份与自检</button>
-                <button id="identity-locate" class="small ghost" type="button">闪灯找板 (ACT)</button>
-              </div>
-            </div>
-            <div class="row">
-              <span id="identity-state" class="badge">未连接</span>
-              <span id="identity-hint" class="hint">点击“WebUSB 身份与自检”并在浏览器弹窗中选择 CH341 (1A86:5523)。</span>
-            </div>
-            <div id="identity-facts" class="diag-cards" hidden>
-              <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.firmwareVersion">固件版本</span><strong id="identity-firmware">—</strong></div>
-              <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.hwBoard">硬件板卡</span><strong id="identity-board">—</strong></div>
-              <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.uid96">96 位 UID</span><div class="copy-row"><strong id="identity-uid">—</strong><button id="copy-uid" class="small ghost" type="button">复制</button></div></div>
-              <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.serial">序列号</span><div class="copy-row"><strong id="identity-serial">—</strong><button id="copy-serial" class="small ghost" type="button">复制</button></div></div>
-            </div>
-            <div id="health-metrics" class="diag-cards" hidden>
-              <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.clock">SYS / USB 时钟</span><strong id="health-clock">—</strong></div>
-              <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.pingLatency">PING 延迟</span><strong id="health-ping">—</strong></div>
-              <div class="diag-card-item"><span class="metric-label">TARGET VBUS</span><strong id="health-vbus">—</strong></div>
-              <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.errCount">错误计数</span><strong id="health-errors">—</strong></div>
-            </div>
-          </div>
-        </div>
-
-        <div id="panel-tools" hidden>
-          <div class="fl-card">
-            <div class="diag-cards">
-              <div class="diag-card-item"><span class="metric-label" data-i18n="fl.label.secureCtx">安全上下文</span><strong id="env-secure">—</strong></div>
-              <div class="diag-card-item"><span class="metric-label">Web Serial</span><strong id="env-serial">—</strong></div>
-              <div class="diag-card-item"><span class="metric-label">WebUSB</span><strong id="env-usb">—</strong></div>
-            </div>
-            <div class="panel-head section-row">
-              <div><h3 data-i18n="fl.log.title">烧录日志</h3></div>
-              <div class="row">
-                <button id="copy-log-button" class="small ghost" type="button" disabled>复制日志</button>
-                <button id="export-log-button" class="small ghost" type="button" disabled>导出日志</button>
-              </div>
-            </div>
-            <pre id="log-output" class="out">等待操作…</pre>
-          </div>
+        <div class="fl-card">
+          <p class="hint" data-i18n="fl.openHint">支持 CONTROL 单线升级、TARGET USB ISP 救援、自动扫描最新固件与本地 .bin 导入；使用浏览器 Web Serial / WebUSB，免驱。</p>
+          <div class="row section-row"><button id="openFlasher" class="primary" type="button" data-i18n="fl.openTool">打开固件升级工具 ↗</button></div>
         </div>
       </div>
     </section>
@@ -731,7 +634,5 @@
 <script src="/i18n.js"></script>
 <script src="/i18n-strings.js"></script>
 <script src="/app.js"></script>
-<script src="/automation.js"></script>
-<script type="module" src="/flasher/app.js"></script>
-</body>
+<script src="/automation.js"></script></body>
 </html>

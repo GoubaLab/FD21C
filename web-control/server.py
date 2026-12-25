@@ -305,7 +305,8 @@ def fuzz_dir(run_id=None):
 
 PROJECTS_PATH = FUZZ_OUT / "projects.json"
 BASE_SCRIPT = {"vendor": "bulk_loopback.py", "hid": "hid_keyboard.py",
-               "msc": "mass_storage.py", "cdc": "cdc_acm.py", "uas": "usb2shell.py"}
+               "msc": "mass_storage.py", "cdc": "cdc_acm.py", "uas": "usb2shell.py",
+               "fs": "mass_storage.py"}
 
 
 def load_projects():
@@ -358,15 +359,15 @@ def capture_baseline(entry, port):
     baseline.unlink(missing_ok=True)
     command = [str(VENV_PY), "-m", "fd21c.runner", "--port", port,
                "--log", str(baseline), str(EXAMPLES / BASE_SCRIPT[entry["base"]])]
-    if entry["base"] == "msc":
-        image = ROOT / "base-images" / "msc-base.img"
-        if not image.exists():
+    if entry["base"] in ("msc", "fs"):
+        image = ROOT / "base-images" / ("msc-base.img" if entry["base"] == "msc" else "fs-base.img")
+        if entry["base"] == "fs" or not image.exists():
             import fuzz_model
-            fuzz_model.base_device("msc")
+            fuzz_model.base_device(entry["base"])  # (re)build the seed image
         command.append(str(image))
     try:
         subprocess.run(command, cwd=str(ROOT), capture_output=True,
-                       timeout=20 if entry["base"] == "msc" else 8, env=child_env())
+                       timeout=20 if entry["base"] in ("msc", "fs") else 8, env=child_env())
     except subprocess.TimeoutExpired:
         pass
     except Exception:
@@ -926,7 +927,7 @@ class Handler(BaseHTTPRequestHandler):
             query = dict(pair.split("=", 1) for pair in urlparse(self.path).query.split("&") if "=" in pair)
             run_meta = load_json(directory / "run.json", {})
             base = query.get("base") or run_meta.get("base") or "vendor"
-            if base not in ("vendor", "hid", "msc", "cdc", "uas"):
+            if base not in ("vendor", "hid", "msc", "cdc", "uas", "fs"):
                 return self._json(400, {"error": messages.t("srv.base_oneof", self._lang())})
             try:
                 import fuzz_model
@@ -1349,6 +1350,8 @@ class Handler(BaseHTTPRequestHandler):
         base = body.get("base", "vendor")
         if base not in BASE_SCRIPT:
             raise BadRequest("srv.base_device_oneof")
+        if base == "fs":
+            mode = "model"  # filesystem fuzzing has no stage mode
         seed = checked_number(body.get("seed", 0), 0, 2 ** 31 - 1, integer=True)
         project = ensure_project(base, mode=mode, seed=seed)
         if body.get("project"):
@@ -1362,6 +1365,20 @@ class Handler(BaseHTTPRequestHandler):
             max_cases = checked_number(body.get("max_cases", max(400, cases)), 1, 5000, integer=True)
             probe_every = checked_number(body.get("probe_every", 1), 0, 100, integer=True)
             command += ["--base", base, "--seed", str(seed), "--max-cases", str(max_cases)]
+            if base == "fs":
+                fs = body.get("fs") or {}
+                fs_type = fs.get("type") if fs.get("type") in ("fat12", "fat16") else "fat16"
+                command += ["--fs-type", fs_type,
+                            "--fs-size-mib", str(checked_number(fs.get("size_mib", 16), 1, 512, integer=True))]
+                layout = fs.get("layout")
+                if layout == "mbr":
+                    command += ["--fs-mbr"]
+                elif layout == "superfloppy":
+                    command += ["--no-fs-mbr"]
+                valid = ("mbr", "bpb", "fat", "dir", "lfn", "chain", "content")
+                layers = [x for x in (fs.get("layers") or []) if x in valid]
+                if layers:
+                    command += ["--fs-layers", ",".join(layers)]
             if probe_every:
                 command += ["--probe-every", str(probe_every)]
             traces = sorted(RUNS.glob("*.jsonl"), key=lambda p: p.stat().st_mtime)

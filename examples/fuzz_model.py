@@ -190,6 +190,24 @@ def base_device(kind):
         if not image.exists():
             image.write_bytes(build_image(1, "FD21C")[0])
         return USBMassStorageDevice(RawDiskImage(str(image), 512, verbose=0))
+    if kind == "fs":
+        import os
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        from fat_mutate import build_seed_image
+        from umass import RawDiskImage, USBMassStorageDevice
+
+        fs_type = os.environ.get("FD21C_FUZZ_FS", "fat16")
+        size_mib = int(os.environ.get("FD21C_FUZZ_FS_MIB", "16"))
+        use_mbr = os.environ.get("FD21C_FUZZ_FS_MBR", "1") != "0"
+        seed, geom, layout = build_seed_image(size_mib, "FD21C", fs_type, use_mbr)
+        directory = Path(__file__).resolve().parents[1] / "base-images"
+        directory.mkdir(exist_ok=True)
+        image = directory / "fs-base.img"
+        image.write_bytes(seed)  # fresh clean seed per (single-process) case
+        device = USBMassStorageDevice(RawDiskImage(str(image), 512, verbose=0))
+        device.fs_geom, device.fs_layout, device.fs_seed = geom, layout, seed
+        return device
     import fuzz_descriptors
 
     return fuzz_descriptors.FuzzBase()
@@ -278,8 +296,16 @@ def stage_counts(trace_path):
     return counts
 
 
+def _fs_cases(layers, fs_type, use_mbr):
+    """Filesystem fuzz cases, from the stdlib-only fat_mutate module (lazy import)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from fat_mutate import fs_cases
+    return fs_cases(layers, fs_type, use_mbr)
+
+
 def build_cases(base="vendor", strategies=("interesting", "bitflip", "random"), seed=0,
-                stages=None, max_cases=400):
+                stages=None, max_cases=400, fs_layers=None, fs_type="fat16", fs_use_mbr=True):
     """Deterministic case specs: target descriptor, field, offset, mutation."""
 
     rng = random.Random(seed)
@@ -304,6 +330,10 @@ def build_cases(base="vendor", strategies=("interesting", "bitflip", "random"), 
     if base == "uas":
         import fuzz_uas
         cases.extend(fuzz_uas.uas_fuzz_cases())
+    if base == "fs":
+        # Prepend (like uas) so the filesystem cases run first rather than being
+        # pushed past max_cases by the descriptor-mutation cases.
+        cases.extend(_fs_cases(fs_layers, fs_type, fs_use_mbr))
     for name in order:
         blob = targets[name]
         for field in fields_by_target[name]:
@@ -336,6 +366,7 @@ def build_cases(base="vendor", strategies=("interesting", "bitflip", "random"), 
         + bos_and_qualifier_cases(device)
         + (hid_report_grammar_cases() if "hid_report" in blobs else [])
         + (msc_protocol_cases() if base == "msc" else [])
+        + (msc_write_cases() if base == "msc" else [])
     )
     for case in extra:
         if stages and case["target"] in ("device", "config", "string0", "hid_report") and not stages.get(case["target"]):
@@ -352,8 +383,10 @@ def apply_case(device, configuration, report, case):
     name = case["target"]
     if name in ("bos", "device_qualifier"):
         return _apply_extra_device_descriptor(device, case)
-    if name in ("msc_csw", "msc_scsi", "msc_get_max_lun"):
+    if name in ("msc_csw", "msc_scsi", "msc_get_max_lun", "msc_write"):
         return _apply_msc_protocol_case(device, case)
+    if name in ("fs_mbr", "fs_bpb", "fs_fat", "fs_dir", "fs_lfn", "fs_chain", "fs_content"):
+        return _apply_fs_case(device, case)
     if name == "uas_scsi":
         original = device.case
         device.case = case.get("mode", "cdl-wrap-6-55")
@@ -814,6 +847,25 @@ def msc_protocol_cases():
     ]
 
 
+def msc_write_cases():
+    """Device-side anomalies injected into the host's WRITE(10)/(16) transaction.
+
+    The existing msc_* cases stress the read/enumeration path; these target the
+    write path a USB host exercises when it writes data to a flash drive (e.g.
+    an embedded appliance writing logs/print data). The device still accepts the
+    write, but the terminal CSW or the data-out phase is perturbed to probe how
+    the host handles a storage device that misbehaves mid/after write.
+    """
+    return [
+        {"target": "msc_write", "field": "write-reject-cbw", "offset": 0, "width": 0, "strategy": "protocol", "mode": "write-reject"},
+        {"target": "msc_write", "field": "write-command-failed", "offset": 0, "width": 0, "strategy": "protocol", "mode": "write-fail"},
+        {"target": "msc_write", "field": "write-phase-error", "offset": 0, "width": 0, "strategy": "protocol", "mode": "write-phase"},
+        {"target": "msc_write", "field": "write-residue-overclaim", "offset": 0, "width": 0, "strategy": "protocol", "mode": "write-residue"},
+        {"target": "msc_write", "field": "write-early-csw", "offset": 0, "width": 0, "strategy": "protocol", "mode": "write-early-csw"},
+        {"target": "msc_write", "field": "write-dataout-stall", "offset": 0, "width": 0, "strategy": "protocol", "mode": "write-stall"},
+    ]
+
+
 def _apply_extra_device_descriptor(device, case):
     payload = bytes.fromhex(case["payload_hex"])
     orig_get_desc = device.get_descriptor
@@ -837,6 +889,37 @@ def _apply_extra_device_descriptor(device, case):
         device.get_descriptor = orig_get_desc
         if orig_req is not None:
             device.handle_get_descriptor_request = orig_req
+    return restore
+
+
+def _apply_fs_case(device, case):
+    """Mutate the mounted FAT image bytes in place (fixed size); return a restore fn.
+
+    Writing into the RawDiskImage mmap is exactly how the host later reads the
+    corrupted structure: get_sector_data() slices this same mmap.
+    """
+    import random
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from fat_mutate import FS_MUTATORS
+
+    di = device.disk_image
+    original = bytes(di.image[:])
+    buf = bytearray(original)
+    FS_MUTATORS[case["mode"]](buf, device.fs_geom, device.fs_layout, random.Random(case.get("seed", 0)))
+    assert len(buf) == len(original), "fs mutator must preserve image size"
+    di.image[:] = bytes(buf)
+    try:
+        di.image.flush()
+    except (ValueError, OSError):
+        pass
+
+    def restore():
+        di.image[:] = original
+        try:
+            di.image.flush()
+        except (ValueError, OSError):
+            pass
     return restore
 
 
@@ -872,6 +955,58 @@ def _apply_msc_protocol_case(device, case):
 
         U.USBMassStorageDevice.send = mut_csw
         return lambda: setattr(U.USBMassStorageDevice, "send", orig_send)
+
+    if target == "msc_write":
+        H = U.ScsiCommandHandler
+        orig_dispatch = H.handle_scsi_command
+        orig_continue = H.continue_write
+
+        def reject_dispatch(self, cbw):
+            # Fail the WRITE at the command phase, before any data-out. Wrap the
+            # live dispatcher (not handle_write, which commands[] binds at init).
+            if cbw.cb[0] in (0x2a, 0x8a):
+                self.data_residue = getattr(cbw, "data_transfer_length", 0)
+                return (self.STATUS_FAILURE, None)
+            return orig_dispatch(self, cbw)
+
+        def wrapped_continue(self, cbw, data):
+            want = self.write_length
+            if mode == "write-stall":
+                # Halt the bulk-OUT endpoint mid data-out; the host must clear the
+                # halt and/or run BOT reset recovery. Needs a live backend.
+                try:
+                    self.device.backend.stall_endpoint(U.ENDPOINT_OUT, USBDirection.OUT)
+                except Exception:
+                    pass
+                self.is_write_in_progress = False
+                self.write_data = b""
+                return (self.STATUS_INCOMPLETE, None)
+            if mode == "write-early-csw":
+                # Send the CSW before consuming all data-out (short data phase).
+                self.is_write_in_progress = False
+                self.write_data = b""
+                return (self.STATUS_OKAY, None)
+            status, response = orig_continue(self, cbw, data)
+            if status == self.STATUS_INCOMPLETE:
+                return status, response  # still streaming data-out
+            if mode == "write-fail":
+                return (self.STATUS_FAILURE, None)       # CSW: Command Failed
+            if mode == "write-phase":
+                return (0x02, None)                      # CSW: Phase Error
+            if mode == "write-residue":
+                self.data_residue = want or 512          # claim the write was not consumed
+                return (self.STATUS_OKAY, None)
+            return status, response
+
+        if mode == "write-reject":
+            H.handle_scsi_command = reject_dispatch
+        else:
+            H.continue_write = wrapped_continue
+
+        def restore_write():
+            H.handle_scsi_command = orig_dispatch
+            H.continue_write = orig_continue
+        return restore_write
 
     orig_rcap = U.ScsiCommandHandler.handle_get_read_capacity
     orig_inq = U.ScsiCommandHandler.handle_inquiry

@@ -180,7 +180,14 @@ def main():
                         help="max occurrences per stage to mutate (umap2 --count)")
     parser.add_argument("--stage-filter", default=None,
                         help="only fuzz stages whose name contains this substring (e.g. scsi)")
-    parser.add_argument("--base", choices=("vendor", "hid", "msc", "cdc", "uas"), default="vendor")
+    parser.add_argument("--base", choices=("vendor", "hid", "msc", "cdc", "uas", "fs"), default="vendor")
+    parser.add_argument("--fs-type", choices=("fat12", "fat16"), default="fat16",
+                        help="filesystem for --base fs (FAT32/exFAT are a later phase)")
+    parser.add_argument("--fs-size-mib", type=int, default=16, help="--base fs image size (FAT16 needs >=16)")
+    parser.add_argument("--fs-mbr", dest="fs_mbr", action="store_true", default=None, help="--base fs: use an MBR")
+    parser.add_argument("--no-fs-mbr", dest="fs_mbr", action="store_false", help="--base fs: superfloppy (no MBR)")
+    parser.add_argument("--fs-layers", default=None,
+                        help="comma list of fs layers to fuzz: mbr,bpb,fat,dir,lfn,chain,content")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--stages", type=Path,
                         help="recorded enumeration trace; restricts/order cases by requested descriptors")
@@ -192,6 +199,11 @@ def main():
     args = parser.parse_args()
     if args.run_id:
         args.out = args.out / args.run_id
+    if args.fs_mbr is None:
+        args.fs_mbr = (args.fs_type == "fat16")
+    fs_layers = [s.strip() for s in args.fs_layers.split(",")] if args.fs_layers else None
+    if args.base == "fs":
+        args.model = True  # filesystem fuzzing uses the field-model path (stage is N/A)
 
     if args.stage_mode:
         import fuzz_model
@@ -210,7 +222,8 @@ def main():
 
         stages = fuzz_model.stage_counts(args.stages) if args.stages else None
         specs = fuzz_model.build_cases(base=args.base, seed=args.seed, stages=stages,
-                                       max_cases=args.max_cases)
+                                       max_cases=args.max_cases, fs_layers=fs_layers,
+                                       fs_type=args.fs_type, fs_use_mbr=args.fs_mbr)
         names = [fuzz_model.case_name(c) for c in specs]
         mode = "model"
     else:
@@ -257,6 +270,11 @@ def main():
     env = dict(os.environ)
     env["PYTHONPATH"] = str(ROOT / "host")
     env.setdefault("DYLD_FALLBACK_LIBRARY_PATH", "/opt/homebrew/lib")
+    if args.base == "fs":
+        # Children rebuild the identical deterministic seed image to align offsets.
+        env["FD21C_FUZZ_FS"] = args.fs_type
+        env["FD21C_FUZZ_FS_MIB"] = str(args.fs_size_mib)
+        env["FD21C_FUZZ_FS_MBR"] = "1" if args.fs_mbr else "0"
 
     preflight = args.out / "preflight.jsonl"
     preflight.unlink(missing_ok=True)

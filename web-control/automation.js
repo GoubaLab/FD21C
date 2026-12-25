@@ -481,6 +481,7 @@
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }),
         mk(t("auto.delete"), "small danger", async () => {
+          if (!window.confirm(t("auto.confirm.delete", { name: sc.name }))) return;
           try {
             const res = await api("/api/automation/scripts/delete", { id: sc.id });
             if (autoState.currentId === sc.id) autoState.currentId = null;
@@ -526,6 +527,8 @@
     };
     let downPt = null;
     svg.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault();
+      try { svg.setPointerCapture(ev.pointerId); } catch { /* ignore */ }
       downPt = toScreen(ev);
       autoState.previewLine = { x1: downPt.x, y1: downPt.y, x2: downPt.x, y2: downPt.y };
       renderCanvas();
@@ -541,6 +544,7 @@
       }
     });
     svg.addEventListener("pointerup", (ev) => {
+      try { svg.releasePointerCapture(ev.pointerId); } catch { /* ignore */ }
       if (!downPt) return;
       const upPt = toScreen(ev);
       const dx = upPt.x - downPt.x;
