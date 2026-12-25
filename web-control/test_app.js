@@ -109,3 +109,15 @@ test("no data-i18n element wraps a form control in index.html", () => {
   assert.deepEqual(offenders, [],
     "data-i18n must not sit on an element that wraps a form control; wrap the text in a <span data-i18n> instead");
 });
+
+test("SSE status badge is driven by connection state, not static i18n", () => {
+  // DOMContentLoaded calls i18n applyStatic() after EventSource.onopen has set
+  // the badge to "connected". A data-i18n on #sseStatus would put it back to
+  // "connecting" even though the stream is open. It must stay attribute-free
+  // and be repainted by connectEvents()/i18n.onChange instead.
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+  assert.match(html, /id="sseStatus"[^>]*>连接中…<\/span>/);
+  assert.doesNotMatch(html, /id="sseStatus"[^>]*data-i18n=/);
+});

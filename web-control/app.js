@@ -1690,8 +1690,21 @@ function connectEvents() {
   const lang = (typeof window !== "undefined" && window.FD21C_I18N) ? window.FD21C_I18N.lang : "zh";
   const source = new EventSource("/api/events?lang=" + encodeURIComponent(lang));
   const badge = $("sseStatus");
-  source.onopen = () => { badge.textContent = t("top.sse.connected"); badge.className = "badge ok"; };
-  source.onerror = () => { badge.textContent = t("top.sse.disconnected"); badge.className = "badge bad"; };
+  // Do not put data-i18n on the badge: applyStatic() runs at DOMContentLoaded
+  // (and on every language switch) and would overwrite the "connected" text
+  // set by onopen with the initial "connecting" text. Keep its state here and
+  // repaint the localized label when i18n changes language.
+  let sseState = "connecting";
+  const paintSse = () => {
+    badge.textContent = t("top.sse." + sseState);
+    badge.className = "badge" + (sseState === "connected" ? " ok" : sseState === "disconnected" ? " bad" : "");
+  };
+  paintSse();
+  if (window.FD21C_I18N && typeof window.FD21C_I18N.onChange === "function") {
+    window.FD21C_I18N.onChange(paintSse);
+  }
+  source.onopen = () => { sseState = "connected"; paintSse(); };
+  source.onerror = () => { sseState = "disconnected"; paintSse(); };
   source.addEventListener("state", (event) => renderState(JSON.parse(event.data)));
   source.addEventListener("log", (event) => {
     const data = JSON.parse(event.data);
