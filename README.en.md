@@ -32,7 +32,7 @@ Extract the whole package. Have Python 3.10 or later ready (3.11 recommended), d
 
 ## Web Control (8713, full console)
 
-Web Control is FD21C's local web console. `web-control/server.py` is a Python standard-library HTTP + SSE service that listens only on `127.0.0.1`: actions in the browser are turned into `fd21c` CLI/runner CONTROL serial commands, the browser never opens the serial port itself, and nothing is uploaded. The full suite also includes `examples/`, `scripts/`, `docs/`, `web-flasher/`, `automation-scripts/`, `base-images/`, and `Binaries/`. The dedicated security experiments under Lab / Examples — usb2shell (CVE-2026-98232), Tesla ISW REMOVE_CMD, and the usb2shell follow-on chain (experimental) — are only for use on targets you own or are explicitly authorized to test.
+Web Control is FD21C's local web console. `web-control/server.py` is a Python standard-library HTTP + SSE service that listens only on `127.0.0.1`: actions in the browser are turned into `fd21c` CLI/runner CONTROL serial commands, the browser never opens the serial port itself, and nothing is uploaded. The full suite also includes `examples/`, `scripts/`, `docs/`, `web-flasher/`, `automation-scripts/`, `base-images/`, and `Binaries/`. The dedicated security experiments in device emulation — usb2shell (CVE-2026-98232), Tesla ISW REMOVE_CMD, the usb2shell full chain — are only for use on targets you own or are explicitly authorized to test.
 
 ### Port 8712 vs. port 8713
 
@@ -41,7 +41,7 @@ Web Control is FD21C's local web console. `web-control/server.py` is a Python st
 | Port | How to start | What it serves | Purpose | Dependencies |
 |---|---|---|---|---|
 | **8712** | `start-windows.cmd` / `python start.py`; or `serve-web.ps1` / `serve-web.sh` | Unboxing self-check page (`web/`) / web flasher page (`web-flasher/`) | Unboxing self-check, driver-free health check, Web Serial / WebUSB firmware flashing and LED blink | Python standard library only, **no `.venv` needed** |
-| **8713** | `serve-control.ps1` / `serve-control.sh` (after `setup`) | Full Web Control (`web-control/`, and proxies the 8712 flasher page) | Diagnostics & identity, device emulation, lab/examples, keyboard/mouse choreography, fuzz workbench, reports & crashes, logs & requests, AI Agent, firmware update | Needs `.venv` (pyserial; device emulation also needs facedancer) |
+| **8713** | `serve-control.ps1` / `serve-control.sh` (after `setup`) | Full Web Control (`web-control/`, and proxies the 8712 flasher page) | Diagnostics & identity, 14 device emulations, keyboard/mouse choreography, fuzz workbench, reports & crashes, logs & requests, AI Agent, firmware update | Needs `.venv` (pyserial; device emulation also needs facedancer) |
 
 In short: use **8712** for unboxing and flashing only; use **8713** for the full feature set — diagnostics, emulation, fuzzing, AI Agent, and more.
 
@@ -51,8 +51,7 @@ In short: use **8712** for unboxing and flashing only; use **8713** for the full
 |---|---|
 | 01 Bench overview | CONTROL status, current job, recent fuzz runs, and quick-access shortcuts |
 | 02 Diagnostics & identity | INFO / STATE / UID / SELFTEST / PING / LED / link recovery, plus a one-click out-of-box acceptance sheet |
-| 03 Device emulation | 6 everyday devices: HID keyboard (custom text), HID mouse, USB mass storage, CDC-ACM, composite HID+bulk, and bulk loopback |
-| 09 Lab / Examples | 7 specialized items: usb2shell kernel stack leak, usb2shell follow-on chain (experimental, plan only), Tesla ISW REMOVE_CMD, GPS NMEA, BadUSB, FTDI, and HackRF |
+| 03 Device emulation | 14 device emulations: HID keyboard/mouse, composite device, bulk loopback, mass storage, CDC-ACM, FTDI, HackRF, GPS, BadUSB, plus usb2shell, Tesla ISW REMOVE_CMD, and the usb2shell full chain |
 | 03+ Input automation | Block-based hardware HID automation: relative/absolute mouse, drag, scroll wheel, text, shortcuts, a gesture canvas, and a routine library |
 | 04 Fuzz workbench | A four-step device-side fuzz flow: target and probe → baseline and stage → tier and expert parameters → graph; covers descriptor/structure mutation, UAS+CDL |
 | 05 Reports & crash | Crash conclusions, coverage matrix, per-case evidence, replay, and Markdown/JSON export |

@@ -32,7 +32,7 @@
 
 ## Web Control（8713，完整控制台）
 
-Web Control 是 FD21C 的本机网页控制台。`web-control/server.py` 是一个只监听 `127.0.0.1` 的 Python 标准库 HTTP + SSE 服务：浏览器里的操作由它转成 `fd21c` CLI/runner 的 CONTROL 串口命令，浏览器自己不直接打开串口，也不上传数据。完整套件还包括 `examples/`、`scripts/`、`docs/`、`web-flasher/`、`automation-scripts/`、`base-images/`、`Binaries/`。实验 / 示例里的 usb2shell（CVE-2026-98232）、Tesla ISW REMOVE_CMD、usb2shell 后续利用链（实验）等专项安全实验，只在自有或明确授权的测试目标上使用。
+Web Control 是 FD21C 的本机网页控制台。`web-control/server.py` 是一个只监听 `127.0.0.1` 的 Python 标准库 HTTP + SSE 服务：浏览器里的操作由它转成 `fd21c` CLI/runner 的 CONTROL 串口命令，浏览器自己不直接打开串口，也不上传数据。完整套件还包括 `examples/`、`scripts/`、`docs/`、`web-flasher/`、`automation-scripts/`、`base-images/`、`Binaries/`。设备仿真里的 usb2shell（CVE-2026-98232）、Tesla ISW REMOVE_CMD、usb2shell 完整链等专项安全实验，只在自有或明确授权的测试目标上使用。
 
 ### 8712 与 8713 的区别
 
@@ -41,7 +41,7 @@ Web Control 是 FD21C 的本机网页控制台。`web-control/server.py` 是一�
 | 端口 | 启动方式 | 服务内容 | 用途 | 依赖 |
 |---|---|---|---|---|
 | **8712** | `start-windows.cmd` / `python start.py`；或 `serve-web.ps1` / `serve-web.sh` | 开箱自检页（`web/`）/ 网页烧录页（`web-flasher/`） | 开箱自检、免驱体检、Web Serial / WebUSB 固件烧录与闪灯 | 仅 Python 标准库，**无需 `.venv`** |
-| **8713** | `serve-control.ps1` / `serve-control.sh`（先跑 `setup`） | 完整 Web Control（`web-control/`，并转发 8712 的烧录页） | 诊断与身份、设备仿真、实验 / 示例、键鼠编排、Fuzz 工作台、报告与 Crash、日志与请求、AI Agent、固件升级 | 需 `.venv`（pyserial；设备仿真另需 facedancer） |
+| **8713** | `serve-control.ps1` / `serve-control.sh`（先跑 `setup`） | 完整 Web Control（`web-control/`，并转发 8712 的烧录页） | 诊断与身份、14 种设备仿真、键鼠编排、Fuzz 工作台、报告与 Crash、日志与请求、AI Agent、固件升级 | 需 `.venv`（pyserial；设备仿真另需 facedancer） |
 
 简单说：只开箱、烧录用 **8712**；要做诊断、仿真、Fuzz、AI Agent 等完整功能用 **8713**。
 
@@ -51,8 +51,7 @@ Web Control 是 FD21C 的本机网页控制台。`web-control/server.py` 是一�
 |---|---|
 | 01 台架概览 | CONTROL 状态、当前任务、最近 Fuzz 运行和快捷入口 |
 | 02 诊断与身份 | INFO / STATE / UID / SELFTEST / PING / LED / 恢复链路，一键开箱验收单 |
-| 03 设备仿真 | 6 个常用设备：HID 键盘·自定义文本、HID 鼠标、USB 大容量存储、CDC-ACM、复合 HID+bulk、Bulk 回环 |
-| 09 实验 / 示例 | 7 个专项实验与示例：usb2shell 内核栈泄露、usb2shell 后续利用链（实验，仅规划）、Tesla ISW REMOVE_CMD、GPS NMEA、BadUSB、FTDI、HackRF |
+| 03 设备仿真 | 14 个设备仿真：HID 键盘/鼠标、复合设备、Bulk 回环、大容量存储、CDC-ACM、FTDI、HackRF、GPS、BadUSB，以及 usb2shell、Tesla ISW REMOVE_CMD、usb2shell 完整链 |
 | 03+ 键鼠编排 | 积木式硬件键鼠自动化：相对/绝对鼠标、拖拽、滚轮、文本、快捷键、手势画板与方案库 |
 | 04 Fuzz 工作台 | 设备侧 Fuzz 四步流程：目标与探测 → 基线与 Stage → 档位与专家参数 → 图谱；覆盖描述符/结构变异、UAS+CDL |
 | 05 报告与 Crash | Crash 结论、覆盖矩阵、逐例证据、重放和 Markdown/JSON 导出 |

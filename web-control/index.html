@@ -52,10 +52,6 @@
         <button data-view="reports" type="button"><span class="nav-icon">05</span><span data-i18n="nav.view.reports">报告与 Crash</span></button>
       </div>
       <div class="nav-group">
-        <span class="nav-label" data-i18n="nav.group.lab">实验</span>
-        <button data-view="lab" type="button"><span class="nav-icon">09</span><span data-i18n="nav.view.lab">实验 / 示例</span></button>
-      </div>
-      <div class="nav-group">
         <span class="nav-label" data-i18n="nav.group.data">数据</span>
         <button data-view="logs" type="button"><span class="nav-icon">06</span><span data-i18n="nav.view.logs">日志与请求</span></button>
       </div>
@@ -184,14 +180,6 @@
         <div class="panel-head"><div><h3 data-i18n="dev.jobState.title">运行状态</h3><p data-i18n="dev.jobState.subtitle">当前任务、退出码和日志路径。</p></div></div>
         <pre id="jobState" class="out" data-i18n="dev.jobState.empty">无任务。</pre>
       </div>
-    </section>
-
-    <section class="view hidden" id="view-lab">
-      <div class="panel">
-        <div class="panel-head"><div><h2 data-i18n="lab.title">实验 / 示例</h2><p data-i18n="lab.subtitle">专项实验与示例设备。与常用设备分开放置，避免误启动。</p></div><span class="tag" data-i18n="lab.tag">专项 / 示例</span></div>
-        <div id="labDeviceList" class="device-list"></div>
-        <p class="hint" data-i18n="lab.hint">这些设备可能向目标主机发送高强度或畸形 USB 行为，请确认 TARGET 接的是可牺牲的测试对象。</p>
-      </div>
       <div class="panel" id="usb2shellPanel" hidden>
         <div class="panel-head">
           <div><h3 data-i18n="dev.usb2shell.title">usb2shell · 内核栈泄露</h3><p data-i18n="dev.usb2shell.subtitle">CVE-2026-98232：目标内核在自动扫描时通过 MODE SELECT 回传的 64 字节栈。</p></div>
@@ -205,11 +193,11 @@
       </div>
       <div class="panel" id="usb2shellChainPanel" hidden>
         <div class="panel-head">
-          <div><h3 data-i18n="dev.chain.title">usb2shell · 后续利用链（实验）</h3><p data-i18n="dev.chain.subtitle">CVE-2026-98232 后续利用链规划：KASLR → 指针重定向 → 伪造结构 → 拔盘回调 → root 命令；阶段 3-6 仅设计。</p></div>
+          <div><h3 data-i18n="dev.chain.title">usb2shell · 完整链（实验）</h3><p data-i18n="dev.chain.subtitle">CVE-2026-98232 全链阶段：KASLR → 指针重定向 → 伪造结构 → 拔盘回调 → root 命令。</p></div>
           <span class="tag" id="usb2shellChainBadge" data-i18n="dev.chain.badge">未运行</span>
         </div>
         <p class="hint" data-i18n-html="dev.chain.calib">需要按目标内核校准 <code>calib.json</code>；阶段 3-5 为概率性，失败可重插重试。方案见 <code>docs/usb2shell-root-chain.md</code>。</p>
-        <pre id="usb2shellChainStages" class="out" data-i18n="dev.chain.stages">启动「usb2shell · 后续利用链（实验）」后显示阶段进度。</pre>
+        <pre id="usb2shellChainStages" class="out" data-i18n="dev.chain.stages">启动「usb2shell · 完整链（实验）」后显示阶段进度。</pre>
       </div>
     </section>
 

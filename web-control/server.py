@@ -73,8 +73,8 @@ DEVICES = {
                       {"name": "fs_mib", "label": "分区 MiB", "kind": "number", "default": 16, "min": 16, "max": 64, "integer": True, "env": "FD21C_ISW_FS_MIB"},
                       {"name": "image", "label": "镜像路径(可空)", "kind": "text", "default": "", "optional": True, "env": "FD21C_ISW_IMAGE"},
                   ]},
-    "usb2shell_chain": {"script": "usb2shell_chain.py", "title": "usb2shell · 后续利用链（实验）",
-                        "detail": "CVE-2026-98232 后续利用链规划：KASLR → sdev 重定向 → 伪造结构 → 拔盘回调；阶段 3-6 仅设计，需按目标内核校准",
+    "usb2shell_chain": {"script": "usb2shell_chain.py", "title": "usb2shell · 完整链（实验）",
+                        "detail": "CVE-2026-98232 全链规划：KASLR → sdev 重定向 → 伪造结构 → 拔盘回调；需按目标内核校准",
                         "fields": [
                             {"name": "mode", "label": "模式", "kind": "select", "default": "plan", "options": ["plan", "execute"], "env": "FD21C_USB2SHELL_CHAIN_MODE"},
                             {"name": "target", "label": "栈偏移", "kind": "number", "default": 63, "min": 0, "max": 4095, "integer": True, "env": "FD21C_USB2SHELL_OFFSET"},
@@ -116,7 +116,6 @@ DEVICES = {
     "hackrf": {"script": "hackrf_info.py", "title": "HackRF 信息",
                "detail": "HackRF vendor 控制请求（无实物仪器仅枚举验证）", "fields": []},
 }
-LAB_DEVICE_IDS = {"usb2shell", "usb2shell_chain", "tesla_isw", "gps", "badusb", "ftdi", "hackrf"}
 DIAG_COMMANDS = {"info", "status", "uid", "selftest", "ping", "leds", "recover"}
 PORT_RE = re.compile(r"COM\d{1,3}|/dev/[A-Za-z0-9._\-]+")
 
@@ -791,8 +790,6 @@ class Handler(BaseHTTPRequestHandler):
     def _localize_device(self, key, spec, lang):
         # Translate only the human-readable values; keys, script and field structure stay intact.
         out = dict(id=key, **spec)
-        if key in LAB_DEVICE_IDS:
-            out["group"] = "lab"
         out["title"] = messages.t(f"srv.dev.{key}.title", lang)
         out["detail"] = messages.t(f"srv.dev.{key}.detail", lang)
         if spec.get("fields"):
