@@ -216,12 +216,12 @@
         </div>
 
         <div class="auto-toolbar">
-          <label data-i18n="auto.field.name">方案名称<input type="text" id="autoName" value="手机自动化流程" placeholder="输入方案名称" data-i18n-attr="placeholder:auto.field.namePlaceholder"></label>
-          <label data-i18n="auto.field.saved">已保存方案<select id="autoSavedSelect"><option value="" data-i18n="auto.field.savedPlaceholder">— 选择已保存方案 —</option></select></label>
-          <label data-i18n="auto.field.mouseMode">鼠标模式<select id="autoMode"><option value="rel" selected data-i18n="auto.mode.rel">rel · 相对鼠标+滚轮（推荐/手机最稳）</option><option value="abs" data-i18n="auto.mode.abs">abs · 绝对坐标+滚轮（桌面定点）</option></select></label>
-          <label data-i18n="auto.field.loops">全局循环(0=无限)<input type="number" id="autoLoops" value="1" min="0" max="10000"></label>
-          <label data-i18n="auto.field.width">屏幕宽(px)<input type="number" id="autoWidth" value="1440" min="100" max="10000"></label>
-          <label data-i18n="auto.field.height">屏幕高(px)<input type="number" id="autoHeight" value="3200" min="100" max="10000"></label>
+          <label><span data-i18n="auto.field.name">方案名称</span><input type="text" id="autoName" value="手机自动化流程" placeholder="输入方案名称" data-i18n-attr="placeholder:auto.field.namePlaceholder"></label>
+          <label><span data-i18n="auto.field.saved">已保存方案</span><select id="autoSavedSelect"><option value="" data-i18n="auto.field.savedPlaceholder">— 选择已保存方案 —</option></select></label>
+          <label><span data-i18n="auto.field.mouseMode">鼠标模式</span><select id="autoMode"><option value="rel" selected data-i18n="auto.mode.rel">rel · 相对鼠标+滚轮（推荐/手机最稳）</option><option value="abs" data-i18n="auto.mode.abs">abs · 绝对坐标+滚轮（桌面定点）</option></select></label>
+          <label><span data-i18n="auto.field.loops">全局循环(0=无限)</span><input type="number" id="autoLoops" value="1" min="0" max="10000"></label>
+          <label><span data-i18n="auto.field.width">屏幕宽(px)</span><input type="number" id="autoWidth" value="1440" min="100" max="10000"></label>
+          <label><span data-i18n="auto.field.height">屏幕高(px)</span><input type="number" id="autoHeight" value="3200" min="100" max="10000"></label>
         </div>
 
         <div class="row section-row">
@@ -430,23 +430,23 @@
           <details class="advanced">
             <summary data-i18n="fuzz.adv.summary">高级参数（专家模式 · 平时无需修改）</summary>
             <div class="form-grid">
-              <label data-i18n="fuzz.adv.model">变异模式<select id="fuzzModel">
+              <label><span data-i18n="fuzz.adv.model">变异模式</span><select id="fuzzModel">
                 <option value="stage" data-i18n="fuzz.model.stage">stage · 按交互阶段精准变异（推荐）</option>
                 <option value="model" data-i18n="fuzz.model.model">model · 全字段+结构/语法/协议模型</option>
                 <option value="legacy" data-i18n="fuzz.model.legacy">legacy · 经典 15 例</option>
               </select></label>
-              <label data-i18n="fuzz.adv.base">基设备（随项目同步）<select id="fuzzBase">
+              <label><span data-i18n="fuzz.adv.base">基设备（随项目同步）</span><select id="fuzzBase">
                 <option value="vendor">vendor bulk</option>
                 <option value="hid" data-i18n="fuzz.base.hid">HID 键盘</option>
                 <option value="msc" data-i18n="fuzz.base.msc">MSC 大容量存储</option>
                 <option value="cdc" data-i18n="fuzz.base.cdc">CDC-ACM 串口</option>
                 <option value="uas" data-i18n="fuzz.base.uas">UAS + CDL（实验）</option>
               </select></label>
-              <label data-i18n="fuzz.adv.cases">用例数<input type="number" id="fuzzCases" value="30" min="1" max="5000"></label>
-              <label data-i18n="fuzz.adv.seed">随机种子 (seed)<input type="number" id="fuzzSeed" value="0" min="0"></label>
-              <label data-i18n="fuzz.adv.timeout">单例超时(s)<input type="number" id="fuzzTimeout" value="40" min="5" max="120"></label>
-              <label data-i18n="fuzz.adv.countCap">每 stage 次数上限<input type="number" id="fuzzCountCap" value="2" min="1" max="10"></label>
-              <label data-i18n="fuzz.adv.probe">存活探针间隔<input type="number" id="fuzzProbe" value="1" min="0" max="100"></label>
+              <label><span data-i18n="fuzz.adv.cases">用例数</span><input type="number" id="fuzzCases" value="30" min="1" max="5000"></label>
+              <label><span data-i18n="fuzz.adv.seed">随机种子 (seed)</span><input type="number" id="fuzzSeed" value="0" min="0"></label>
+              <label><span data-i18n="fuzz.adv.timeout">单例超时(s)</span><input type="number" id="fuzzTimeout" value="40" min="5" max="120"></label>
+              <label><span data-i18n="fuzz.adv.countCap">每 stage 次数上限</span><input type="number" id="fuzzCountCap" value="2" min="1" max="10"></label>
+              <label><span data-i18n="fuzz.adv.probe">存活探针间隔</span><input type="number" id="fuzzProbe" value="1" min="0" max="100"></label>
             </div>
             <p class="hint" data-i18n="fuzz.adv.probeNote">探针间隔 1 表示每例后重放正常基线检测主机是否存活；0 表示关闭逐例探针以加速。</p>
           </details>

@@ -86,3 +86,17 @@ test("parseUsb2ShellChain parses stages, notes and stack slots", () => {
     { type: "text", offset: 13, value: "0xffffa2b1e597f510" });
   assert.equal(parseUsb2ShellChain("[init] insmod uas ok"), null);
 });
+
+test("no data-i18n element wraps a form control in index.html", () => {
+  // i18n.js applies data-i18n via node.textContent = ..., which deletes child
+  // nodes. A <label data-i18n="k">文字<select id="x">...</select></label> therefore
+  // loses its control at load, so $("x") becomes null and the Fuzz/Automation
+  // buttons silently stop working. Keep the translatable text in a child <span>.
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+  const offenders = [...html.matchAll(/data-i18n="([^"]*)"[^>]*>[^<]*<(input|select|textarea)/g)]
+    .map((m) => m[1]);
+  assert.deepEqual(offenders, [],
+    "data-i18n must not sit on an element that wraps a form control; wrap the text in a <span data-i18n> instead");
+});
