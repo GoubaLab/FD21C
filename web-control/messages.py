@@ -57,6 +57,7 @@ MESSAGES = {
         "srv.stages_array": "stages 需为数组",
         "srv.stage_missing_name": "第 {n} 项缺少 stage 名称",
         "srv.stage_need_baseline": "stage 模式需要先录制一次基线（点击“录制基线”）",
+        "srv.stage_baseline_mismatch": "当前项目基线不属于这个基设备，请重新录制基线",
         # 续跑
         "srv.resume_pick_run": "请先选择一个历史运行再续跑",
         "srv.resume_no_runjson": "该运行缺少 run.json，无法续跑",
@@ -234,6 +235,7 @@ MESSAGES = {
         "srv.stages_array": "stages must be an array.",
         "srv.stage_missing_name": "Item {n} is missing a stage name.",
         "srv.stage_need_baseline": "Stage mode requires recording a baseline first (click “Record baseline”).",
+        "srv.stage_baseline_mismatch": "The project baseline does not match this base device. Record a new baseline.",
         # Resume
         "srv.resume_pick_run": "Select a past run before resuming.",
         "srv.resume_no_runjson": "This run has no run.json and cannot be resumed.",

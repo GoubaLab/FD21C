@@ -103,6 +103,8 @@ STR = {
         "verdict_fail": "发现 {n} 个主机异常 / Crash",
         "verdict_empty": "无执行记录",
         "verdict_pass": "全部 {n} 例通过（未触发主机停摆或 Crash）",
+        "h_run_error": "## 中止原因",
+        "run_error_line": "- {reason}",
     },
     "en": {
         "doc_title": "# FD21C USB Fuzz Project Report · {run}",
@@ -150,6 +152,8 @@ STR = {
         "verdict_fail": "Host crashes/anomalies found: {n}",
         "verdict_empty": "no execution records",
         "verdict_pass": "all {n} cases passed (no host hang or crash triggered)",
+        "h_run_error": "## Abort reason",
+        "run_error_line": "- {reason}",
     },
 }
 
@@ -268,6 +272,7 @@ def build_structured_report(out_dir: Path, run: dict, summary: list, crashes: li
 
     verdict = "FAIL" if crashes else ("EMPTY" if total == 0 else "PASS")
     verdict_label = verdict_label_for(verdict, total, crashes, lang)
+    run_error = load(out_dir / "run_error.json", None)
 
     return {
         "schema": "fd21c-kitty-report-v1",
@@ -300,6 +305,7 @@ def build_structured_report(out_dir: Path, run: dict, summary: list, crashes: li
         "strategy_breakdown": dict(strategies),
         "max_stage_breakdown": dict(max_stages),
         "crashes": crashes,
+        "run_error": run_error,
     }
 
 
@@ -314,6 +320,11 @@ def build_markdown(structured: dict, summary: list, crashes: list, out_dir: Path
         "",
         L["verdict_line"].format(verdict=structured["verdict"], label=structured["verdict_label"]),
         "",
+    ]
+    if structured.get("run_error"):
+        err = structured["run_error"] or {}
+        lines += [L["h_run_error"], "", L["run_error_line"].format(reason=err.get("reason", "")), ""]
+    lines += [
         L["h_summary"],
         "",
         L["tbl_metric_head"],

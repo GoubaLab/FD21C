@@ -332,6 +332,27 @@ def ensure_project(base, name=None, mode="legacy", seed=0):
     return entry
 
 
+def pick_stage_baseline(project, base):
+    """Return this project's own stage source, or None.
+
+    There is deliberately no fallback to an unrelated trace in web-control-runs:
+    a trace from another host/base must not be presented as this target's
+    baseline. Re-record the baseline in the current project instead.
+    """
+    pdir = FUZZ_OUT / project["id"]
+    custom_stages = pdir / "stages.json"
+    if custom_stages.is_file() and custom_stages.stat().st_size > 0:
+        return custom_stages
+    baseline = pdir / "baseline.jsonl"
+    if baseline.is_file() and baseline.stat().st_size > 0:
+        meta = load_json(pdir / "baseline.meta.json", {}) or {}
+        if (meta.get("project") not in (None, project["id"])
+                or meta.get("base") not in (None, base)):
+            raise BadRequest("srv.stage_baseline_mismatch")
+        return baseline
+    return None
+
+
 def capture_baseline(entry, port):
     baseline = FUZZ_OUT / entry["id"] / "baseline.jsonl"
     baseline.unlink(missing_ok=True)
@@ -359,6 +380,17 @@ def capture_baseline(entry, port):
                 continue
             if record.get("event") == "usb.setup" and record.get("bRequest") == 9:
                 configured = True
+    try:
+        (FUZZ_OUT / entry["id"] / "baseline.meta.json").write_text(json.dumps({
+            "schema": "fd21c-baseline-v1",
+            "project": entry["id"],
+            "base": entry["base"],
+            "port": port,
+            "configured": configured,
+            "captured_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
     projects = load_projects()
     for item in projects:
         if item["id"] == entry["id"]:
@@ -1334,18 +1366,7 @@ class Handler(BaseHTTPRequestHandler):
                 command += ["--probe-every", str(probe_every)]
             traces = sorted(RUNS.glob("*.jsonl"), key=lambda p: p.stat().st_mtime)
             if mode == "stage":
-                custom_stages = FUZZ_OUT / project["id"] / "stages.json"
-                baseline = FUZZ_OUT / project["id"] / "baseline.jsonl"
-                if custom_stages.is_file() and custom_stages.stat().st_size > 0:
-                    picked = custom_stages
-                elif baseline.exists() and baseline.stat().st_size > 0:
-                    picked = baseline
-                else:
-                    prefixes = {"msc": ("msc",), "cdc": ("cdc", "gps"), "uas": ("uas", "usb2shell"),
-                                "hid": ("hello", "keyboard", "mouse"),
-                                "vendor": ("composite", "loopback", "msc", "hello")}[base]
-                    matching = [t for t in traces if t.name.startswith(prefixes)]
-                    picked = (matching or traces)[-1] if (matching or traces) else None
+                picked = pick_stage_baseline(project, base)
                 if picked is None:
                     raise BadRequest("srv.stage_need_baseline")
                 command += ["--stage-mode", "--stages", str(picked),

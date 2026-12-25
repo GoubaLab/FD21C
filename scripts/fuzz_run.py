@@ -24,6 +24,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "examples"))
 
 
+def write_run_error(out_dir, reason, phase):
+    """Persist why a run stopped early so it survives the in-memory job log."""
+    (out_dir / "run_error.json").write_text(json.dumps({
+        "schema": "fd21c-run-error-v1",
+        "kind": "run_aborted",
+        "phase": phase,
+        "reason": reason,
+        "time_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def mutation_names():
     """Read the case list without opening CONTROL or touching TARGET."""
 
@@ -211,6 +222,7 @@ def main():
         print(f"only {len(names)} mutations exist; running {cases}")
 
     args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "run_error.json").unlink(missing_ok=True)
     summary = []
     crashes = []
     hits = []
@@ -258,6 +270,7 @@ def main():
     if parse_trace(preflight)["set_configuration"] < 1:
         message = ("预检失败：TARGET 主机当前不枚举（锁屏/休眠/停摆/未插）。"
                    "先恢复主机再跑；本轮中止，不记录 crash。")
+        write_run_error(args.out, message, "preflight")
         print(json.dumps({"event": "run_aborted", "run": args.out.name, "reason": message},
                          ensure_ascii=False), flush=True)
         if not args.resume:
@@ -365,6 +378,7 @@ def main():
             else:
                 reason = (f"case {case} 之后基线探针判死：主机已被打停摆。"
                           "中止剩余用例；拔插 TARGET 恢复后再继续。crash 归因于本例。")
+            write_run_error(args.out, reason, "liveness")
             print(json.dumps({"event": "run_aborted", "run": args.out.name, "reason": reason},
                              ensure_ascii=False), flush=True)
             print(reason)

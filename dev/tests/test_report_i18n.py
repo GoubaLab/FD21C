@@ -52,6 +52,25 @@ class ReportI18nTest(unittest.TestCase):
         zh_md = fuzz_report.build_markdown(zh_struct, summary, crash, out, "zh")
         self.assertTrue(has_cjk(zh_md), "Chinese report must contain CJK")
 
+    def test_run_error_is_preserved_in_the_report(self):
+        import json, tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            (out / "run_error.json").write_text(json.dumps({
+                "schema": "fd21c-run-error-v1", "kind": "run_aborted",
+                "phase": "preflight", "reason": "preflight failed"}), encoding="utf-8")
+            run = {"run": "t", "project": "p", "port": "COM9", "mode": "stage",
+                   "base": "hid", "seed": 1, "started_utc": "2026-01-01T00:00:00Z", "stages": None}
+            en = fuzz_report.build_structured_report(out, run, [], [], "en")
+            en_md = fuzz_report.build_markdown(en, [], [], out, "en")
+            self.assertEqual(en["run_error"]["phase"], "preflight")
+            self.assertIn("Abort reason", en_md)
+            self.assertIn("preflight failed", en_md)
+            zh = fuzz_report.build_structured_report(out, run, [], [], "zh")
+            zh_md = fuzz_report.build_markdown(zh, [], [], out, "zh")
+            self.assertIn("中止原因", zh_md)
+            self.assertIn("preflight failed", zh_md)
+
 
 if __name__ == "__main__":
     unittest.main()
