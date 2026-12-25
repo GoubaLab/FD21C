@@ -34,6 +34,17 @@
 
 Web Control 是 FD21C 的本机网页控制台。`web-control/server.py` 是一个只监听 `127.0.0.1` 的 Python 标准库 HTTP + SSE 服务：浏览器里的操作由它转成 `fd21c` CLI/runner 的 CONTROL 串口命令，浏览器自己不直接打开串口，也不上传数据。完整套件还包括 `examples/`、`scripts/`、`docs/`、`web-flasher/`、`automation-scripts/`、`base-images/`、`Binaries/`。设备仿真里的 usb2shell（CVE-2026-98232）、Tesla ISW REMOVE_CMD、usb2shell 完整链等专项安全实验，只在自有或明确授权的测试目标上使用。
 
+### 8712 与 8713 的区别
+
+**日常工作端口是 8713**（完整控制台）。8712 是轻量的开箱 / 烧录页，只在首次开箱和救援时用。两者端口不同、互不影响，可同时开。
+
+| 端口 | 启动方式 | 服务内容 | 用途 | 依赖 |
+|---|---|---|---|---|
+| **8712** | `start-windows.cmd` / `python start.py`；或 `serve-web.ps1` / `serve-web.sh` | 开箱自检页（`web/`）/ 网页烧录页（`web-flasher/`） | 开箱自检、免驱体检、Web Serial / WebUSB 固件烧录与闪灯 | 仅 Python 标准库，**无需 `.venv`** |
+| **8713** | `serve-control.ps1` / `serve-control.sh`（先跑 `setup`） | 完整 Web Control（`web-control/`，并转发 8712 的烧录页） | 诊断与身份、14 种设备仿真、键鼠编排、Fuzz 工作台、报告与 Crash、日志与请求、AI Agent、固件升级 | 需 `.venv`（pyserial；设备仿真另需 facedancer） |
+
+简单说：只开箱、烧录用 **8712**；要做诊断、仿真、Fuzz、AI Agent 等完整功能用 **8713**。
+
 ![Web Control 台架概览](docs/images/web-control-overview.png)
 
 | 视图 | 能做什么 |
@@ -65,6 +76,15 @@ python3 -m venv .venv
 ```
 
 或者先 `./setup.sh` 再 `./serve-control.sh`。浏览器打开 http://127.0.0.1:8713/ 。需要 Python 3.10+；不在 AI Agent 里配置模型和 API Key 时，其余功能照常使用。
+
+首次使用（Windows 10 / 11 x64），在包根目录用 PowerShell 执行：
+
+```powershell
+.\setup.ps1            # 建 .venv、从 dev\packages 离线装 pyserial、让 fd21c 可导入、列 COM 口
+.\serve-control.ps1    # 启动 8713 控制台；可加 -Port 8713 覆盖端口
+```
+
+或直接双击 `setup.cmd` 再双击 `serve-control.cmd`（它们以 `-ExecutionPolicy Bypass` 调用 PowerShell，无需改系统执行策略）。浏览器用 Chrome / Edge 打开 http://127.0.0.1:8713/ 。核心控制台、诊断与 Fuzz 报告可完全离线安装；`setup.ps1` 还会尝试安装 `facedancer`（仅设备仿真需要），它的传递依赖需联网——离线时自动跳过，其余功能照常。配套封装脚本与 shell 版一一对应：`serve-web.ps1`（8712 烧录页）、`run-cli.ps1`、`run-keyboard.ps1`、`run-fuzz.ps1`、`verify-board.ps1`。
 
 本版本提供开箱工具、固件恢复、开发源码、标准实验示例和完整 Web Control（含自动化、AI Agent 与专项安全实验）。无需在线 AI 账户。外壳识别图为工程视图。开发测试及实机限制见手册末页。
 

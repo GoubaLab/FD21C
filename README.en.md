@@ -34,6 +34,17 @@ Extract the whole package. Have Python 3.10 or later ready (3.11 recommended), d
 
 Web Control is FD21C's local web console. `web-control/server.py` is a Python standard-library HTTP + SSE service that listens only on `127.0.0.1`: actions in the browser are turned into `fd21c` CLI/runner CONTROL serial commands, the browser never opens the serial port itself, and nothing is uploaded. The full suite also includes `examples/`, `scripts/`, `docs/`, `web-flasher/`, `automation-scripts/`, `base-images/`, and `Binaries/`. The dedicated security experiments in device emulation — usb2shell (CVE-2026-98232), Tesla ISW REMOVE_CMD, the usb2shell full chain — are only for use on targets you own or are explicitly authorized to test.
 
+### Port 8712 vs. port 8713
+
+**The day-to-day working port is 8713** (the full console). Port 8712 is the lightweight unboxing / flasher page, used only for first unboxing and recovery. They use different ports, do not interfere with each other, and can run at the same time.
+
+| Port | How to start | What it serves | Purpose | Dependencies |
+|---|---|---|---|---|
+| **8712** | `start-windows.cmd` / `python start.py`; or `serve-web.ps1` / `serve-web.sh` | Unboxing self-check page (`web/`) / web flasher page (`web-flasher/`) | Unboxing self-check, driver-free health check, Web Serial / WebUSB firmware flashing and LED blink | Python standard library only, **no `.venv` needed** |
+| **8713** | `serve-control.ps1` / `serve-control.sh` (after `setup`) | Full Web Control (`web-control/`, and proxies the 8712 flasher page) | Diagnostics & identity, 14 device emulations, keyboard/mouse choreography, fuzz workbench, reports & crashes, logs & requests, AI Agent, firmware update | Needs `.venv` (pyserial; device emulation also needs facedancer) |
+
+In short: use **8712** for unboxing and flashing only; use **8713** for the full feature set — diagnostics, emulation, fuzzing, AI Agent, and more.
+
 ![Web Control bench overview](docs/images/web-control-overview.png)
 
 | View | What it does |
@@ -65,6 +76,15 @@ python3 -m venv .venv
 ```
 
 Or run `./setup.sh` then `./serve-control.sh`. Open http://127.0.0.1:8713/ in your browser. Python 3.10+ is required; the rest of the features work normally even when you do not configure a model and API key in the AI Agent.
+
+First-time use (Windows 10 / 11 x64), in PowerShell from the package root:
+
+```powershell
+.\setup.ps1            # builds .venv, installs pyserial offline from dev\packages, makes fd21c importable, lists COM ports
+.\serve-control.ps1    # starts the 8713 console; add -Port 8713 to override
+```
+
+Or just double-click `setup.cmd` then `serve-control.cmd` (they call PowerShell with `-ExecutionPolicy Bypass`, so you do not have to change your execution policy). Open http://127.0.0.1:8713/ in Chrome or Edge. The core console, diagnostics, and fuzz reports install fully offline; `setup.ps1` additionally tries to install `facedancer` (needed only for device emulation), which pulls its transitive dependencies from the network — if you are offline it is skipped and everything else still works. Companion wrappers mirror the shell scripts: `serve-web.ps1` (8712 flasher), `run-cli.ps1`, `run-keyboard.ps1`, `run-fuzz.ps1`, `verify-board.ps1`.
 
 This release provides the unboxing tools, firmware recovery, development source, standard experiment examples, and the full Web Control (with automation, AI Agent, and dedicated security experiments). No online AI account is needed. The enclosure identification images are engineering views. Development/test and real-hardware limits are on the last page of the manual.
 
