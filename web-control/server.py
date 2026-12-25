@@ -449,14 +449,18 @@ def load_project_stages(project_id: str):
             "available_stages": sorted(FUZZABLE_STAGE_NAMES)}
 
 
-def ensure_fuzz_report(directory: Path, force: bool = False):
-    md_path = directory / "report.md"
+def ensure_fuzz_report(directory: Path, lang: str = "zh", force: bool = False):
+    # The Markdown report is language-specific and cached per language
+    # (report.md for zh, report.<lang>.md otherwise); report.json is neutral.
+    lang = lang if lang in ("zh", "en") else "zh"
+    md_path = directory / ("report.md" if lang == "zh" else f"report.{lang}.md")
     js_path = directory / "report.json"
     if force or not md_path.is_file() or not js_path.is_file():
         if not (directory / "summary.json").is_file() and not (directory / "run.json").is_file():
             return None
         proc = subprocess.run(
-            [str(VENV_PY), str(ROOT / "scripts/fuzz_report.py"), "--out", str(directory)],
+            [str(VENV_PY), str(ROOT / "scripts/fuzz_report.py"), "--out", str(directory),
+             "--lang", lang, "--report", str(md_path)],
             cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
             errors="replace", timeout=60, env=child_env()
         )
@@ -940,7 +944,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, load_json(FUZZ_OUT / "host-scan-latest.json", {"results": []}))
         if path == "/api/fuzz/report":
             directory = fuzz_dir(self._query("run"))
-            data = ensure_fuzz_report(directory, force=False)
+            data = ensure_fuzz_report(directory, self._lang(), force=False)
             if data is None:
                 return self._json(404, {"error": messages.t("srv.no_report_yet", self._lang())})
             return self._json(200, data)
@@ -1019,7 +1023,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, self._make_image(body))
             if path == "/api/fuzz/report":
                 directory = fuzz_dir(body.get("run"))
-                data = ensure_fuzz_report(directory, force=True)
+                data = ensure_fuzz_report(directory, self._lang(), force=True)
                 if data is None:
                     raise BadRequest("srv.no_case_data")
                 return self._json(200, data)

@@ -231,18 +231,36 @@ function renderMarkdownSafe(raw) {
   const formatInline = (line) => escapeHtml(line)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
+  const isTableRow = (s) => /^\|.*\|$/.test(s.trim());
+  const isTableSep = (s) => { const t = s.trim(); return /^[|:\-\s]+$/.test(t) && t.includes("-") && t.includes("|"); };
+  const splitCells = (s) => s.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
 
-  for (const line of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     const trimmed = line.trim();
     if (/^@@CODEBLOCK_\d+@@$/.test(trimmed)) {
-      if (inList) { out.push("</ul>"); inList = false; }
+      closeList();
       const idx = Number(trimmed.slice(12, -2));
       out.push(codeBlocks[idx]);
       continue;
     }
+    // GFM pipe table: a row immediately followed by a |---|---| separator.
+    if (isTableRow(trimmed) && i + 1 < lines.length && isTableSep(lines[i + 1])) {
+      closeList();
+      const header = splitCells(trimmed);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && isTableRow(lines[i].trim())) { rows.push(splitCells(lines[i].trim())); i++; }
+      i -= 1;
+      let table = "<table><thead><tr>" + header.map((c) => `<th>${formatInline(c)}</th>`).join("") + "</tr></thead><tbody>";
+      for (const row of rows) table += "<tr>" + row.map((c) => `<td>${formatInline(c)}</td>`).join("") + "</tr>";
+      out.push(table + "</tbody></table>");
+      continue;
+    }
     const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
     if (heading) {
-      if (inList) { out.push("</ul>"); inList = false; }
+      closeList();
       const tag = heading[1].length <= 2 ? "h3" : "h4";
       out.push(`<${tag}>${formatInline(heading[2])}</${tag}>`);
       continue;
@@ -253,10 +271,10 @@ function renderMarkdownSafe(raw) {
       out.push(`<li>${formatInline(bullet[1])}</li>`);
       continue;
     }
-    if (inList) { out.push("</ul>"); inList = false; }
+    closeList();
     if (trimmed) out.push(`<p>${formatInline(line)}</p>`);
   }
-  if (inList) out.push("</ul>");
+  closeList();
   return out.join("");
 }
 
@@ -1382,6 +1400,8 @@ function renderKittyReport(data) {
   const rawEl = $("reportView");
   const dlMd = $("downloadReportMd");
   const dlJson = $("downloadReportJson");
+  const dlDoc = $("exportReportDoc");
+  const dlPdf = $("exportReportPdf");
 
   if (!data) {
     verdictEl?.classList.add("hidden");
@@ -1391,16 +1411,26 @@ function renderKittyReport(data) {
     rawEl?.classList.add("hidden");
     if (dlMd) dlMd.disabled = true;
     if (dlJson) dlJson.disabled = true;
+    if (dlDoc) dlDoc.disabled = true;
+    if (dlPdf) dlPdf.disabled = true;
     return;
   }
   if (dlMd) dlMd.disabled = !data.markdown;
   if (dlJson) dlJson.disabled = !data.structured;
+  if (dlDoc) dlDoc.disabled = !data.markdown;
+  if (dlPdf) dlPdf.disabled = !data.markdown;
 
   const st = data.structured;
   if (st && verdictEl && kpisEl) {
     const cls = st.verdict === "FAIL" ? "fail" : (st.verdict === "PASS" ? "pass" : "empty");
+    // Derive the label from the neutral verdict + stats via i18n, so it follows the
+    // UI language regardless of which language report.json was last generated in.
+    const s0 = st.stats || {};
+    const label = st.verdict === "FAIL"
+      ? t("rep.verdictLabel.fail", { n: s0.crashes ?? 0 })
+      : (st.verdict === "EMPTY" ? t("rep.verdictLabel.empty") : t("rep.verdictLabel.pass", { n: s0.total_cases ?? 0 }));
     verdictEl.className = `report-verdict ${cls}`;
-    verdictEl.innerHTML = `<span>${escapeHtml(st.verdict)} · ${escapeHtml(st.verdict_label)}</span><span class="tag">${escapeHtml(st.mode || "-")} / ${escapeHtml(st.base || "-")}</span>`;
+    verdictEl.innerHTML = `<span>${escapeHtml(st.verdict)} · ${escapeHtml(label)}</span><span class="tag">${escapeHtml(st.mode || "-")} / ${escapeHtml(st.base || "-")}</span>`;
     verdictEl.classList.remove("hidden");
 
     const s = st.stats || {};
@@ -1430,6 +1460,34 @@ function renderKittyReport(data) {
     renderedEl?.classList.remove("hidden");
     rawEl?.classList.add("hidden");
   }
+}
+
+// Build a self-contained HTML document (embedded CSS) from the current,
+// already-localized report body. Reused for Word (.doc) and PDF (print),
+// so both exports follow the UI language with no extra dependency.
+function buildReportExportHtml(forWord) {
+  const st = state.lastReportData?.structured;
+  const body = $("reportRendered")?.innerHTML
+    || renderMarkdownSafe(state.lastReportData?.markdown || "");
+  const run = (st && st.run) || state.currentRun || "fd21c-fuzz";
+  const title = `FD21C USB Fuzz Report · ${run}`;
+  const css = [
+    "body{font-family:'Segoe UI',system-ui,'Microsoft YaHei',sans-serif;color:#1a1a1a;line-height:1.5;margin:32px;}",
+    "h1{font-size:22px;border-bottom:2px solid #333;padding-bottom:6px;}",
+    "h2{font-size:17px;margin-top:22px;border-bottom:1px solid #ccc;padding-bottom:4px;}",
+    "h3{font-size:14px;margin-top:16px;}",
+    "table{border-collapse:collapse;width:100%;margin:10px 0;font-size:12px;}",
+    "th,td{border:1px solid #999;padding:5px 8px;text-align:left;vertical-align:top;}",
+    "th{background:#f0f0f0;}",
+    "code{font-family:Consolas,'Courier New',monospace;}",
+    "pre{font-family:Consolas,'Courier New',monospace;font-size:11px;background:#f5f5f5;border:1px solid #ddd;padding:8px;white-space:pre-wrap;word-break:break-all;}",
+    "blockquote{margin:10px 0;padding:6px 12px;border-left:4px solid #666;background:#f7f7f7;}",
+    "@media print{body{margin:12mm;}}",
+  ].join("");
+  const wordHead = forWord
+    ? "<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->"
+    : "";
+  return `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>${wordHead}<style>${css}</style></head><body>${body}</body></html>`;
 }
 
 async function loadReport(force = false) {
@@ -2284,6 +2342,42 @@ function wire() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  $("exportReportDoc")?.addEventListener("click", () => {
+    if (!state.lastReportData?.markdown) return;
+    // A self-contained HTML document served as .doc: Word opens it with the
+    // headings/tables intact, and the user can Save As .docx. No library needed.
+    const blob = new Blob(["﻿", buildReportExportHtml(true)], { type: "application/msword;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${state.currentRun || "fd21c-fuzz"}-report.doc`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $("exportReportPdf")?.addEventListener("click", () => {
+    if (!state.lastReportData?.markdown) return;
+    // Print the report in an isolated iframe so the console chrome is excluded;
+    // the browser's "Save as PDF" produces the file. No library needed.
+    const frame = document.createElement("iframe");
+    frame.setAttribute("aria-hidden", "true");
+    frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;";
+    document.body.appendChild(frame);
+    const doc = frame.contentWindow.document;
+    doc.open();
+    doc.write(buildReportExportHtml(false));
+    doc.close();
+    const cleanup = () => setTimeout(() => frame.remove(), 1500);
+    setTimeout(() => {
+      try {
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+      } catch (error) {
+        toast(error.message, "bad");
+      } finally {
+        cleanup();
+      }
+    }, 300);
+  });
   $("loadCrashes")?.addEventListener("click", () => loadCrashes().catch((error) => toast(error.message, "bad")));
 
   $("agentSave").addEventListener("click", async () => {
@@ -2384,7 +2478,10 @@ function rerenderDynamic() {
     if (state.graphData) renderGraph(state.graphData);
   } else if (state.view === "reports") {
     updateReportContext();
-    renderKittyReport(state.lastReportData);
+    // The report body/raw/download come from the server in the request language,
+    // so re-fetch on a language switch rather than re-rendering the cached copy.
+    if (state.currentRun) loadReport(false).catch(() => {});
+    else renderKittyReport(state.lastReportData);
   } else if (state.view === "logs") {
     rebuildStream();
   }

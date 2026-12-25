@@ -87,6 +87,15 @@ test("parseUsb2ShellChain parses stages, notes and stack slots", () => {
   assert.equal(parseUsb2ShellChain("[init] insmod uas ok"), null);
 });
 
+test("renderMarkdownSafe renders GFM pipe tables as real tables", () => {
+  const md = "| Metric | Value |\n|---|---|\n| cases | 3 |\n| `pass` | **1** |";
+  const html = renderMarkdownSafe(md);
+  assert.match(html, /<table><thead><tr><th>Metric<\/th><th>Value<\/th><\/tr><\/thead>/);
+  assert.match(html, /<tbody><tr><td>cases<\/td><td>3<\/td><\/tr>/);
+  assert.match(html, /<td><code>pass<\/code><\/td><td><strong>1<\/strong><\/td>/);
+  assert.doesNotMatch(html, /\|/, "pipe characters should be consumed into the table");
+});
+
 test("no data-i18n element wraps a form control in index.html", () => {
   // i18n.js applies data-i18n via node.textContent = ..., which deletes child
   // nodes. A <label data-i18n="k">文字<select id="x">...</select></label> therefore
