@@ -1,6 +1,8 @@
 # FD21C RevC4.6 — Open-Source Release
 > **语言 / Language:** [中文](README.md) · English
 
+> **Test status:** This build has only been tested successfully on **macOS arm64 (Apple Silicon)**. **Windows and Linux still have known bugs** and are not yet verified as usable.
+
 Start with [00-开箱与恢复手册.pdf](00-开箱与恢复手册.pdf) (Unboxing & Recovery Manual). Top side up, both buttons in the top-right corner. The left CONTROL port goes to the computer; leave the right TARGET port empty for now. The button next to the heat-sink slot is BOOT, the one by the right edge is RESET. Firmware is preloaded — no flashing is needed the first time you open the box.
 
 **Only slipped into ISP, nothing erased yet** — Release BOOT, press RESET once, and wait about 3 seconds for the self-test. If an erase, write, or verify is in progress, keep the board connected and powered and wait until the tool clearly finishes.
@@ -76,6 +78,8 @@ python3 -m venv .venv
 ```
 
 Or run `./setup.sh` then `./serve-control.sh`. Open http://127.0.0.1:8713/ in your browser. Python 3.10+ is required; the rest of the features work normally even when you do not configure a model and API key in the AI Agent.
+
+If a Windows unzip tool turns `setup.sh` into CRLF and bash reports a `\r` error, run `perl -pi -e 's/\r$//' *.sh` and retry. `.gitattributes` enforces LF for `*.sh` and `*.command`.
 
 First-time use (Windows 10 / 11 x64), in PowerShell from the package root:
 

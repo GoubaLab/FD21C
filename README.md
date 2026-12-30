@@ -1,6 +1,8 @@
 # FD21C RevC4.6　开源发行版
 > **语言 / Language:** 中文 · [English](README.en.md)
 
+> **测试状态声明**：当前版本只在 **macOS arm64（Apple Silicon）** 上测试成功；**Windows 和 Linux 仍有已知 bug**，尚未完成验证。
+
 先看 [00-开箱与恢复手册.pdf](00-开箱与恢复手册.pdf)。顶面朝上，双键摆到右上角。左口 CONTROL 接电脑，右口 TARGET 先留空。靠散热槽的是 BOOT，靠右边缘的是 RESET。已预装固件，首次开箱无需刷机。
 
 **只误进 ISP，尚未擦写**　松开 BOOT，轻按一次 RESET，等约 3 秒后自检。若正在擦除、写入或校验，请保持连接和供电，等到工具明确结束。
@@ -76,6 +78,8 @@ python3 -m venv .venv
 ```
 
 或者先 `./setup.sh` 再 `./serve-control.sh`。浏览器打开 http://127.0.0.1:8713/ 。需要 Python 3.10+；不在 AI Agent 里配置模型和 API Key 时，其余功能照常使用。
+
+如果 `setup.sh` 被 Windows 解压工具改成了 CRLF 行尾并报 `\r` / `bash\r` 错误，先执行 `perl -pi -e 's/\r$//' *.sh` 再重试；仓库用 `.gitattributes` 强制 `*.sh` / `*.command` 使用 LF。
 
 首次使用（Windows 10 / 11 x64），在包根目录用 PowerShell 执行：
 
