@@ -1,7 +1,7 @@
 # FD21C RevC4.6　开源发行版
 > **语言 / Language:** 中文 · [English](README.en.md)
 
-> **测试状态声明**：当前版本只在 **macOS arm64（Apple Silicon）** 上测试成功；**Windows 和 Linux 仍有已知 bug**，尚未完成验证。
+> **测试状态声明**：当前版本已在 **macOS arm64（Apple Silicon）** 和 **Windows x64** 上测试成功；**Linux 仍有已知 bug**，尚未完成验证。
 
 先看 [00-开箱与恢复手册.pdf](00-开箱与恢复手册.pdf)。顶面朝上，双键摆到右上角。左口 CONTROL 接电脑，右口 TARGET 先留空。靠散热槽的是 BOOT，靠右边缘的是 RESET。已预装固件，首次开箱无需刷机。
 

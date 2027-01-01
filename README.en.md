@@ -1,7 +1,7 @@
 # FD21C RevC4.6 — Open-Source Release
 > **语言 / Language:** [中文](README.md) · English
 
-> **Test status:** This build has only been tested successfully on **macOS arm64 (Apple Silicon)**. **Windows and Linux still have known bugs** and are not yet verified as usable.
+> **Test status:** This build has been tested successfully on **macOS arm64 (Apple Silicon)** and **Windows x64**. **Linux still has known bugs** and is not yet verified as usable.
 
 Start with [00-开箱与恢复手册.pdf](00-开箱与恢复手册.pdf) (Unboxing & Recovery Manual). Top side up, both buttons in the top-right corner. The left CONTROL port goes to the computer; leave the right TARGET port empty for now. The button next to the heat-sink slot is BOOT, the one by the right edge is RESET. Firmware is preloaded — no flashing is needed the first time you open the box.
 
