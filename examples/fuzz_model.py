@@ -179,6 +179,8 @@ def base_device(kind):
         import fuzz_uas
         return fuzz_uas.make_uas_fuzz_device()
     if kind == "msc":
+        import atexit
+        import os
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
         from make_disk_image import build_image
@@ -186,10 +188,37 @@ def base_device(kind):
 
         directory = Path(__file__).resolve().parents[1] / "base-images"
         directory.mkdir(exist_ok=True)
-        image = directory / "msc-base.img"
-        if not image.exists():
-            image.write_bytes(build_image(1, "FD21C")[0])
-        return USBMassStorageDevice(RawDiskImage(str(image), 512, verbose=0))
+        shared = directory / "msc-base.img"
+        if not shared.exists():
+            shared.write_bytes(build_image(1, "FD21C")[0])
+        seed = shared.read_bytes()
+        # Private image per process, like the fs branch: opening the shared
+        # git-tracked msc-base.img r+b (mmap) lets a WRITE(10) dirty a tracked
+        # file, and Windows refuses to rewrite a file still mapped by another
+        # handle. A pid-named copy avoids both; fall back to a unique tempfile.
+        try:
+            image = directory / f"msc-base-{os.getpid()}.img"
+            image.write_bytes(seed)
+        except OSError:
+            import tempfile
+            fd, name = tempfile.mkstemp(suffix=".img", prefix="msc-base-", dir=str(directory))
+            with os.fdopen(fd, "wb") as handle:
+                handle.write(seed)
+            image = Path(name)
+        device = USBMassStorageDevice(RawDiskImage(str(image), 512, verbose=0))
+        device.msc_image_path = image
+
+        def _cleanup_msc_image(dev=device, path=image):
+            try:
+                dev.disk_image.close()
+            except Exception:
+                pass
+            try:
+                path.unlink()
+            except OSError:
+                pass
+        atexit.register(_cleanup_msc_image)
+        return device
     if kind == "fs":
         import os
         import sys
@@ -203,10 +232,34 @@ def base_device(kind):
         seed, geom, layout = build_seed_image(size_mib, "FD21C", fs_type, use_mbr)
         directory = Path(__file__).resolve().parents[1] / "base-images"
         directory.mkdir(exist_ok=True)
-        image = directory / "fs-base.img"
-        image.write_bytes(seed)  # fresh clean seed per (single-process) case
+        # Private image per process: Windows refuses to rewrite a file that is
+        # still memory-mapped by any handle, so a shared fs-base.img raises
+        # OSError 22 the moment another process (or an earlier device) holds it.
+        # A pid-named file avoids the collision; fall back to a unique tempfile.
+        try:
+            image = directory / f"fs-base-{os.getpid()}.img"
+            image.write_bytes(seed)
+        except OSError:
+            import tempfile
+            fd, name = tempfile.mkstemp(suffix=".img", prefix="fs-base-", dir=str(directory))
+            with os.fdopen(fd, "wb") as handle:
+                handle.write(seed)
+            image = Path(name)
         device = USBMassStorageDevice(RawDiskImage(str(image), 512, verbose=0))
         device.fs_geom, device.fs_layout, device.fs_seed = geom, layout, seed
+        device.fs_image_path = image
+
+        def _cleanup_fs_image(dev=device, path=image):
+            try:
+                dev.disk_image.close()
+            except Exception:
+                pass
+            try:
+                path.unlink()
+            except OSError:
+                pass
+        import atexit
+        atexit.register(_cleanup_fs_image)
         return device
     import fuzz_descriptors
 

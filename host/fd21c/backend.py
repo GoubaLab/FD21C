@@ -24,6 +24,41 @@ log = logging.getLogger(__name__)
 _instances = weakref.WeakSet()
 
 
+def install_usb_find_guard():
+    """Stop usb.core.NoBackendError from aborting Facedancer autodetect.
+
+    Facedancer's autodetect (facedancer/core.py) probes every registered
+    backend by calling appropriate_for_environment(); the hydradancer backend's
+    version runs ``usb.core.find(idVendor=0x16c0, idProduct=0x27d8)`` *before*
+    it checks the requested backend name. On a host whose PyUSB has no libusb
+    backend (e.g. the bundled Windows venv) that call raises NoBackendError and
+    autodetect dies before it ever reaches the serial FD21C backend. The FD21C
+    device backend never touches libusb, so make find() report "nothing found"
+    instead of raising; autodetect then falls through to us (BACKEND=fd21c).
+
+    Called only from the emulation runner. The USBProxy path (proxy.py) does
+    *not* install this, so a genuinely missing libusb is still reported there.
+    Idempotent: re-wrapping reuses the original find().
+    """
+    try:
+        import usb.core as usb_core
+    except Exception:
+        return
+    original = getattr(usb_core.find, "_fd21c_original", usb_core.find)
+
+    def guarded_find(*args, **kwargs):
+        try:
+            return original(*args, **kwargs)
+        except usb_core.NoBackendError:
+            # find_all is the first positional arg of usb.core.find; a caller
+            # using find(True) must still get an (empty) iterable, not None.
+            find_all = kwargs.get("find_all", args[0] if args else False)
+            return iter(()) if find_all else None
+
+    guarded_find._fd21c_original = original
+    usb_core.find = guarded_find
+
+
 class TransferCancelled(Exception):
     """The USB host reset/disconnected or superseded a control request."""
 

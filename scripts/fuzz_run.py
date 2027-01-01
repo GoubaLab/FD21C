@@ -269,6 +269,10 @@ def main():
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     env = dict(os.environ)
     env["PYTHONPATH"] = str(ROOT / "host")
+    # Children print JSONL/tracebacks that may contain non-ASCII; force UTF-8 so
+    # the parent's text=True/encoding="utf-8" decode matches on every OS (Windows
+    # consoles default to GBK). Mirrors host_scan.py / web-control server.
+    env["PYTHONIOENCODING"] = "utf-8"
     env.setdefault("DYLD_FALLBACK_LIBRARY_PATH", "/opt/homebrew/lib")
     if args.base == "fs":
         # Children rebuild the identical deterministic seed image to align offsets.

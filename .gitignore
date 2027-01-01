@@ -9,4 +9,7 @@ fuzz-results/*
 !fuzz-results/.gitkeep
 disk-images/
 acceptance-reports/
+base-images/fs-base-*.img
+base-images/fs-baseline-*.img
 base-images/fs-base.img
+base-images/msc-base-*.img

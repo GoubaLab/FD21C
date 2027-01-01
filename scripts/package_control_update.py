@@ -168,8 +168,9 @@ def main():
             ('app', ['make', '-C', str(root), 'LAYOUT=iap', '-j4', 'all']),
             ('boot', ['make', '-C', str(root / 'bootloader'), '-j4', 'all']),
         ):
-            run = subprocess.run(command, capture_output=True, text=True)
-            (destination / f'{label}-build.log').write_text(run.stdout + run.stderr)
+            run = subprocess.run(command, capture_output=True, text=True,
+                                 encoding='utf-8', errors='replace')
+            (destination / f'{label}-build.log').write_text(run.stdout + run.stderr, encoding='utf-8')
             if run.returncode: raise RuntimeError(f'{label} build failed; see {destination}')
     file_for = lambda prefix, suffix: Path(str(prefix) + '.' + suffix)
     boot = file_for(args.boot_prefix, 'bin').read_bytes()
@@ -226,7 +227,7 @@ boot文件只用于检查与复现；完整install文件已包含boot/app/提交
 保留原有GoodFET和现代FD21C/USBProxy业务协议及主机工具。具体步骤和验证限制见源码下 `docs/control-update-protocol.md` 与 `web-flasher/README.md`。首板已实测 ROM ISP 烧录、CONTROL 握手与 TARGET 枚举；DTR 单线升级、断电恢复与浏览器流程仍未验收，边界见 Validation/report.md。
 
 源码、固定SDK、测试、WebUSB/Web Serial静态页面、BIN/ELF/HEX/map和验证记录都在本包。`MANIFEST-SHA256.txt`绑定实际交付文件。
-''')
+''', encoding='utf-8')
         shutil.copytree(site, args.web_output, ignore=shutil.ignore_patterns(
             '.git', 'node_modules', '__pycache__', '.DS_Store', 'MANIFEST-SHA256.txt'))
         receipt['deliveries'] = [archive_directory(out), archive_directory(args.web_output)]

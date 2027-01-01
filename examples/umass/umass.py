@@ -91,8 +91,13 @@ class USBMassStorageDevice(USBDevice):
     def disconnect(self):
         super().disconnect()
 
-        # close our disk image
-        self.disk_image.close()
+        # Do NOT close the disk image here. connect() does not reopen it, so a
+        # device that reconnects would then read a closed mmap (image=None).
+        # The descriptor/storage fuzzers disconnect once before their trial loop
+        # and reconnect per case; closing here made the very first case crash
+        # (fs: TypeError on image[:]; msc: the host read a dead mmap). The image
+        # lifetime belongs to its creator: base_device() closes+unlinks its
+        # per-process image via atexit; standalone callers release it on exit.
 
 
     def handle_data_received(self, endpoint, data):

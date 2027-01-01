@@ -359,11 +359,20 @@ def capture_baseline(entry, port):
     baseline.unlink(missing_ok=True)
     command = [str(VENV_PY), "-m", "fd21c.runner", "--port", port,
                "--log", str(baseline), str(EXAMPLES / BASE_SCRIPT[entry["base"]])]
-    if entry["base"] in ("msc", "fs"):
-        image = ROOT / "base-images" / ("msc-base.img" if entry["base"] == "msc" else "fs-base.img")
-        if entry["base"] == "fs" or not image.exists():
+    if entry["base"] == "msc":
+        image = ROOT / "base-images" / "msc-base.img"
+        if not image.exists():
             import fuzz_model
-            fuzz_model.base_device(entry["base"])  # (re)build the seed image
+            fuzz_model.base_device("msc")
+        command.append(str(image))
+    elif entry["base"] == "fs":
+        # Build a dedicated baseline image directly (no device/mmap held here),
+        # so recording never contends with the per-process fuzz seed files.
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "scripts"))
+        from fat_mutate import build_seed_image
+        image = ROOT / "base-images" / f"fs-baseline-{entry['id']}.img"
+        image.write_bytes(build_seed_image(16, "FD21C", "fat16", True)[0])
         command.append(str(image))
     try:
         subprocess.run(command, cwd=str(ROOT), capture_output=True,
@@ -929,6 +938,7 @@ class Handler(BaseHTTPRequestHandler):
             base = query.get("base") or run_meta.get("base") or "vendor"
             if base not in ("vendor", "hid", "msc", "cdc", "uas", "fs"):
                 return self._json(400, {"error": messages.t("srv.base_oneof", self._lang())})
+            device = None
             try:
                 import fuzz_model
                 device = fuzz_model.base_device(base)
@@ -959,6 +969,18 @@ class Handler(BaseHTTPRequestHandler):
                         ]},
                     ],
                 }
+            finally:
+                # fs/msc base devices hold a RawDiskImage mmap + a per-process
+                # image file; this long-lived server builds a tree per request,
+                # so release the handle instead of leaking it (and letting the
+                # next same-pid rewrite hit Windows' mmap lock). Non-storage
+                # bases have no disk_image.
+                image = getattr(device, "disk_image", None) if device is not None else None
+                if image is not None:
+                    try:
+                        image.close()
+                    except Exception:
+                        pass
             summary = load_json(directory / "summary.json", [])
             cases = [{"case": r["case"], "name": r["mutation"], "target": r.get("target"),
                       "field": r.get("field"), "strategy": r.get("strategy"),

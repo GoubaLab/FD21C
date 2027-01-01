@@ -1,4 +1,16 @@
-# Shell entrypoints must stay LF on every platform; Windows zip tools otherwise
-# save setup.sh with CRLF and bash reports "\r: command not found".
+# Keep shell scripts LF so they run on Linux/macOS even when the repository is
+# checked out or archived on a Windows host (where core.autocrlf would otherwise
+# turn them into CRLF and break the `#!/usr/bin/env bash` shebang → "bash\r").
 *.sh text eol=lf
 *.command text eol=lf
+
+# Windows launchers stay CRLF.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+# Never line-ending-convert binary payloads.
+*.img binary
+*.bin binary
+*.exe binary
+*.png binary
+*.svg -text

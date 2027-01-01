@@ -62,7 +62,7 @@ v0.6新增通用请求JSONL日志、未处理请求提示、CLI/GUI显式恢复�
 USBProxy接线：真实设备接控制电脑，CONTROL接同一控制电脑，TARGET接目标主机。先用fd21c-proxy --dry-run检查指定设备，详见docs/usbproxy.md。
 
 CONTROL供电及串口控制；TARGET用于USB设备仿真和厂家ROM USB ISP。按住BOOT、复位后进入厂家下载器。无实物枚举、功耗、时钟测量记录，不把软件测试当作样机已通过。
-''')
+''', encoding='utf-8')
     if args.verify_build:
         compiler = workspace / 'tools/riscv-c46/riscv-wch-gcc/bin/riscv32-wch-elf-'
         records = []
@@ -70,8 +70,9 @@ CONTROL供电及串口控制；TARGET用于USB设备仿真和厂家ROM USB ISP�
             check_build = workspace / 'build/firmware-c46/packaged-build-v0.6.0' / mode
             command = ['make', '-C', str(target_source), f'CROSS_COMPILE={compiler}',
                        f'MODE={mode}', f'BUILD={check_build}', '-j4', 'all']
-            run = subprocess.run(command, capture_output=True, text=True, timeout=120)
-            (out / f'Validation/packaged-build-{mode}.log').write_text(run.stdout + run.stderr)
+            run = subprocess.run(command, capture_output=True, text=True,
+                                 encoding='utf-8', errors='replace', timeout=120)
+            (out / f'Validation/packaged-build-{mode}.log').write_text(run.stdout + run.stderr, encoding='utf-8')
             if run.returncode:
                 raise RuntimeError(f'Packaged {mode} source build failed; see packaged-build-{mode}.log')
             built = check_build / (name + '.bin')

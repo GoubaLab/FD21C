@@ -27,7 +27,12 @@ def main(argv=None):
     except ValueError as exc:
         parser.error(str(exc))
     # Import before the example imports facedancer. Discovery uses subclasses.
-    from .backend import close_all
+    from .backend import close_all, install_usb_find_guard
+    # Keep Facedancer's autodetect from crashing on hosts without libusb
+    # (e.g. the bundled Windows venv): some other backends' probes call
+    # usb.core.find() and would raise NoBackendError before our serial backend
+    # is reached. The FD21C device backend never uses libusb.
+    install_usb_find_guard()
     # Open log before changing process state or starting any device.
     trace = JsonlTrace(args.log, max_bytes=args.log_max_bytes) if args.log else NullTrace()
     env = {"BACKEND": "fd21c", "FD21C_PORT": args.port,

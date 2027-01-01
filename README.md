@@ -18,6 +18,8 @@
 - 保持窗口打开，用浏览器进入 http://127.0.0.1:8712/ 。选插入后新增的 CH341 串口，点“开箱自检”。只在自检通过后再接 TARGET 做演示。请勿同时打开多个工具。
 - 需要重装时查阅 [恢复速查](guide/恢复速查.md) 和手册第 4 至 6 页。售后问题请填写 [售后记录](guide/售后记录.txt)，走原购买或交付渠道。
 
+**Windows 串口驱动（CH341）**：CONTROL（左口）是 CH341 USB 转串口桥，Windows 需装 WCH 驱动它才会在“设备管理器 → 端口(COM 和 LPT)”里出现为 COMx；没有 COMx，自检页和 `fd21c` 命令行都看不到板子。多数联网的 Win10 / 11 会经 Windows Update 自动装好；若没有，运行随包的 [`drivers/CH341SER.EXE`](drivers/CH341SER.EXE)（WCH 官方签名安装器）→ 点“安装”→ 拔插左口。官方下载：<https://file.wch.cn/download/file?id=65> 。SHA-256：`458c37bdafbe4ce3cd0baf728c232b4b765b36d7463956e9b94cdf099212cad1`。macOS / Linux 一般自带 CH34x 驱动，无需此步。详见 [drivers/README.md](drivers/README.md)。
+
 ## 文件入口
 
 | 内容 | 入口 |

@@ -18,6 +18,8 @@ Extract the whole package. Have Python 3.10 or later ready (3.11 recommended), d
 - Keep the window open and go to http://127.0.0.1:8712/ in your browser. Select the CH341 serial port that appears after you plug the board in, then click **Out-of-box self-test**. Only connect TARGET for a demo after the self-test passes. Do not run several tools at once.
 - To reinstall, see the [Recovery quick reference](guide/恢复速查.md) and pages 4–6 of the manual. For support, fill in the [support record](guide/售后记录.txt) and go through your original purchase or delivery channel.
 
+**Windows serial driver (CH341)**: CONTROL (the left port) is a CH341 USB-to-serial bridge. On Windows it needs the WCH driver before it appears under *Device Manager → Ports (COM & LPT)* as a COMx; without a COMx neither the self-test page nor the `fd21c` CLI can see the board. Most online Win10 / 11 machines install it automatically through Windows Update; if not, run the bundled [`drivers/CH341SER.EXE`](drivers/CH341SER.EXE) (WCH's officially signed installer) → click Install → replug the left port. Official download: <https://file.wch.cn/download/file?id=65>. SHA-256: `458c37bdafbe4ce3cd0baf728c232b4b765b36d7463956e9b94cdf099212cad1`. macOS / Linux usually ship a CH34x driver, so this step is not needed. See [drivers/README.md](drivers/README.md).
+
 ## File map
 
 | Contents | Entry point |
